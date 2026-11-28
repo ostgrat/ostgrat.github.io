@@ -43,7 +43,7 @@ blocks:
     value2: 12 months
     video: /uploads/start/sv-ir.mp4
     poster: /uploads/start/sv-ir.jpg
-    link: /incident-response/
+    link: /managed-soc/#incident-response
   - title: OT security
     text: 'Protection for plants you can''t simply update: we segment and secure production networks according to IEC 62443, without downtime.'
     label1: Starting at

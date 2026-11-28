@@ -187,6 +187,7 @@ collections:
             label_singular: Kachel
             summary: '{{fields.title}}'
             fields:
+            - { label: Sprungmarke, name: anchor, widget: string, required: false, hint: 'z. B. produktionssicherheit – das Mega-Menü verlinkt /ot-security/#produktionssicherheit' }
             - { label: Bild, name: image, widget: image, required: false }
             - { label: Bildbeschreibung, name: imageAlt, widget: string, required: false, i18n: true }
             - { label: Titel, name: title, widget: string, i18n: true }

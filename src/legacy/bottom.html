@@ -15,7 +15,7 @@
       </div>
       <div class="fo-r">
         <div class="fo-cols" role="navigation" aria-label="Fußnavigation">
-          <div><p class="lab fo-h">Leistungen</p><ul><li><a href="/managed-soc/">Managed SOC</a></li><li><a href="/pentest-red-teaming/">Pentest &amp; Red Teaming</a></li><li><a href="/incident-response/">Incident Response</a></li><li><a href="/ot-security/">OT-Security</a></li><li><a href="/nis2-check/">NIS2 &amp; ISO 27001</a></li></ul></div>
+          <div><p class="lab fo-h">Leistungen</p><ul><li><a href="/managed-soc/">Managed SOC</a></li><li><a href="/pentest-red-teaming/">Pentest &amp; Red Teaming</a></li><li><a href="/managed-soc/#incident-response">Incident Response</a></li><li><a href="/ot-security/">OT-Security</a></li><li><a href="/nis2-check/">NIS2 &amp; ISO 27001</a></li></ul></div>
           <div><p class="lab fo-h">Unternehmen</p><ul><li><a href="/ueber-uns/">Über uns</a></li><li><a href="/branchen/">Branchen</a></li><li><a href="#" title="Seite noch nicht angelegt">Karriere</a></li><li><a href="#kontakt">Kontakt</a></li></ul></div>
           <div><p class="lab fo-h">Wissen</p><ul><li><a href="/blog/">News &amp; Insights</a></li><li><a href="#faq">FAQ</a></li><li><a href="/nis2-check/">NIS2-Check</a></li><li><a href="#" title="Seite noch nicht angelegt">PGP-Schlüssel</a></li></ul></div>
         </div>
@@ -3450,7 +3450,7 @@ document.querySelectorAll('.sv-row').forEach(r=>r.addEventListener('click',e=>{i
 (()=>{const nav=document.getElementById('nav'),a=nav&&nav.querySelector('a[data-mm-nav]'),mm=document.querySelector('.mm[data-mm="1"]');if(!a||!mm)return;
   const PLUS='<svg viewBox="0 0 256 256" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg>';
   const sub=document.createElement('div');sub.className='nav-sub';sub.id='nav-sub';
-  sub.innerHTML='<div>'+[...mm.querySelectorAll('.mm-c')].filter(c=>c.querySelector('ul a')).map(c=>{const k=c.querySelector('.mm-k');return '<div class="ns-g">'+(k?'<p class="lab">'+k.textContent+'</p>':'')+[...c.querySelectorAll('ul a')].map(l=>'<a href="'+l.getAttribute('href')+'">'+l.textContent+'</a>').join('')+'</div>';}).join('')+'</div>';
+  sub.innerHTML='<div>'+[...mm.querySelectorAll('.mm-c')].filter(c=>c.querySelector('ul a')).map(c=>{const k=c.querySelector('.mm-k');return '<div class="ns-g">'+(k?(k.tagName==='A'?'<a class="lab ns-h" href="'+k.getAttribute('href')+'">'+k.textContent+'</a>':'<p class="lab">'+k.textContent+'</p>'):'')+[...c.querySelectorAll('ul a')].map(l=>'<a href="'+l.getAttribute('href')+'">'+l.textContent+'</a>').join('')+'</div>';}).join('')+'</div>';
   a.after(sub);a.classList.add('has-sub');a.insertAdjacentHTML('beforeend',PLUS);a.setAttribute('aria-controls','nav-sub');a.setAttribute('aria-expanded','false');
   a.addEventListener('click',e=>{if(innerWidth>900)return;e.preventDefault();e.stopImmediatePropagation();const o=!sub.classList.contains('open');sub.classList.toggle('open',o);a.setAttribute('aria-expanded',String(o));},true);
   sub.addEventListener('click',e=>{if(e.target.closest('a')){const m=document.getElementById('menu');if(m&&m.getAttribute('aria-expanded')==='true')m.click();}});})();

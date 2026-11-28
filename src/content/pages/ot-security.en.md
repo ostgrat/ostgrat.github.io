@@ -20,6 +20,37 @@ blocks:
   - Secure remote maintenance
   - Monitoring via passive sensors
   - Work in maintenance windows
+- type: kacheln
+  ansicht: /uploads/bloecke/start-kacheln.jpg
+  theme: hell
+  line1: Four building blocks
+  line2: for plants that keep running.
+  intro: 'We start with knowledge, not rebuilds: first we see what talks in your network, then we secure it step by step.'
+  items:
+  - anchor: ot-check
+    image: /img/verlauf.jpg
+    imageAlt: Soft grey gradient
+    title: OT check
+    subtitle: Inventory in two weeks
+    text: A passive sensor shows which devices talk in your production network and where the biggest risks are – without touching the controllers.
+  - anchor: produktionssicherheit
+    image: /img/industrie.jpg
+    imageAlt: Yellow industrial robot in a production hall
+    title: Production security
+    subtitle: According to IEC 62443
+    text: We protect controllers, operator panels and engineering stations, even when they cannot be patched – aligned with your maintenance windows.
+  - anchor: netzwerksegmentierung
+    image: /uploads/start/aufbauen.jpg
+    imageAlt: Server racks with cabling in the half-light
+    title: Network segmentation
+    subtitle: Zones and conduits
+    text: We separate IT and OT cleanly, divide the production network into zones and control every transition – so an attack does not reach the whole plant.
+  - anchor: fernwartung
+    image: /uploads/start/sv-ot.jpg
+    imageAlt: Glass vials in a filling line
+    title: Secure remote maintenance
+    subtitle: Manufacturers and integrators
+    text: Remote access for manufacturers runs through one central, logged access point with approval – instead of open routers in the plant.
 - type: redteam
   ansicht: /uploads/bloecke/start-redteam.jpg
   theme: hell

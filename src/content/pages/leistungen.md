@@ -42,7 +42,7 @@ blocks:
     value2: 12 Monate
     video: /uploads/start/sv-ir.mp4
     poster: /uploads/start/sv-ir.jpg
-    link: /incident-response/
+    link: /managed-soc/#incident-response
   - title: OT-Security
     text: 'Schutz für Anlagen, die man nicht einfach updaten kann: Wir segmentieren und sichern Produktionsnetze nach IEC 62443, ohne Stillstand.'
     label1: Einstieg

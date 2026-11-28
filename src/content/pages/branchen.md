@@ -50,7 +50,7 @@ blocks:
     subtitle: Patientendaten, Medizingeräte
     text: Patientendaten sind besonders schützenswert, und viele Medizingeräte laufen auf Systemen, die sich nicht patchen lassen.
     linkLabel: Incident Response
-    link: /incident-response/
+    link: /managed-soc/#incident-response
   - image: /img/kontakt-rechner.jpg
     imageAlt: Alter Rechner mit leuchtendem Bildschirm im Dunkeln
     title: Finanz

@@ -75,7 +75,7 @@ const R = {
   kacheln: (b, c) => `<section class="kc"${b.anchor ? ` id="${esc(b.anchor)}"` : ''} aria-label="${esc([b.line1, b.line2].filter(Boolean).join(' '))}">
     <div class="sv-top"><div class="sv-hd"><h2><span>${esc(b.line1)}</span>${b.line2 ? ` <span>${esc(b.line2)}</span>` : ''}</h2></div>${b.intro ? `<p>${inl(b.intro)}</p>` : ''}</div>
     <ul class="kc-grid">
-      ${list(b.items).map((it, i) => `<li class="kc-i">
+      ${list(b.items).map((it, i) => `<li class="kc-i"${it.anchor ? ` id="${esc(it.anchor)}"` : ''}>
         <figure class="kc-img">${it.image ? `<img src="${img(it.image, c.asset)}" alt="${esc(it.imageAlt || '')}" loading="lazy">` : ''}</figure>
         <div class="kc-c"><p class="sv-n">${n2(i)}${it.subtitle ? ` · ${esc(it.subtitle)}` : ''}</p><h3>${esc(it.title)}</h3><p class="kc-t">${inl(it.text)}</p>
         ${it.link && it.linkLabel ? `<a class="kc-go" href="${esc(it.link)}"><span>${esc(it.linkLabel)}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>` : ''}</div>

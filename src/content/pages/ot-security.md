@@ -20,6 +20,37 @@ blocks:
   - Sichere Fernwartung
   - Überwachung über passive Sensoren
   - Umsetzung in Wartungsfenstern
+- type: kacheln
+  ansicht: /uploads/bloecke/start-kacheln.jpg
+  theme: hell
+  line1: Vier Bausteine
+  line2: für Anlagen, die laufen.
+  intro: 'Wir fangen mit Wissen an, nicht mit Umbauten: Erst sehen wir, was in Ihrem Netz spricht, dann sichern wir es Schritt für Schritt ab.'
+  items:
+  - anchor: ot-check
+    image: /img/verlauf.jpg
+    imageAlt: Weicher grauer Farbverlauf
+    title: OT-Check
+    subtitle: Bestandsaufnahme in zwei Wochen
+    text: Ein passiver Sensor zeigt, welche Geräte in Ihrem Produktionsnetz sprechen und wo die größten Risiken liegen – ohne Eingriff in die Steuerung.
+  - anchor: produktionssicherheit
+    image: /img/industrie.jpg
+    imageAlt: Gelber Industrieroboter in einer Fertigungshalle
+    title: Produktionssicherheit
+    subtitle: Nach IEC 62443
+    text: Wir schützen Steuerungen, Bedienpanels und Engineering-Stationen, auch wenn sie sich nicht patchen lassen – abgestimmt auf Ihre Wartungsfenster.
+  - anchor: netzwerksegmentierung
+    image: /uploads/start/aufbauen.jpg
+    imageAlt: Serverschränke mit Verkabelung im Halbdunkel
+    title: Netzwerksegmentierung
+    subtitle: Zonen und Übergänge
+    text: Wir trennen IT und OT sauber, teilen das Produktionsnetz in Zonen und regeln jeden Übergang – damit ein Angriff nicht die ganze Halle erreicht.
+  - anchor: fernwartung
+    image: /uploads/start/sv-ot.jpg
+    imageAlt: Glasfläschchen in einer Abfüllanlage
+    title: Sichere Fernwartung
+    subtitle: Hersteller und Integratoren
+    text: Fernzugänge von Herstellern laufen über einen zentralen, protokollierten Zugang mit Freigabe – statt über offene Router in der Anlage.
 - type: redteam
   ansicht: /uploads/bloecke/start-redteam.jpg
   theme: hell
