@@ -61,6 +61,13 @@ Deutsch ist Standard (ohne Präfix), Englisch liegt unter `/en/`.
 - **Blogbeitrag** (`src/components/PostPage.astro`): eigenes Markup im Rahmen, Styles unter `.pst` in `head.html`. Kein `<header>`-Element verwenden, das ist die Navbar.
 - Die Klasse `.sub` ist die Subline-Schrift, nicht für Seitenzustände verwenden (Unterseiten tragen `body.pg-sub`).
 
+## CMS-Erweiterungen und Sveltia-Updates
+
+`src/pages/admin/index.astro` erweitert Sveltia: Vorschau aus `/vorschau/`, Klick in der Vorschau öffnet das Feld, Sprachwechsel behält die Scrollposition. Vorschau-Vorlage und -Styles nutzen die offizielle API (`registerPreviewTemplate`, `registerPreviewStyle`). Feld öffnen, Aufklappen und Sprachwechsel greifen dagegen auf Sveltias internes HTML zu (`data-key-path`, `.item-list > .item-wrapper > .item`, `button[aria-controls]`, `button[role=radio][data-mode=edit]`); `public/admin/admin.css` ebenso. Fehlt etwas davon, tun die Erweiterungen nichts, Bearbeiten und Speichern laufen weiter.
+
+- Sveltia ist über `package-lock.json` fest auf eine Version gesetzt. Nur bewusst aktualisieren.
+- Nach einem Update im Demo-Modus (`backend: name: test-repo`) prüfen: Klick in der Vorschau öffnet das Feld, Sprachwechsel bleibt an der Stelle, Block-Screenshots im Add-Block-Menü.
+
 ## Prüfen vor dem Push
 
 - `npm run build` muss durchlaufen.

@@ -59,10 +59,12 @@
     };
 
     // ---------- Klick in der Vorschau → passendes Feld im Editor öffnen ----------
-    // Kein Markieren im Block-HTML nötig: Der angeklickte Text wird mit den Feldwerten des Blocks verglichen.
+    // Kein Markieren im Block-HTML nötig: Die Textstelle unter dem Mauszeiger wird mit den Feldwerten des Blocks verglichen.
+    // Ein Feld zählt nur, wenn sein ganzer Text auf der Seite vorkommt und die Stelle darin liegt – einzelne Wörter reichen nicht.
     const norm = (s) => String(s ?? '')
       .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')          // Markdown-Bilder
       .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')        // Markdown-Links → Linktext
+      .replace(/(^|\n)\s*([-+*]|\d+\.)\s+/g, '$1')     // Markdown-Listenpunkte
       .replace(/<[^>]+>/g, ' ')                        // HTML-Tags
       .replace(/[­​-‍⁠*_`#>~|]/g, '')
       .replace(/\s+/g, ' ').trim().toLowerCase();
@@ -70,6 +72,7 @@
     const leaves = (v, path, out = []) => {
       if (Array.isArray(v)) v.forEach((x, k) => leaves(x, `${path}.${k}`, out));
       else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) { if (!SKIP.has(k)) leaves(x, `${path}.${k}`, out); }
+      else if (typeof v === 'number') out.push({ path, raw: String(v), text: String(v), link: false });
       else if (typeof v === 'string' && v.trim()) out.push({ path, raw: v, text: norm(v), link: /(link|anchor|href|url)$/i.test(path) || /^(\/|#|https?:)/.test(v.trim()) });
       return out;
     };
@@ -80,6 +83,14 @@
       const bg = win.getComputedStyle(el).backgroundImage.match(/url\(["']?([^"')]+)/);
       return bg?.[1];
     };
+    // Textknoten und Position unter dem Mauszeiger, nur wenn der Zeiger wirklich auf Text steht
+    const caretAt = (doc, x, y) => {
+      const r = doc.caretRangeFromPoint?.(x, y);
+      const c = r ? { node: r.startContainer, offset: r.startOffset } : (() => { const p = doc.caretPositionFromPoint?.(x, y); return p && { node: p.offsetNode, offset: p.offset }; })();
+      if (!c || c.node?.nodeType !== 3) return null;
+      const box = doc.createRange(); box.selectNodeContents(c.node);
+      return [...box.getClientRects()].some((b) => x >= b.left - 2 && x <= b.right + 2 && y >= b.top - 2 && y <= b.bottom + 2) ? c : null;
+    };
 
     // Liefert { el, path } für die Stelle unter dem Mauszeiger, sonst den ganzen Block oder null
     const matchField = (doc, x, y, target) => {
@@ -88,50 +99,49 @@
       const bi = Number(root.dataset.bi);
       const block = homeDraft?.blocks?.[bi];
       if (!block) return null;
-      const L = leaves(block, `blocks.${bi}`);
-      // 1. Text: vom angeklickten Element nach außen, das innerste passende gewinnt
-      const pick = (t) => {
-        let best = null, score = 0, partial = 0;
-        for (const f of L) {
-          if (!f.text || f.link) continue;
-          let s = 0;
-          if (f.text === t) s = 3;
-          else if (t.length >= 3 && f.text.includes(t)) { s = 2 + t.length / f.text.length; partial++; }          // Teil eines Feldes (z. B. zweifarbiger Titel)
-          else if (f.text.length >= 3 && t.includes(f.text) && f.text.length / t.length > .6) s = 1 + f.text.length / t.length; // Element besteht fast nur aus dem Feld
-          if (s > score) { score = s; best = f; }
-        }
-        return score < 3 && partial > 1 ? null : best;   // Wort steckt in mehreren Feldern: weiter nach außen, bis es eindeutig ist
-      };
-      const own = (el) => norm([...el.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent).join(' '));
-      let amb = null;
-      for (let el = target; el && root.contains(el); el = el.parentElement) {
-        const t = norm(el.innerText ?? el.textContent);
-        if (t.length < 2) continue;
-        let best = pick(t);
-        if (!best) { const o = own(el); if (o.length >= 3) best = pick(o); }   // z. B. Titel als Textknoten neben einem Untertext
-        if (best) {   // Rahmen um das ganze Feld, nicht nur um ein Wort (Headline-Effekt zerlegt Titel in Spans)
-          let top = el;
-          for (let q = el.parentElement; q && q !== root && root.contains(q); q = q.parentElement) {
-            if (best.text.includes(norm(q.innerText ?? q.textContent))) top = q; else break;
+      const L = leaves(block, `blocks.${bi}`).filter((f) => f.text);
+      // 1. Text: das längste Feld, dessen ganzer Text die Stelle unter dem Zeiger enthält
+      const c = caretAt(doc, x, y);
+      if (c && root.contains(c.node)) {
+        let best = null;
+        for (let q = c.node.parentElement; q && root.contains(q); q = q.parentElement) {
+          const pre = doc.createRange(); pre.setStart(q, 0); pre.setEnd(c.node, c.offset);
+          const off = norm(pre.toString() + 'x').length - 1 - (c.offset < c.node.length ? 0 : 1);   // Index des Zeichens unter dem Zeiger
+          const qt = norm(q.textContent);
+          for (const f of L) {
+            if (f.link || (best && f.text.length <= best.text.length)) continue;
+            for (let i = qt.indexOf(f.text); i >= 0 && i <= off; i = qt.indexOf(f.text, i + 1)) {
+              if (off < i + f.text.length) { best = f; break; }
+            }
           }
-          return { el: top, path: best.path, bi };
         }
-        if (!amb && t.length >= 3 && L.some((f) => !f.link && f.text.includes(t))) amb = el;
+        if (best) {   // Rahmen um das größte Element, das nur Text aus diesem Feld enthält
+          let el = c.node.parentElement;
+          for (let q = el.parentElement; q && q !== root && root.contains(q); q = q.parentElement) {
+            if (best.text.includes(norm(q.textContent))) el = q; else break;
+          }
+          return { el, path: best.path, bi };
+        }
       }
-      // Mehrdeutiges Wort (z. B. „wir“ in beiden Teilen eines zweifarbigen Titels): über die Position im umgebenden Text entscheiden
-      if (amb) {
-        for (let q = amb.parentElement; q && root.contains(q); q = q.parentElement) {
-          const qt = norm(q.innerText ?? q.textContent);
-          const r = doc.createRange(); r.setStart(q, 0); r.setEndBefore(amb);
-          const off = norm(r.toString() + 'x').length - 1;
-          const f = L.find((f) => { const i = f.text && !f.link ? qt.indexOf(f.text) : -1; return i >= 0 && off >= i && off <= i + f.text.length; });
-          if (f) return { el: amb, path: f.path, bi };
-        }
+      if (c && root.contains(c.node)) return { el: root, path: `blocks.${bi}`, bi, block: true };   // Text ohne Feld
+      // Neben dem Text, aber im selben Element (z. B. Leerraum rechts einer Überschrift): Element enthält genau ein Feld
+      for (let el = target; el && el !== root && root.contains(el); el = el.parentElement) {
+        const t = norm(el.textContent);
+        if (!t) continue;
+        const f = L.find((f) => !f.link && f.text === t);
+        if (f) return { el, path: f.path, bi };
+        break;
       }
       // 2. Bild oder Video: über den Dateinamen
       const win = doc.defaultView;
+      const onText = (el) => [...el.childNodes].some((n) => {
+        if (n.nodeType !== 3 || !n.textContent.trim()) return false;
+        const r = doc.createRange(); r.selectNodeContents(n);
+        return [...r.getClientRects()].some((b) => x >= b.left && x <= b.right && y >= b.top && y <= b.bottom);
+      });
       for (const el of doc.elementsFromPoint(x, y)) {
         if (!root.contains(el)) continue;
+        if (onText(el)) break;   // Text über dem Bild, der zu keinem Feld gehört
         const name = fileName(mediaUrl(el, win) || '');
         if (!name) continue;
         const f = L.find((f) => fileName(f.raw) === name);
@@ -143,8 +153,8 @@
 
     const tick = () => new Promise((r) => requestAnimationFrame(() => setTimeout(r, 40)));
     const waitFor = async (fn, n = 25) => { for (let k = 0; k < n; k++) { const v = fn(); if (v) return v; await tick(); } return null; };
-    // Klappt Block und Unterlisten auf, scrollt zum Feld, setzt den Cursor hinein und markiert es kurz
-    const openField = async (path) => {
+    // Klappt Block und Unterlisten bis zum Feld auf und liefert das tiefste gefundene Element
+    const reveal = async (path) => {
       const seg = path.split('.');
       let target = null;
       // Sveltia zeichnet Listen und Einträge erst, wenn sie im Bild sind: notfalls hinscrollen und warten
@@ -173,6 +183,11 @@
           target = el;
         }
       }
+      return target;
+    };
+    // Scrollt zum Feld, setzt den Cursor hinein und markiert es kurz
+    const openField = async (path) => {
+      const target = await reveal(path);
       if (!target) return;
       target.scrollIntoView({ block: 'center', behavior: 'smooth' });
       target.classList.remove('ost-flash'); void target.offsetWidth; target.classList.add('ost-flash');
@@ -183,6 +198,32 @@
       }
     };
 
+    // ---------- Sprachwechsel im Editor: an derselben Stelle bleiben ----------
+    // Sveltia springt beim Wechsel Deutsch/Englisch nach oben. Vorher das Feld am oberen Rand merken, danach wieder dorthin.
+    const scroller = (el) => { for (let s = el?.parentElement; s; s = s.parentElement) if (s.scrollHeight > s.clientHeight + 5 && /auto|scroll/.test(getComputedStyle(s).overflowY)) return s; return null; };
+    document.addEventListener('click', async (e) => {
+      const btn = e.target.closest?.('button[role="radio"][data-mode="edit"]');
+      if (!btn || btn.getAttribute('aria-checked') === 'true') return;
+      const sc = scroller(document.querySelector('[data-key-path]'));
+      if (!sc || sc.scrollTop < 10) return;
+      const top = sc.getBoundingClientRect().top;
+      const at = [...sc.querySelectorAll('[data-key-path]')].filter((el) => { const r = el.getBoundingClientRect(); return r.bottom > top + 8; });
+      const covering = at.filter((el) => el.getBoundingClientRect().top <= top + 8);
+      const anchor = covering.sort((a, b) => b.getAttribute('data-key-path').length - a.getAttribute('data-key-path').length)[0] || at[0];
+      if (!anchor) return;
+      const path = anchor.getAttribute('data-key-path'), delta = anchor.getBoundingClientRect().top - top;
+      await tick(); await tick();
+      // Feld in der anderen Sprache suchen, sonst das nächsthöhere (nicht übersetzbare Felder fehlen dort)
+      for (let p = path; p; p = p.includes('.') ? p.slice(0, p.lastIndexOf('.')) : '') {
+        const el = await reveal(p);
+        if (el && (el.getAttribute('data-key-path') === p || (/\.\d+$/.test(p) && el.classList.contains('item')))) {
+          const s2 = scroller(el) || sc;
+          s2.scrollTop += el.getBoundingClientRect().top - s2.getBoundingClientRect().top - delta;
+          return;
+        }
+      }
+    }, true);
+
     // Vorschau-Iframe verdrahten: Hover-Rahmen, Klick öffnet das Feld, Links und Formulare bleiben in der Vorschau
     const wirePreview = (frame) => {
       const doc = frame.contentDocument, win = frame.contentWindow;
@@ -190,7 +231,7 @@
       const st = doc.createElement('style');
       st.textContent = '[data-ost-edit]{outline:1px solid #f0704f!important;outline-offset:3px}[data-ost-edit=block]{outline-style:dashed!important;outline-offset:-1px}';
       doc.head.appendChild(st);
-      let hov = null;
+      let hov = null, raf = 0;
       const mark = (m) => {
         const el = m?.el || null;
         if (el === hov) return;
@@ -198,7 +239,10 @@
         hov = el;
         el?.setAttribute('data-ost-edit', m.block ? 'block' : 'field');
       };
-      win.addEventListener('mouseover', (e) => mark(matchField(doc, e.clientX, e.clientY, e.target)), true);
+      win.addEventListener('mousemove', (e) => {
+        if (raf) return;
+        raf = win.requestAnimationFrame(() => { raf = 0; mark(matchField(doc, e.clientX, e.clientY, e.target)); });
+      }, true);
       doc.documentElement.addEventListener('mouseleave', () => mark(null));
       win.addEventListener('click', (e) => {
         const a = e.target.closest?.('a[href]');
@@ -216,12 +260,29 @@
     let homeDraft = null;
     window.__ostHomeDraft = () => homeDraft;
 
-    const frameScroll = (frame, i, smooth) => {
+    const dockOf = (d) => d.getElementById('hdr')?.getBoundingClientRect().bottom || 56;
+    // Scrollt die Vorschau zum Anfang eines Blocks; mit onlyIfHidden nur, wenn der Block gerade nicht im Bild ist
+    const frameScroll = (frame, i, smooth, onlyIfHidden) => {
       const w = frame?.contentWindow, d = frame?.contentDocument;
       const el = d?.querySelector(`[data-bi="${i}"]`);
       if (!w || !el) return;
-      const dock = d.getElementById('hdr')?.getBoundingClientRect().bottom || 56;
-      w.scrollTo({ top: el.getBoundingClientRect().top + w.scrollY - dock, behavior: smooth ? 'smooth' : 'instant' });
+      const dock = dockOf(d), r = el.getBoundingClientRect();
+      if (onlyIfHidden && r.top < w.innerHeight * .6 && r.bottom > dock + 80) return;
+      w.scrollTo({ top: r.top + w.scrollY - dock, behavior: smooth ? 'smooth' : 'instant' });
+    };
+    // Stelle in der Vorschau merken (Block + Abstand), damit sie nach dem Neuladen gleich bleibt, auch wenn sich Höhen ändern
+    const frameAnchor = (frame) => {
+      const w = frame?.contentWindow, d = frame?.contentDocument;
+      if (!w || !d) return null;
+      const dock = dockOf(d);
+      const els = [...d.querySelectorAll('[data-bi]')].filter((el) => el.getBoundingClientRect().top <= dock + 1);
+      const el = els[els.length - 1];
+      return el ? { i: el.dataset.bi, off: dock - el.getBoundingClientRect().top, y: w.scrollY } : { y: w.scrollY };
+    };
+    const frameRestore = (frame, a) => {
+      const w = frame.contentWindow, d = frame.contentDocument;
+      const el = a.i != null && d.querySelector(`[data-bi="${a.i}"]`);
+      w.scrollTo(0, el ? el.getBoundingClientRect().top + w.scrollY - dockOf(d) + a.off : a.y);
     };
 
     function HomePreview({ entry, getAsset }) {
@@ -230,7 +291,7 @@
       const state = React.useRef({ key: null, timer: 0 });
       homeDraft = { blocks: data.blocks || [], asset: makeAsset(getAsset) };
 
-      useActiveBlock((i) => frameScroll(box.current?.querySelector('iframe.live'), i, true));
+      useActiveBlock((i) => frameScroll(box.current?.querySelector('iframe.live'), i, true, true));
 
       React.useEffect(() => {
         const key = JSON.stringify(data.blocks || []);
@@ -242,19 +303,21 @@
         st.timer = setTimeout(() => {
           const holder = box.current;
           if (!holder) return;
+          holder.querySelectorAll('iframe.next').forEach((x) => x.remove());   // ältere, noch ladende Vorschau ist überholt
           const old = holder.querySelector('iframe.live');
-          const oldY = old?.contentWindow?.scrollY || 0;
+          const anchor = frameAnchor(old);
           const f = document.createElement('iframe');
           f.title = 'Vorschau Startseite';
           f.src = `${location.origin}/vorschau/`;
           f.className = 'next';
           f.addEventListener('load', () => {
             wirePreview(f);
-            if (activeBlock != null) frameScroll(f, activeBlock, false);
-            else f.contentWindow.scrollTo(0, oldY);
+            if (anchor) frameRestore(f, anchor);   // beim Tippen bleibt die Vorschau, wo sie war
+            else if (activeBlock != null) frameScroll(f, activeBlock, false);
             setTimeout(() => {   // Seitenskripte kurz anlaufen lassen, dann tauschen
+              if (!f.isConnected) return;
               f.className = 'live';
-              old?.remove();
+              holder.querySelectorAll('iframe.live').forEach((x) => x !== f && x.remove());
             }, 350);
           }, { once: true });
           holder.appendChild(f);
