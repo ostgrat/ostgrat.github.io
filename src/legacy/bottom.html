@@ -279,6 +279,8 @@ const THEME = {
   y() { return this.t; }
 };
 window.ostTHEME = THEME;
+/* Schriftfarbe für Canvas-Animationen: folgt Hell/Dunkel wie der Text (dunkel = helle Linien, hell = dunkle Linien) */
+window.ostInk = () => THEME.T0.map((v, i) => Math.round(v + (THEME.T1[i] - v) * THEME.t)).join(',');
 
 /* ---------- Licht ---------- */
 const touches = new Map();
@@ -784,14 +786,15 @@ if (document.getElementById('mon')) {   /* Block „Hero“ kann im CMS fehlen *
     x.save(); x.translate(-cam, 0);
     /* Balken */
     /* senkrechte Linien, alle gleich hoch, nach oben und unten ausgeblendet */
+    const INK = ostInk();
     const vg = x.createLinearGradient(0, 0, 0, h);
-    vg.addColorStop(0, `rgba(${OSTC.inkd},0)`); vg.addColorStop(.3, `rgba(${OSTC.inkd},.15)`); vg.addColorStop(.7, `rgba(${OSTC.inkd},.15)`); vg.addColorStop(1, `rgba(${OSTC.inkd},0)`);
+    vg.addColorStop(0, `rgba(${INK},0)`); vg.addColorStop(.3, `rgba(${INK},.15)`); vg.addColorStop(.7, `rgba(${INK},.15)`); vg.addColorStop(1, `rgba(${INK},0)`);
     x.strokeStyle = vg; x.lineWidth = 1; x.beginPath();
     for (const b of bars) { if (b.x < cam - step || b.x > cam + w + step) continue; const bx = Math.round(b.x) + .5; x.moveTo(bx, 0); x.lineTo(bx, h); }
     x.stroke();
     /* Zwischenlinien: dezenter und kürzer, von der Mitte aus nach oben und unten gleich lang, ausgeblendet */
     const mg = x.createLinearGradient(0, h * .22, 0, h * .78);
-    mg.addColorStop(0, `rgba(${OSTC.inkd},0)`); mg.addColorStop(.5, `rgba(${OSTC.inkd},.08)`); mg.addColorStop(1, `rgba(${OSTC.inkd},0)`);
+    mg.addColorStop(0, `rgba(${INK},0)`); mg.addColorStop(.5, `rgba(${INK},.08)`); mg.addColorStop(1, `rgba(${INK},0)`);
     x.strokeStyle = mg; x.beginPath();
     for (const b of bars) { const mx = b.x + step / 2; if (mx < cam - step || mx > cam + w + step) continue; const bx = Math.round(mx) + .5; x.moveTo(bx, h * .22); x.lineTo(bx, h * .78); }
     x.stroke();
@@ -1942,6 +1945,7 @@ nav.addEventListener('click', e => { if (e.target.closest('a')) setTimeout(() =>
     gl.uniform1f(U.u_R, R); gl.uniform1f(U.u_cell, cell); gl.uniform1f(U.u_dpr, DPR);
     gl.uniform1f(U.u_pb, pb); gl.uniform1f(U.u_time, tNow % 1000); gl.uniform1f(U.u_node, nodeSize);
     gl.uniform1f(U.u_built, isBuilt ? 1 : 0);
+    { const k = ostInk().split(','); gl.uniform3f(U.u_col, k[0] / 255, k[1] / 255, k[2] / 255); }   /* Punkte folgen Hell/Dunkel */
     gl.clear(gl.COLOR_BUFFER_BIT);
     gl.drawArrays(gl.POINTS, 0, count);
   }
@@ -1965,7 +1969,7 @@ nav.addEventListener('click', e => { if (e.target.closest('a')) setTimeout(() =>
     }
     for (let bi = 0; bi < BUCKETS; bi++) {
       const b = buckets[bi]; if (!b.length) continue;
-      ctx.fillStyle = `rgba(${OSTC.inkd},${((bi + 0.5) / BUCKETS).toFixed(3)})`;
+      ctx.fillStyle = `rgba(${ostInk()},${((bi + 0.5) / BUCKETS).toFixed(3)})`;
       ctx.beginPath();
       for (let k = 0; k < b.length; k += 4) {
         const x = b[k], y = b[k + 1], s = b[k + 2], t = b[k + 3], h = s / 2;
@@ -2111,7 +2115,7 @@ nav.addEventListener('click', e => { if (e.target.closest('a')) setTimeout(() =>
       }
       // Kunden-Pixel (blendet nach dem Aufbau von Weiß in Orange über)
       const zw = Math.min(1, 0.45 + 0.55 * Math.sqrt(c.z));
-      ctx.fillStyle = `rgba(${Math.round(236 + (ACCENT[0] - 236) * builtK)},${Math.round(235 + (ACCENT[1] - 235) * builtK)},${Math.round(229 + (ACCENT[2] - 229) * builtK)},${zw})`;
+      { const k = ostInk().split(',').map(Number); ctx.fillStyle = `rgba(${Math.round(k[0] + (ACCENT[0] - k[0]) * builtK)},${Math.round(k[1] + (ACCENT[1] - k[1]) * builtK)},${Math.round(k[2] + (ACCENT[2] - k[2]) * builtK)},${zw})`; }
       ctx.fillRect(c.px - h, c.py - h, s, s);
       if (c.line <= 0) { setVis(c, false); continue; }
 
