@@ -608,7 +608,8 @@ function frame(now) {
   g2.activeTexture(g2.TEXTURE0); g2.bindTexture(g2.TEXTURE_2D, cellTex); g2.uniform1i(u2.uCells, 0);
   g2.activeTexture(g2.TEXTURE1); g2.bindTexture(g2.TEXTURE_2D, atlasTex); g2.uniform1i(u2.uAtlas, 1);
   g2.uniform2f(u2.uCell, cw, cw); g2.uniform2f(u2.uOrg, ox, oy);
-  g2.uniform4f(u2.uFrame, ox, Math.max(oy, 0), ox + host.clientWidth, oy + host.clientHeight);
+  { const hd = document.getElementById('hdr'), hb = hd ? hd.getBoundingClientRect().bottom : 0;   /* Raster endet unter der Navbar – keine Zeichen hinter Logo und Menü */
+    g2.uniform4f(u2.uFrame, ox, Math.max(oy, 0, hb), ox + host.clientWidth, oy + host.clientHeight); }
   g2.uniform1f(u2.uR0, r0); g2.uniform1f(u2.uDpr, cv.width / innerWidth); g2.uniform1f(u2.uVH, innerHeight); g2.uniform1f(u2.uRows, cellH); g2.uniform1f(u2.uCols, cellW);
   g2.uniform3f(u2.uBg, T.bg[0] / 255, T.bg[1] / 255, T.bg[2] / 255); g2.uniform3f(u2.uFg, T.fg[0] / 255, T.fg[1] / 255, T.fg[2] / 255); g2.uniform3f(u2.uTint, T.tint[0] / 255, T.tint[1] / 255, T.tint[2] / 255); g2.uniform3f(u2.uAcc, ...(THEME.acc || [240, 112, 79]).map(v => v / 255));
   g2.uniform1f(u2.uSub, 1 - .4 * THEME.t);   /* auf Hell dezentere Zeichen */

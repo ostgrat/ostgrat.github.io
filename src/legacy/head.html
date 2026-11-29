@@ -96,6 +96,7 @@ a{color:inherit;text-decoration:none}
 
 header{position:sticky;top:0;z-index:3;display:flex;align-items:stretch;justify-content:space-between;height:56px;margin:calc(-1 * (var(--frame) + var(--sw))) calc(-1 * (var(--frame) + var(--sw))) 0;padding:0 calc(var(--frame) + var(--sw));background:var(--bg);border-bottom:var(--sw) solid var(--line)}   /* volle Breite, ganz oben, liegt über dem Rahmen */
 .hfx{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+#hdr > .hfx{display:none}   /* Navbar ohne Raster: Zeichen kamen an Logo und Menü heran */
 .bb > .hfx{padding:0;border:0;background:none}
 .brand{display:flex;align-items:center;padding:0 16px}
 .brand svg{height:24px;width:auto;fill:currentColor;flex:none;translate:0 1.5px}
