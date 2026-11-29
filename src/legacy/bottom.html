@@ -2505,7 +2505,7 @@ if (document.getElementById('tick')) {   /* Block „Hero“ kann im CMS fehlen 
   const fig = document.querySelector('.team-fig');
   if (fig) {
     const mv = fig.querySelector('.team-move'), img = mv.querySelector('img'), fr = fig.querySelector('.team-fr'), ln = fig.querySelector('.team-ln'), tag = fig.querySelector('.team-tag');
-    const NW = 2000, NH = 1170, LINE_T = 300, BOX_T = 180, hoverable = matchMedia('(hover:hover) and (pointer:fine) and (min-width:901px)').matches;   /* Gesichter nur auf Desktop */
+    const NW = 2000, NH = 1170, LINE_T = 300, BOX_T = 180, HQ = matchMedia('(hover:hover) and (pointer:fine) and (min-width:901px)');   /* Gesichter nur auf Desktop – live, auch wenn das Fenster schmal gezogen wird */
     const ab = fig.querySelector('.team-about'); document.body.append(ab);   /* liegt außerhalb, damit fixed nicht vom Bild beeinflusst wird */
     let cur = -1, t0 = 0, raf = 0, auto = 0, autoI = 0, visible = false, outT = 0, eOut = 0, flash = false;
     const OPEN = 120 + LINE_T + BOX_T;
@@ -2546,10 +2546,10 @@ if (document.getElementById('tick')) {   /* Block „Hero“ kann im CMS fehlen 
       if (!below) by = Math.max(4, Math.min(m.fh - bh - 4, by)); bx = Math.max(below ? 16 : 4, Math.min(m.fw - bw - (below ? 16 : 4), bx));
       tag.style.transform = `translate(${Math.round(bx)}px,${Math.round(by)}px)`;
       const cut = (1 - bp) * 100; tag.style.clipPath = below ? `inset(0 0 ${cut}% 0)` : right ? `inset(0 ${cut}% ${cut * .6}% 0)` : `inset(0 0 ${cut * .6}% ${cut}%)`; tag.style.opacity = quiet ? 0 : Math.min(1, bp * 1.4);
-      if (bp < 1 || k < 1 || hoverable || outT || (flash && e < 1100)) raf = requestAnimationFrame(draw);   /* bei Maus mitführen, solange das Bild ausweicht */
+      if (bp < 1 || k < 1 || HQ.matches || outT || (flash && e < 1100)) raf = requestAnimationFrame(draw);   /* bei Maus mitführen, solange das Bild ausweicht */
     };
     const show = (i, fl) => {
-      if (!hoverable) return;   /* Handy: kein Hover- und kein CEO-Effekt */
+      if (!HQ.matches && i >= 0) return;   /* Handy: kein Hover- und kein CEO-Effekt */
       if (i < 0) { if (cur >= 0 && !outT) { outT = performance.now(); eOut = Math.min(outT - t0, OPEN); } }
       else if (i !== cur || outT) { outT = 0; cur = i; flash = !!fl; fill(TEAM[i]); t0 = performance.now(); }
       if (!raf) raf = requestAnimationFrame(draw);
@@ -2566,7 +2566,7 @@ if (document.getElementById('tick')) {   /* Block „Hero“ kann im CMS fehlen 
       const chk = () => { const r = fig.getBoundingClientRect(), top = hd ? hd.getBoundingClientRect().bottom : 0, vis = (Math.min(r.bottom, innerHeight) - Math.max(r.top, top)) / r.height;
         if (vis >= .95) { if (visChk) removeEventListener('scroll', visChk); visChk = null; cb(); return true; } };
       if (!chk()) { visChk = chk; addEventListener('scroll', chk, {passive: true}); } };
-    const intro = () => { if (!hoverable) return; stopIntro(); introOn = true; let t = 0;
+    const intro = () => { if (!HQ.matches) return; stopIntro(); introOn = true; let t = 0;
       CL.forEach(i => { introT.push(setTimeout(() => show(i, true), t)); t += OPEN + 3000; introT.push(setTimeout(() => show(-1), t)); t += 650; });
       introT.push(setTimeout(() => { introOn = false; }, t)); };
 
@@ -2618,8 +2618,9 @@ if (document.getElementById('tick')) {   /* Block „Hero“ kann im CMS fehlen 
       stopIntro(); show(-1); waved = false; pt0 = -1; pending = false; soft = null;
       if (!cv.isConnected) mv.appendChild(cv); ready();
     });
-    if (hoverable) {
+    {
       fig.addEventListener('pointermove', e => {
+        if (!HQ.matches) return;
         const f = fig.getBoundingClientRect(), dx = (e.clientX - f.left) / f.width * 2 - 1, dy = (e.clientY - f.top) / f.height * 2 - 1;
         const h = hit(e.clientX, e.clientY);
         /* About-me-Fenster: hängt rechts unter dem Cursor */
@@ -2633,9 +2634,9 @@ if (document.getElementById('tick')) {   /* Block „Hero“ kann im CMS fehlen 
         show(h);
       });
       fig.addEventListener('pointerleave', () => { ab.classList.remove('on'); clearTimeout(swT); swT = 0; swI = -1; if (!introOn) show(-1); });
-    } else {
-      /* Team-Hinweis bleibt: ist jetzt Inhalt, keine Bedienanleitung */
     }
+    /* schmal gezogen: Rahmen, Infobox und Intro sofort weg */
+    HQ.addEventListener?.('change', () => { if (!HQ.matches) { stopIntro(); ab.classList.remove('on'); show(-1); } });
     addEventListener('resize', () => { if (cur >= 0 && !raf) raf = requestAnimationFrame(draw); });
   }
 }
@@ -3278,11 +3279,15 @@ window.ostGlobeKF=(()=>{const sc=document.getElementById('gscroll');if(!sc)retur
 <script>
 /* Fenstergröße ändern: Abschnitte mit vh-Höhen (Globus, Progress) werden länger oder kürzer, der Browser hält aber die Pixel-Position –
    dadurch sprang die Seite weit weg. Jetzt merkt sich die Seite beim ersten Resize, wo im Abschnitt man steht (Anteil), und stellt das danach wieder her. */
-(()=>{let anc=null,t=0;
+(()=>{let anc=null,t=0,lastW=innerWidth;
+  const touch=matchMedia('(pointer:coarse)').matches;
   const blocks=()=>[...document.querySelectorAll('[data-block], #gscroll, .s2')];
   const pick=()=>{const y=innerHeight*.35;let best=null;for(const b of blocks()){const r=b.getBoundingClientRect();if(r.height&&r.top<=y&&r.bottom>y){if(!best||r.height<best.r.height)best={b,r};}}
     return best?{el:best.b,f:(y-best.r.top)/best.r.height,y}:null;};
-  addEventListener('resize',()=>{if(!anc){anc=pick();window.ostResizing=true;}clearTimeout(t);t=setTimeout(()=>{
+  addEventListener('resize',()=>{
+    /* Handy: Adressleiste ein/aus ändert nur die Höhe – dann nichts tun, sonst springt die Seite beim Scrollen */
+    if(touch&&innerWidth===lastW)return;lastW=innerWidth;
+    if(!anc){anc=pick();window.ostResizing=true;}clearTimeout(t);t=setTimeout(()=>{
     const a=anc;anc=null;if(a&&a.el.isConnected){const r=a.el.getBoundingClientRect();const top=r.top+scrollY+a.f*r.height-innerHeight*.35;scrollTo({top:Math.max(0,top),behavior:'instant'});}
     setTimeout(()=>{window.ostResizing=false;},400);},450);},{passive:true});
 })();
