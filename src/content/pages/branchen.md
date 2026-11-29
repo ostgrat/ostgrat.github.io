@@ -5,7 +5,7 @@ blocks:
 - type: globus
   ansicht: /uploads/bloecke/start-globus.jpg
   theme: dunkel
-  srHeading: Unternehmen, die nicht ausfallen dürfen
+  srHeading: Wir arbeiten mit Unternehmen, die nicht ausfallen dürfen.
   line1: Vom Umspannwerk bis
   line2: zum Zahlungsverkehr.
   sub: Wir kennen Ihr Risiko, nicht nur Ihre IT.

@@ -724,10 +724,11 @@ collections:
             - label: Hell
               value: hell
             hint: Beim Scrollen blendet die Seite in diese Farbe über.
-          - label: Unsichtbare Überschrift (für Screenreader)
+          - label: Titel über der Erde
             name: srHeading
             i18n: true
             widget: string
+            hint: Steht groß über dem Globus und zerfällt beim Scrollen zur Erde. Wird automatisch umbrochen.
           - label: Überschrift – Zeile 1
             name: line1
             i18n: true

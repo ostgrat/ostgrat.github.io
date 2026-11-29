@@ -1515,7 +1515,16 @@ nav.addEventListener('click', e => { if (e.target.closest('a')) setTimeout(() =>
   const BOX_W = 212, GAP = 10, LINE_T = 0.3, BOX_T = 0.18; // Sekunden: Linie zeichnen, Box aufklappen
 
   // Intro: Schrift -> Staub -> Wirbel -> Erde (scroll-gesteuert)
-  const INTRO_TEXT = ['Für Unternehmen, die', 'nicht ausfallen dürfen.'];   /* zerfällt zur Erde; Handy: kürzere Zeilen */
+  /* Titel, der zur Erde zerfällt: kommt aus dem CMS (Feld „Titel über der Erde“, steckt in der unsichtbaren h2) und wird ausgewogen umbrochen */
+  const INTRO_SRC = ((document.querySelector('#globe-section h2.sr') || {}).textContent || 'Wir arbeiten mit Unternehmen, die nicht ausfallen dürfen.').trim().replace(/\s+/g, ' ');
+  const wrapBal = (o, n) => {   /* Wörter auf n Zeilen verteilen, sodass die längste Zeile möglichst kurz ist */
+    const w = INTRO_SRC.split(' '); n = Math.min(n, w.length); let best = [INTRO_SRC], bw = 1e9;
+    const rec = (s, k, acc) => { if (k === 1) { const L = [...acc, w.slice(s).join(' ')], mx = Math.max(...L.map(l => o.measureText(l).width));
+        let m = mx; L.slice(0, -1).forEach(l => { if (/,$/.test(l)) m -= mx * .15; else if (/(^|\s)\S{1,3}$/.test(l)) m += mx * .12; });   /* lieber nach Komma umbrechen, nie nach „die“, „mit“ … */
+        if (m < bw) { bw = m; best = L; } return; }
+      for (let e = s + 1; e <= w.length - k + 1; e++) rec(e, k - 1, [...acc, w.slice(s, e).join(' ')]); };
+    rec(0, n, []); return best; };
+  let fontOK = !document.fonts;   /* Titel erst zeichnen, wenn die Headline-Schrift da ist – sonst springt er von der Ersatzschrift um */
   const TITLE_Y = 0.4;                   // Endlage der Schrift in der Box (beim Zerfall); davor sitzt sie etwas tiefer und gleitet hoch
   const BUILD_END = 0.85;               // bei 85 % der Scroll-Strecke ist die Erde fertig, danach kurz Ruhe
   const SWIRL = -0.35;                  // nur ein Hauch Drehung – die Schrift zerfällt vor allem nach unten
@@ -1711,13 +1720,14 @@ nav.addEventListener('click', e => { if (e.target.closest('a')) setTimeout(() =>
   let pR, pT, pD, pS, pSc, pPh;
   function buildIntro() {
     const narrow = W < 640;
-    const lines = narrow ? ['Für Unternehmen,', 'die nicht', 'ausfallen dürfen.'] : INTRO_TEXT;
     const off = document.createElement('canvas'); off.width = W; off.height = H;
     const o = off.getContext('2d');
     let fs = Math.min(H * (narrow ? 0.06 : 0.068), 60);   /* Titel kleiner und leichter */
     const fam = (getComputedStyle(document.documentElement).getPropertyValue('--fh') || '"Noto Serif JP"').trim();
     const font = () => `400 ${fs}px ${fam}, Georgia, serif`;   /* Headline-Schrift aus dem Font-Tester */
     o.font = font(); if ('letterSpacing' in o) o.letterSpacing = (fs * -0.035) + 'px';
+    const lines = wrapBal(o, narrow ? 3 : 2);
+    if (!fontOK && document.fonts) document.fonts.load(`400 60px ${fam}`).then(() => { if (!fontOK) { fontOK = true; build(); } }, () => { fontOK = true; build(); });
     const widest = Math.max(...lines.map(l => o.measureText(l).width));
     if (narrow) fs = Math.min(fs, R * 2 / (lines.length * 1.15));   /* Handy: Titel passt in die Fläche der Erde */
     const wNow = Math.max(...lines.map(l => o.measureText(l).width));
@@ -1874,7 +1884,7 @@ nav.addEventListener('click', e => { if (e.target.closest('a')) setTimeout(() =>
     const pb = Math.min(1, pSm / BUILD_END);
     if (window.ostGlobe) window.ostGlobe.k = pb * pb * (3 - 2 * pb);   /* fürs Raster: Licht verschwindet erst mit der Erde */
     { const bx = document.getElementById('gbox'); if (bx && titleCfg) { const n = titleCfg.lines.length, fsT = titleCfg.fs, cyT = tY(), pad = fsT * .9;
-        const t0 = cyT - n * fsT * 1.02 / 2 - fsT * .75 - pad, t1 = cyT + n * fsT * 1.02 / 2 + pad, e = pb * pb * (3 - 2 * pb), k2 = Math.min(1, e * 1.25);
+        const t0 = cyT - n * fsT * 1.02 / 2 - pad, t1 = cyT + n * fsT * 1.02 / 2 + pad, e = pb * pb * (3 - 2 * pb), k2 = Math.min(1, e * 1.25);
         const top = t0 * (1 - k2), bot = t1 + (H - t1) * k2; bx.style.top = top.toFixed(1) + 'px'; bx.style.height = (bot - top).toFixed(1) + 'px'; bx.style.opacity = (1 - Math.max(0, k2 - .85) / .15).toFixed(3); } }   /* Box um den Titel wächst mit dem Aufbau der Erde und gibt den Platz frei */
     isBuilt = pb > 0.999;
     { const gd = document.getElementById('gdrag'); if (isBuilt && !gd._t0) gd._t0 = performance.now(); if (!isBuilt) gd._t0 = 0; const on = isBuilt && !dragged && performance.now() - gd._t0 < 2400; if (gd._on !== on) { gd._on = on; gd.classList.toggle('on', on); } if (on) gd.style.transform = `translate(${CX}px, ${CY}px)`; }
@@ -1906,7 +1916,7 @@ nav.addEventListener('click', e => { if (e.target.closest('a')) setTimeout(() =>
 /* massive Schrift; die Auflösungsfront (wie die Partikel: grob von links nach rechts) radiert sie weich weg */
   const cv0Top = () => ctx.canvas.getBoundingClientRect().top;
   function drawTitle(pb) {
-    if (!titleCfg || pb >= .4) return;
+    if (!titleCfg || pb >= .4 || !fontOK) return;
     const {lines, fs, font, ls} = titleCfg, span = Math.max(1, tMaxX - tMinX);
     const TH = window.ostTHEME, tq = TH && TH.y ? TH.y(cv0Top() + tY()) : 0, TC = TH ? TH.T0.map((v, i) => Math.round(v + (TH.T1[i] - v) * tq)).join(',') : OSTC.inkd;   /* Schriftfarbe folgt dem Grund: auf Hell dunkel */
     const front = tMinX + span * ((pb - .03) / .22), feather = span * .12;
@@ -2770,7 +2780,9 @@ if (document.getElementById('tick')) {   /* Block „Hero“ kann im CMS fehlen 
   const fig = document.querySelector('.why-fig'), cv = fig && fig.querySelector('.why-chart');
   if (cv) {
     const g = cv.getContext('2d'), RM = matchMedia('(prefers-reduced-motion: reduce)').matches, RAMP = ' .:-=+*#%@', C = 12;
-    let W = 0, H = 0, dpr = 1, raf = 0, vis = false, k = RM ? 1 : 0, goal = 0, last = 0, inkC = '#16151a', accC = '#f0704f', colT = 0;
+    /* k läuft 0 → 1.3: bis 1 wächst die Linie von links unten nach rechts oben, die Zeichen darunter wachsen hinter ihr nach unten nach */
+    const KMAX = 1.3, DUR = 2.2;
+    let W = 0, H = 0, dpr = 1, raf = 0, vis = false, k = KMAX, run = false, last = 0, inkC = '#16151a', accC = '#f0704f', colT = 0;
     const size = () => { dpr = Math.min(2, devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); };
     const sm = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
     /* Kurve: flach links unten, steil nach rechts oben (wie Wachstum) */
@@ -2780,17 +2792,18 @@ if (document.getElementById('tick')) {   /* Block „Hero“ kann im CMS fehlen 
       if (now - last < 30) return; const dt = Math.min(.1, (now - last) / 1000); last = now;
       if (!W || !H) return;
       if (now - colT > 600) { colT = now; const h = fig.closest('section').querySelector('.why-h'); inkC = getComputedStyle(h).color; accC = getComputedStyle(document.documentElement).getPropertyValue('--p-acc').trim() || '#f0704f'; }
-      k += (goal - k) * (RM ? 1 : 1 - Math.exp(-dt * 1.6)); if (goal === 0 && k < .002) k = 0;
+      if (run) { k = Math.min(KMAX, k + dt * KMAX / DUR); if (k >= KMAX) run = false; }
       g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
       /* Kurve sitzt im Raster des ASCII-Hintergrunds: gleiche Zellgröße, gleiche Zellmitten, gleiche Schrift */
       const host = document.getElementById('frame'), hr = host.getBoundingClientRect(), cr = cv.getBoundingClientRect(), Cg = window.ostCW || 14;
       const ox = hr.left + host.clientLeft - cr.left, oy = hr.top + host.clientTop - cr.top, TH = window.ostTHEME, TB = TH ? TH.at(TH.t).bg : [235, 233, 228], bgC = `rgb(${TB.map(v => Math.round(v)).join(',')})`;
       g.font = `500 ${Cg * .8}px "JetBrains Mono", ui-monospace, monospace`; g.textAlign = 'center'; g.textBaseline = 'middle';
       const c0 = Math.ceil(-ox / Cg), c1 = Math.floor((W - ox) / Cg), r0 = Math.ceil(-oy / Cg - .5), r1 = Math.floor((H - oy) / Cg - .5);
-      const reach = k * W, hu = (now / 5200) % 1, hx = hu * reach, hyA = Math.sin(hu * Math.PI), hy = cy(hx / W);
+      const kl = Math.min(1, k), reach = (1 - Math.pow(1 - kl, 2)) * W, hu = (now / 5200) % 1, hx = hu * reach, hyA = Math.sin(hu * Math.PI), hy = cy(hx / W);
       const put = (ch, x, y, a, col) => { g.globalAlpha = 1; g.fillStyle = bgC; g.fillRect(x - Cg / 2, y - Cg / 2, Cg, Cg); g.globalAlpha = a; g.fillStyle = col; g.fillText(ch, x, y); };   /* ersetzt das Hintergrundzeichen dieser Zelle */
       for (let c = c0; c <= c1; c++) {
         const x = ox + c * Cg, u = x / W, yc = cy(u), on = x <= reach, edge = sm((reach - x) / 60) * sm(x / 80);
+        const grow = sm((reach - x) / (W * .28)) + (k > 1 ? sm((k - 1) / (KMAX - 1)) : 0);   /* wie weit die Zeichen hinter der Linie schon nach unten gewachsen sind */
         const fall = 210 + 230 * (.5 + .25 * Math.sin(c * .13) + .25 * Math.sin(c * .051 + 2));   /* je Spalte etwas anders lang – nie kurz */
         const y2 = cy(u, .78), y3 = cy(u, .6);
         for (let r = r0; r <= r1; r++) {
@@ -2801,7 +2814,7 @@ if (document.getElementById('tick')) {   /* Block „Hero“ kann im CMS fehlen 
           const glow = Math.max(0, 1 - Math.hypot(x - hx, y - hy) / 70) * hyA * (nz > .55 ? .5 : .12);
           if (Math.abs(d) < Cg * .55) { put('#', x, y, edge, accC); continue; }
           let v = 0;
-          if (d > 0) { v = .6 * Math.exp(-d / fall) * (.85 + .15 * Math.sin(c * 1.7 + r * 2.3 + now / 700)); if (hs > v * 1.3) v = 0; }   /* auch direkt unter der Linie gestreut, nach unten seltener */   /* nach unten immer seltener: gestreut, ohne Kante und ohne Löcher */
+          if (d > 0) { const lim = Math.min(1, grow) * H; v = .6 * Math.exp(-d / fall) * (.85 + .15 * Math.sin(c * 1.7 + r * 2.3 + now / 700)) * sm((lim - d) / 50); if (hs > v * 1.3) v = 0; }   /* auch direkt unter der Linie gestreut, nach unten seltener */   /* nach unten immer seltener: gestreut, ohne Kante und ohne Löcher */
           v = Math.min(1, v + glow * .6);
           if (v <= 0) {
             if ((Math.abs(y - y2) < Cg * .5 && c % 2 === 0) || (Math.abs(y - y3) < Cg * .5 && c % 3 === 0)) put('.', x, y, .35 * edge, inkC);
@@ -2815,10 +2828,18 @@ if (document.getElementById('tick')) {   /* Block „Hero“ kann im CMS fehlen 
       g.globalAlpha = 1;
     };
     new ResizeObserver(() => { size(); last = 0; }).observe(cv);
-    new IntersectionObserver(([e]) => { vis = e.isIntersecting; if (vis && innerWidth <= 900) goal = 1; if (vis && !raf) raf = requestAnimationFrame(frame); }, {rootMargin: '100px'}).observe(fig);   /* Handy: Diagramm baut sich sicher auf */
-    addEventListener('built', e => { if (e.detail === fig) goal = 1; });
-    addEventListener('unbuilt', e => { if (e.detail === fig && innerWidth > 900) goal = 0; });
-    if (RM) goal = 1;
+    /* Sichtbarkeit fürs Zeichnen */
+    new IntersectionObserver(([e]) => { vis = e.isIntersecting; if (vis && !raf) raf = requestAnimationFrame(frame); }, {rootMargin: '100px'}).observe(fig);
+    /* Animation: nur wenn man von oben hereinscrollt. Liegt das Diagramm unter dem Bild, wird es zurückgesetzt;
+       von unten (oder beim Laden mittendrin) ist es einfach fertig da. */
+    if (!RM) {
+      const r0 = fig.getBoundingClientRect(); if (r0.top > innerHeight) k = 0;
+      addEventListener('scroll', () => { const r = fig.getBoundingClientRect();
+        if (r.top > innerHeight + 40) { k = 0; run = false; }
+        else if (k === 0 && !run && r.top < innerHeight * .8) { run = true; if (!raf) raf = requestAnimationFrame(frame); }
+      }, {passive: true});
+      if (k === 0 && r0.top < innerHeight * .8) run = true;
+    }
   }
 }
 /* Leistungen: kleine Loop-Animationen in den Strich-Illustrationen (laufen nur, wenn sichtbar) */

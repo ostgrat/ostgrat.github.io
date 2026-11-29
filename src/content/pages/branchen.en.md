@@ -6,7 +6,7 @@ blocks:
 - type: globus
   ansicht: /uploads/bloecke/start-globus.jpg
   theme: dunkel
-  srHeading: Companies that cannot afford to fail
+  srHeading: We work with companies that cannot afford to fail.
   line1: From substations
   line2: to payment systems.
   sub: We know your risk, not just your IT.
