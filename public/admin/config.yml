@@ -139,7 +139,7 @@ collections:
         widget: list
         label_singular: Block
         thumbnail: ansicht
-        hint: Blöcke wählen, sortieren und befüllen. Hell/Dunkel pro Block bestimmt den Farbwechsel beim Scrollen.
+        hint: Blöcke wählen, sortieren und befüllen. Hell/Dunkel pro Block bestimmt den Farbwechsel beim Scrollen. Ein Klick in der Vorschau öffnet das passende Feld.
         types: &homeblocks
         - label: Leistungs-Hero mit Video
           name: intro
@@ -952,5 +952,5 @@ collections:
         i18n: duplicate
         label_singular: Block
         thumbnail: ansicht
-        hint: "Dieselben Blöcke wie auf der Startseite. Mit „Add Block“ wählen, mit den Pfeilen sortieren."
+        hint: "Dieselben Blöcke wie auf der Startseite. Mit „Add Block“ wählen, mit den Pfeilen sortieren. Ein Klick in der Vorschau öffnet das passende Feld."
         types: *homeblocks

@@ -58,6 +58,159 @@
       }, []);
     };
 
+    // ---------- Klick in der Vorschau → passendes Feld im Editor öffnen ----------
+    // Kein Markieren im Block-HTML nötig: Der angeklickte Text wird mit den Feldwerten des Blocks verglichen.
+    const norm = (s) => String(s ?? '')
+      .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')          // Markdown-Bilder
+      .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')        // Markdown-Links → Linktext
+      .replace(/<[^>]+>/g, ' ')                        // HTML-Tags
+      .replace(/[­​-‍⁠*_`#>~|]/g, '')
+      .replace(/\s+/g, ' ').trim().toLowerCase();
+    const SKIP = new Set(['type', 'theme', 'ansicht']);
+    const leaves = (v, path, out = []) => {
+      if (Array.isArray(v)) v.forEach((x, k) => leaves(x, `${path}.${k}`, out));
+      else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) { if (!SKIP.has(k)) leaves(x, `${path}.${k}`, out); }
+      else if (typeof v === 'string' && v.trim()) out.push({ path, raw: v, text: norm(v), link: /(link|anchor|href|url)$/i.test(path) || /^(\/|#|https?:)/.test(v.trim()) });
+      return out;
+    };
+    const fileName = (u) => { try { return decodeURIComponent(String(u).split(/[?#]/)[0].split('/').pop()); } catch { return ''; } };
+    const mediaUrl = (el, win) => {
+      if (el.tagName === 'IMG') return el.currentSrc || el.src;
+      if (el.tagName === 'VIDEO') return el.currentSrc || el.src || el.querySelector('source')?.src || el.poster;
+      const bg = win.getComputedStyle(el).backgroundImage.match(/url\(["']?([^"')]+)/);
+      return bg?.[1];
+    };
+
+    // Liefert { el, path } für die Stelle unter dem Mauszeiger, sonst den ganzen Block oder null
+    const matchField = (doc, x, y, target) => {
+      const root = target?.closest?.('[data-bi]');
+      if (!root) return null;
+      const bi = Number(root.dataset.bi);
+      const block = homeDraft?.blocks?.[bi];
+      if (!block) return null;
+      const L = leaves(block, `blocks.${bi}`);
+      // 1. Text: vom angeklickten Element nach außen, das innerste passende gewinnt
+      const pick = (t) => {
+        let best = null, score = 0, partial = 0;
+        for (const f of L) {
+          if (!f.text || f.link) continue;
+          let s = 0;
+          if (f.text === t) s = 3;
+          else if (t.length >= 3 && f.text.includes(t)) { s = 2 + t.length / f.text.length; partial++; }          // Teil eines Feldes (z. B. zweifarbiger Titel)
+          else if (f.text.length >= 3 && t.includes(f.text) && f.text.length / t.length > .6) s = 1 + f.text.length / t.length; // Element besteht fast nur aus dem Feld
+          if (s > score) { score = s; best = f; }
+        }
+        return score < 3 && partial > 1 ? null : best;   // Wort steckt in mehreren Feldern: weiter nach außen, bis es eindeutig ist
+      };
+      const own = (el) => norm([...el.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent).join(' '));
+      let amb = null;
+      for (let el = target; el && root.contains(el); el = el.parentElement) {
+        const t = norm(el.innerText ?? el.textContent);
+        if (t.length < 2) continue;
+        let best = pick(t);
+        if (!best) { const o = own(el); if (o.length >= 3) best = pick(o); }   // z. B. Titel als Textknoten neben einem Untertext
+        if (best) {   // Rahmen um das ganze Feld, nicht nur um ein Wort (Headline-Effekt zerlegt Titel in Spans)
+          let top = el;
+          for (let q = el.parentElement; q && q !== root && root.contains(q); q = q.parentElement) {
+            if (best.text.includes(norm(q.innerText ?? q.textContent))) top = q; else break;
+          }
+          return { el: top, path: best.path, bi };
+        }
+        if (!amb && t.length >= 3 && L.some((f) => !f.link && f.text.includes(t))) amb = el;
+      }
+      // Mehrdeutiges Wort (z. B. „wir“ in beiden Teilen eines zweifarbigen Titels): über die Position im umgebenden Text entscheiden
+      if (amb) {
+        for (let q = amb.parentElement; q && root.contains(q); q = q.parentElement) {
+          const qt = norm(q.innerText ?? q.textContent);
+          const r = doc.createRange(); r.setStart(q, 0); r.setEndBefore(amb);
+          const off = norm(r.toString() + 'x').length - 1;
+          const f = L.find((f) => { const i = f.text && !f.link ? qt.indexOf(f.text) : -1; return i >= 0 && off >= i && off <= i + f.text.length; });
+          if (f) return { el: amb, path: f.path, bi };
+        }
+      }
+      // 2. Bild oder Video: über den Dateinamen
+      const win = doc.defaultView;
+      for (const el of doc.elementsFromPoint(x, y)) {
+        if (!root.contains(el)) continue;
+        const name = fileName(mediaUrl(el, win) || '');
+        if (!name) continue;
+        const f = L.find((f) => fileName(f.raw) === name);
+        if (f) return { el, path: f.path, bi };
+      }
+      // 3. Sonst der Block selbst
+      return { el: root, path: `blocks.${bi}`, bi, block: true };
+    };
+
+    const tick = () => new Promise((r) => requestAnimationFrame(() => setTimeout(r, 40)));
+    const waitFor = async (fn, n = 25) => { for (let k = 0; k < n; k++) { const v = fn(); if (v) return v; await tick(); } return null; };
+    // Klappt Block und Unterlisten auf, scrollt zum Feld, setzt den Cursor hinein und markiert es kurz
+    const openField = async (path) => {
+      const seg = path.split('.');
+      let target = null;
+      // Sveltia zeichnet Listen und Einträge erst, wenn sie im Bild sind: notfalls hinscrollen und warten
+      const find = async (fn, near) => (await waitFor(fn, 4)) || (near?.scrollIntoView({ block: 'start' }), await waitFor(fn, 30));
+      for (let k = 1; k <= seg.length; k++) {
+        if (/^\d+$/.test(seg[k - 1])) {
+          const sec = document.querySelector(`[data-key-path="${seg.slice(0, k - 1).join('.')}"]`);
+          if (!sec) break;
+          const ownList = () => [...sec.querySelectorAll('.item-list')].find((el) => el.closest('[data-key-path]') === sec);
+          let list = await find(ownList, sec);
+          if (!list) {   // ganze Liste eingeklappt
+            const t = [...sec.querySelectorAll('button[aria-controls][aria-expanded="false"]')].find((el) => el.closest('[data-key-path]') === sec);
+            if (t) { t.click(); list = await waitFor(ownList); }
+          }
+          const wrap = list?.querySelectorAll(':scope > .item-wrapper')[Number(seg[k - 1])];
+          if (!wrap) break;
+          const item = await find(() => wrap.querySelector('.item'), wrap);
+          if (!item) break;
+          const tg = item.querySelector(':scope > .header button[aria-controls]');
+          if (tg?.getAttribute('aria-expanded') === 'false') { tg.click(); await tick(); }
+          target = item;
+        } else {
+          const kp = seg.slice(0, k).join('.');
+          const el = await find(() => document.querySelector(`[data-key-path="${kp}"]`), target);
+          if (!el) break;
+          target = el;
+        }
+      }
+      if (!target) return;
+      target.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      target.classList.remove('ost-flash'); void target.offsetWidth; target.classList.add('ost-flash');
+      const inp = target.matches('[data-key-path]') && target.querySelector('input:not([type=hidden]):not([readonly]), textarea:not([readonly]), [contenteditable="true"]');
+      if (inp) {
+        inp.focus({ preventScroll: true });
+        if (inp.setSelectionRange && /^(text|search|url|email|)$/.test(inp.type || '')) { const n = inp.value.length; inp.setSelectionRange(n, n); }
+      }
+    };
+
+    // Vorschau-Iframe verdrahten: Hover-Rahmen, Klick öffnet das Feld, Links und Formulare bleiben in der Vorschau
+    const wirePreview = (frame) => {
+      const doc = frame.contentDocument, win = frame.contentWindow;
+      if (!doc || !win) return;
+      const st = doc.createElement('style');
+      st.textContent = '[data-ost-edit]{outline:1px solid #f0704f!important;outline-offset:3px}[data-ost-edit=block]{outline-style:dashed!important;outline-offset:-1px}';
+      doc.head.appendChild(st);
+      let hov = null;
+      const mark = (m) => {
+        const el = m?.el || null;
+        if (el === hov) return;
+        hov?.removeAttribute('data-ost-edit');
+        hov = el;
+        el?.setAttribute('data-ost-edit', m.block ? 'block' : 'field');
+      };
+      win.addEventListener('mouseover', (e) => mark(matchField(doc, e.clientX, e.clientY, e.target)), true);
+      doc.documentElement.addEventListener('mouseleave', () => mark(null));
+      win.addEventListener('click', (e) => {
+        const a = e.target.closest?.('a[href]');
+        if (a && !a.getAttribute('href').startsWith('#')) e.preventDefault();
+        const m = matchField(doc, e.clientX, e.clientY, e.target);
+        if (!m) return;
+        activeBlock = m.bi;   // Vorschau bleibt, wo sie ist, statt zum Blockanfang zu springen
+        openField(m.path);
+      }, true);
+      win.addEventListener('submit', (e) => e.preventDefault(), true);
+    };
+
     // ---------- Startseite: echte Seite (/vorschau/) mit allen Effekten, aus dem Entwurf gerendert ----------
     // Bei Änderungen wird im Hintergrund eine neue Vorschau geladen und erst getauscht, wenn sie fertig ist (kein Flackern).
     let homeDraft = null;
@@ -96,6 +249,7 @@
           f.src = `${location.origin}/vorschau/`;
           f.className = 'next';
           f.addEventListener('load', () => {
+            wirePreview(f);
             if (activeBlock != null) frameScroll(f, activeBlock, false);
             else f.contentWindow.scrollTo(0, oldY);
             setTimeout(() => {   // Seitenskripte kurz anlaufen lassen, dann tauschen

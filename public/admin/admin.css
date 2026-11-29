@@ -58,3 +58,7 @@
 .variable-type-described button[aria-label="FAQ mit Kontaktkasten"] .content::before { background-image:url(/uploads/bloecke/start-faq.jpg); aspect-ratio:960/563 }
 [data-typed-key-path$="<kontakt>.ansicht"] .field-wrapper::before { background-image:url(/uploads/bloecke/start-kontakt.jpg); aspect-ratio:960/563 }
 .variable-type-described button[aria-label="Kontakt mit Formular"] .content::before { background-image:url(/uploads/bloecke/start-kontakt.jpg); aspect-ratio:960/563 }
+
+/* Klick in der Vorschau: Feld im Editor kurz orange umranden */
+@keyframes ost-flash { 0%, 55% { outline-color:#f0704f } 100% { outline-color:transparent } }
+.ost-flash { outline:1px solid transparent; outline-offset:4px; border-radius:4px; animation:ost-flash 1.8s ease-out }
