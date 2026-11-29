@@ -111,7 +111,8 @@
     }
 
     CMS.registerPreviewStyle('/styles/fonts.css');
-    CMS.registerPreviewStyle(`main.preview{min-height:100vh}.preview .blk:last-child{padding-bottom:96px}
+    CMS.registerPreviewStyle(`html,body{margin:0;padding:0;overflow:hidden;background:#0f0e12}
+      main.preview{min-height:100vh}.preview .blk:last-child{padding-bottom:96px}
       .ost-home-preview{position:relative;height:100vh;overflow:hidden;background:#0f0e12}
       .ost-home-preview iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transition:opacity .25s}
       .ost-home-preview iframe.next{opacity:0;pointer-events:none}
