@@ -1727,7 +1727,7 @@ video{pointer-events:none}   /* dekorative Videos: keine Browser-Bedienelemente 
 @media(max-width:900px){
   .rev .why-grid > .why-card + .why-card::before{display:block!important;transform:none!important}
   /* Facts-Diagramm liegt unter dem Seitenraster */
-  .side-grid{z-index:6!important}
+  .side-grid{z-index:6!important;top:52px}   /* Seitenlinien erst unter der Navbar */
   /* Team: kein Parallax im Foto */
   .team-move{inset:0!important;top:0!important;bottom:0!important;transform:none!important;translate:none!important;transition:none!important}
   /* Progress: reiner Crossfade zwischen den Schritten, sonst ändert sich nichts */
