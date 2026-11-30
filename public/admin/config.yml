@@ -133,6 +133,16 @@ collections:
       format: json
       i18n: true
       fields:
+      - label: SEO (Google und Teilen)
+        name: seo
+        widget: object
+        i18n: true
+        collapsed: true
+        summary: '{{fields.title}}'
+        hint: So erscheint die Startseite in Google und beim Teilen eines Links.
+        fields:
+        - { label: Titel im Browser-Tab und in Google, name: title, widget: string, i18n: true, hint: 'Höchstens etwa 60 Zeichen.' }
+        - { label: Beschreibung für Google, name: description, widget: text, i18n: true, hint: 'Etwa 140 bis 160 Zeichen: was Sie anbieten, für wen, wo.' }
       - label: Blöcke
         name: blocks
         i18n: duplicate

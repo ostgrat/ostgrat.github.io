@@ -7,6 +7,7 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const enFiles = import.meta.glob('../data/home.en.json', { eager: true, import: 'default' });
 const home: any = lang === 'en' ? (Object.values(enFiles)[0] ?? homeDe) : homeDe;
-const title = lang === 'en' ? 'Ostgrat – Security for mid-sized companies' : 'Ostgrat – Sicherheit für den Mittelstand';
+const title = home.seo?.title || (lang === 'en' ? 'Ostgrat – Cybersecurity for mid-sized companies' : 'Ostgrat – Cybersecurity für den Mittelstand');   // aus dem CMS: Startseite → SEO
+const description = home.seo?.description;
 ---
-<FramePage lang={lang} title={title} alt={lang === 'en' ? '/' : '/en/'} blocks={home.blocks} home />
+<FramePage lang={lang} title={title} description={description} alt={lang === 'en' ? '/' : '/en/'} blocks={home.blocks} home />

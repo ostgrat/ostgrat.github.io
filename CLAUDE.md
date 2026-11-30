@@ -68,6 +68,14 @@ Deutsch ist Standard (ohne Präfix), Englisch liegt unter `/en/`.
 - Sveltia ist über `package-lock.json` fest auf eine Version gesetzt. Nur bewusst aktualisieren.
 - Nach einem Update im Demo-Modus (`backend: name: test-repo`) prüfen: Klick in der Vorschau öffnet das Feld, Sprachwechsel bleibt an der Stelle, Block-Screenshots im Add-Block-Menü.
 
+## Build, Schriften, SEO
+
+- **Build** (`npm run build`): Schriften vorbereiten → `astro build` → `scripts/optimize-images.mjs` (verkleinert Bilder in `dist/` an Ort und Stelle, Logos `cert-*`/`logo-*` auf 200 px Höhe, sonst max. 2000 px breit) → `scripts/minify-html.mjs` (HTML, CSS und JS in `dist/`). Quellen in `src/` und `public/` bleiben unverändert.
+- **Minify:** Namen werden nicht gekürzt, aber Terser entfernt scheinbar ungenutzte Variablen. Keine globale Variable gleich heißen lassen wie eine lokale, die sie als Standardwert nutzt (Beispiel: `HCTX` vs. `hctx` in `drawHeader`).
+- **Schriften nur selbst gehostet:** PP-Schriften und Erode unter `public/schriften/`, JetBrains Mono über `@fontsource` (`scripts/prepare.mjs`). Keine Google Fonts, auch nicht im Studio. Das Footer-Logo „OSTGRAT“ ist ein Vektorpfad, keine Schrift.
+- **SEO:** Startseite im CMS unter „SEO (Google und Teilen)“ (`seo.title`, `seo.description` in `home.json`/`home.en.json`); Seiten über `title` und `description`, Blogbeiträge über `excerpt`. `FramePage.astro` gibt Beschreibung, Canonical und Open-Graph-Tags aus.
+- **Tablet (601–900 px)** verhält sich wie Mobil: kein eingezogener Rahmen, nur die Seitenlinien (`.side-grid`).
+
 ## Prüfen vor dem Push
 
 - `npm run build` muss durchlaufen.

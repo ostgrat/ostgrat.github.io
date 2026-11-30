@@ -192,9 +192,9 @@ const R = {
   <div class="gdrag" id="gdrag" aria-hidden="true" hidden></div>
   <div class="panel hidden" id="gpanel">
     <h2><span>Globus-Parameter</span><span>H</span></h2>
-    <div class="row"><label>Dichte <b id="gv-density"></b></label><input id="gdensity" type="range" min="50" max="200" step="2" value="96"></div>
-    <div class="row"><label>Rotation <b id="gv-speed"></b></label><input id="gspeed" type="range" min="0" max="20" step="0.5" value="4"></div>
-    <div class="row"><label>Maus-Einfluss <b id="gv-mouse"></b></label><input id="gmouse" type="range" min="0" max="3" step="0.1" value="1"></div>
+    <div class="row"><label for="gdensity">Dichte <b id="gv-density"></b></label><input id="gdensity" type="range" min="50" max="200" step="2" value="96"></div>
+    <div class="row"><label for="gspeed">Rotation <b id="gv-speed"></b></label><input id="gspeed" type="range" min="0" max="20" step="0.5" value="4"></div>
+    <div class="row"><label for="gmouse">Maus-Einfluss <b id="gv-mouse"></b></label><input id="gmouse" type="range" min="0" max="3" step="0.1" value="1"></div>
     <p class="hint">Taste H blendet das Panel aus.</p>
   </div>
 </section></div>`,

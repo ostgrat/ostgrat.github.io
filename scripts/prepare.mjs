@@ -5,12 +5,7 @@ import { readFileSync, writeFileSync, mkdirSync, copyFileSync } from 'node:fs';
 import { buildSync } from 'esbuild';
 
 const fonts = [
-  ['ibm-plex-serif', [400, 500]],
-  ['space-grotesk', [300, 400, 500, 600]],
-  ['jetbrains-mono', [500]],
-  ['ibm-plex-mono', [500]],
-  ['space-mono', [400]],
-  ['vt323', [400]],
+  ['jetbrains-mono', [500]],   // Ziffern in Listen (.sv-n, .ti-steps .n); übrige Schriften liegen in public/schriften/
 ];
 const subsets = ['latin', 'latin-ext'];
 

@@ -1,4 +1,8 @@
 {
+  "seo": {
+    "title": "Ostgrat – Cybersecurity für den Mittelstand",
+    "description": "Managed SOC, Pentest & Red Teaming, OT-Security und NIS2-Umsetzung aus Linz. Wir schützen IT und Produktion mittelständischer Unternehmen – rund um die Uhr."
+  },
   "blocks": [
     {
       "type": "hero",

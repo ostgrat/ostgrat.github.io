@@ -83,7 +83,7 @@ const SETTINGS = {
 const S = SETTINGS;
 
 let REVS = null;
-const gsec = document.querySelector('#gscroll section'), hdr = document.getElementById('hdr'), hfx = document.getElementById('hfx'), hctx = hfx.getContext('2d');
+const gsec = document.querySelector('#gscroll section'), hdr = document.getElementById('hdr'), hfx = document.getElementById('hfx'), HCTX = hfx.getContext('2d');   /* eigener Name: Minifier verwechselt ihn sonst mit dem lokalen hctx in drawHeader */
 /* Laufband und Bottom-Bar bekommen dieselbe Grund-Ebene wie die Navbar */
 let BARFX = null;   /* erst beim ersten Zeichnen anlegen – die Bottom-Bar steht weiter unten im Dokument */
 const barfx = () => BARFX || (BARFX = ['.tick'].map(q => document.querySelector(q)).filter(Boolean).map(el => { const cv = document.createElement('canvas'); cv.className = 'hfx'; cv.setAttribute('aria-hidden', 'true'); el.prepend(cv); return {el, cv, ctx: cv.getContext('2d'), key: ''}; }));
@@ -619,7 +619,7 @@ function frame(now) {
 }
 /* Navbar-Ebene: gleiches Raster, nur Grundrauschen, kein Licht – klein genug für 2D, zeichnet nur bei Änderungen */
 const hhash = (x, y, s) => { let h = Math.imul(x, 1597334677) ^ Math.imul(y, 3812015801) ^ Math.imul(s, 2654435769); h ^= h >>> 16; h = Math.imul(h, 2246822519); h ^= h >>> 13; return (h >>> 0) / 4294967295; };
-function drawHeader(t, ox, oy, hr, T, cvs = hfx, ctx = hctx, st = drawHeader) {
+function drawHeader(t, ox, oy, hr, T, cvs = hfx, ctx = HCTX, st = drawHeader) {
   const k = dpr, hw = Math.round(hr.width * k), hh = Math.round(hr.height * k);
   const r0 = Math.floor((hr.top - oy) / cw), r1 = Math.floor((hr.bottom - oy) / cw), tb = Math.floor(t * 8);
   const key = hw + ',' + hh + ',' + Math.round((hr.top - oy) * 4) + ',' + tb + ',' + THEME.t;
@@ -745,6 +745,7 @@ if (document.getElementById('mon')) {   /* Block „Hero“ kann im CMS fehlen *
   const reset = () => { bars = []; path = []; lens = [0]; d = 0; v = rnd(.35, .65); pause = null; inc.classList.remove('on'); while (bars.length < 6) addBar(); d = lens[lens.length - 1] * .2; };
   /* vertikal mittig zum Hero-Text */
   const place = () => {
+    box.classList.add('placed');   /* erst ab jetzt sichtbar – sonst springt sie beim Laden an ihren Platz */
     if (innerWidth <= 900) { box.style.top = ''; box.style.height = ''; return; }
     /* mittig zum Textblock – gemessen über offsetTop, damit Einblend-/Parallax-Verschiebungen das Ergebnis nicht verfälschen */
     const cp = document.querySelector('.hero .copy'); let t = 0; for (let e = cp; e && e !== hero; e = e.offsetParent) t += e.offsetTop;
@@ -956,27 +957,19 @@ if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
    Alles liegt in localStorage. Öffnet das Studio die Seite als Vorschau im iframe, wendet die Vorschau Änderungen über das storage-Event an. */
 {
   const PP = ['PP Fragment Serif','PP Fragment Glare','PP Fragment Text','PP Fragment Sans','Erode','PP Altera Serif','PP Model Sans','PP Model Mono'];   /* hochgeladene Schriften, liegen unter /schriften/ */
-  const HEAD = [...PP, 'Noto Serif JP','Instrument Serif','Newsreader','Fraunces','Source Serif 4','Libre Caslon Text','EB Garamond','Cormorant Garamond','Gloock','Young Serif','Spectral','Literata','IBM Plex Serif','Crimson Pro','Bodoni Moda','Playfair Display','DM Serif Display','Libre Baskerville','Lora','Inter Tight','Manrope','Space Grotesk','Instrument Sans','Schibsted Grotesk'];
-  const BODY = ['PP Fragment Sans','PP Fragment Text','PP Model Sans','PP Model Mono','PP Fragment Serif','PP Fragment Glare','PP Altera Serif','Erode', 'Space Grotesk','Red Hat Text','Inter Tight','Inter','Manrope','DM Sans','IBM Plex Sans','Instrument Sans','Geist','Figtree','Onest','Hanken Grotesk','Schibsted Grotesk','Public Sans','Work Sans','Sora','Albert Sans','Funnel Sans','Host Grotesk','Mona Sans','Familjen Grotesk','Archivo','Geologica','Plus Jakarta Sans','Outfit','Rethink Sans','Bricolage Grotesque'];
+  const HEAD = [...PP];   /* nur selbst gehostete Schriften (liegen im Repo unter /schriften/) – keine Google Fonts */
+  const BODY = ['PP Model Sans','PP Model Mono','PP Fragment Sans','PP Fragment Text','PP Fragment Serif','PP Fragment Glare','PP Altera Serif','Erode'];
   const DEF = {h:'Erode', b:'PP Model Sans', hw:'', bw:'', hs:108, bs:88, hl:80, bl:117, ht:0, bt:1}, K = 'ostgrat-fonts-3';   /* Standard = von Sascha im Studio gewählt (28.11.); Headline-Zeilenhöhe 29.11. leicht erhöht */
   const read = () => { const c = {...DEF}; try { const s = JSON.parse(localStorage.getItem(K) || '{}'); if (s.hl == 77) { s.hl = 80; localStorage.setItem(K, JSON.stringify(s)); } Object.assign(c, s); } catch (e) {} return c; };   /* gespeicherter alter Standard 77 wandert mit */
   let cur = read();
   try { localStorage.removeItem('ostgrat-fsize'); localStorage.removeItem('ostgrat-fonts-2'); } catch (e) {}   /* alte Regler und Auswahl */
-  const loaded = new Set(['IBM Plex Serif','Space Grotesk']);
+  const loaded = new Set();
   const $ = id => document.getElementById(id), msg = $('ftm');
   const say = t => { if (msg) msg.textContent = t; };
   const load = name => new Promise(res => {
     if (loaded.has(name)) return res(true);
     if (PP.includes(name)) return document.fonts.load(`400 20px "${name}"`).then(() => { loaded.add(name); res(true); }, () => res(false));
-    const fam = name.trim().replace(/ +/g, '+'), Q = [':wght@100;200;300;400;500;600;700;800;900', ':wght@300;400;500;600;700', ':wght@400;500;600;700', ':wght@400;600', ''];
-    const add = i => {
-      const l = document.createElement('link'); l.rel = 'stylesheet';
-      l.href = `https://fonts.googleapis.com/css2?family=${fam}${Q[i]}&display=swap`;
-      l.onload = () => { loaded.add(name); document.fonts.load(`400 20px "${name}"`).then(() => res(true), () => res(true)); };
-      l.onerror = () => { l.remove(); i + 1 < Q.length ? add(i + 1) : res(false); };
-      document.head.append(l);
-    };
-    add(0);
+    res(false);   /* andere Schriften werden nicht nachgeladen: alles bleibt selbst gehostet */
   });
 
   /* Rolle eines Elements = erste Schrift seiner font-family; jeder Wert wird pro Element aus dem Original berechnet, die Abstufungen bleiben */
@@ -1002,7 +995,7 @@ if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
   };
   const inSide = () => document.documentElement.classList.contains('sb-on');   /* Seite selbst ist ausgeblendet, die Vorschau rendert */
   const render = async quiet => {
-    for (const d of ['h', 'b']) if (!(await load(cur[d]))) { say(`„${cur[d]}“ konnte nicht geladen werden – Schreibweise wie auf fonts.google.com?`); cur[d] = DEF[d]; }
+    for (const d of ['h', 'b']) if (!(await load(cur[d]))) { say(`„${cur[d]}“ liegt nicht im Projekt – nur Schriften aus /schriften/ sind möglich.`); cur[d] = DEF[d]; }
     const r = document.documentElement.style;
     r.setProperty('--fh', `"${cur.h}"`); r.setProperty('--fb', `"${cur.b}"`);
     if (!inSide()) { typeApply(); titleWeight(); relayout(); dispatchEvent(new Event('ostgrat-font')); }
@@ -1069,6 +1062,7 @@ if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
   addEventListener('storage', e => { if (e.key === K) { cur = read(); render(true); } });   /* Vorschau im Studio folgt dem Bedienfeld */
   addEventListener('ostgrat-side', () => render(true));   /* Studio geschlossen: Seite selbst wieder anpassen */
   sync();
+  if (!inSide()) { typeApply(); titleWeight(); }   /* sofort, nicht erst wenn alle Schriften geladen sind – sonst springt die Seite */
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => render(true));
 }
 
@@ -2213,7 +2207,7 @@ if (document.getElementById('tick')) {   /* Block „Hero“ kann im CMS fehlen 
   const fit = () => {
     while (row.children.length > 1) row.lastElementChild.remove();
     const gw = g0.getBoundingClientRect().width; if (!gw) return;
-    for (let n = Math.ceil(innerWidth / gw) + 1; n > 0; n--) { const c = g0.cloneNode(true); c.setAttribute('aria-hidden', 'true'); row.append(c); }
+    for (let n = Math.ceil(innerWidth / gw) + 1; n > 0; n--) { const c = g0.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.querySelectorAll('a,[tabindex]').forEach(a => a.setAttribute('tabindex', '-1')); row.append(c);   /* Kopien: nicht per Tab erreichbar */ }
     tk.style.setProperty('--tkw', gw.toFixed(2)); tk.style.setProperty('--tkd', (gw / SPEED).toFixed(2) + 's');
   };
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(fit); fit();
@@ -3374,18 +3368,16 @@ document.querySelectorAll('.sv-row').forEach(r=>r.addEventListener('click',e=>{i
   const SS=4;let key='',ver=0;
   const build=()=>{const Cg=window.ostCW||14,host=document.getElementById('frame');const W=box.clientWidth;if(!W||!host)return;
     const hr=host.getBoundingClientRect(),br=box.getBoundingClientRect(),fx=br.left-hr.left-host.clientLeft,fy=br.top+parseFloat(getComputedStyle(box).paddingTop)-hr.top-host.clientTop;
-    const lines=['OSTGRAT'],font=s=>`700 ${s}px "Space Grotesk", system-ui, sans-serif`;
-    const m=document.createElement('canvas').getContext('2d');m.font=font(100);if('letterSpacing' in m)m.letterSpacing='-2px';
-    const wid=Math.max(...lines.map(l=>{const t=m.measureText(l);return t.actualBoundingBoxLeft+t.actualBoundingBoxRight;})),asc=m.measureText('OSTGRAT').actualBoundingBoxAscent;
-    const fs=100*(W-Cg)/wid,capH=asc*fs/100,lh=capH*1.22,Hh=Math.ceil((capH+(lines.length-1)*lh)/Cg+1)*Cg;
+    /* Schriftzug als Vektorpfad (aus Space Grotesk 600 nachgezeichnet, −0,02 em Laufweite) – keine Schriftdatei nötig */
+    const LOGO=window.ostLogoPath||(window.ostLogoPath=new Path2D('M337 14Q207 14 130 -58Q52 -131 52 -267V-433Q52 -569 130 -642Q207 -714 337 -714Q468 -714 545 -642Q622 -569 622 -433V-267Q622 -131 545 -58Q468 14 337 14ZM337 -94Q415 -94 458 -140Q502 -185 502 -263V-437Q502 -515 458 -560Q415 -606 337 -606Q260 -606 216 -560Q173 -515 173 -437V-263Q173 -185 216 -140Q260 -94 337 -94ZM964 14Q884 14 822 -14Q761 -43 726 -97Q691 -151 691 -229V-255H810V-229Q810 -160 852 -126Q894 -92 964 -92Q1035 -92 1071 -121Q1107 -150 1107 -196Q1107 -227 1090 -246Q1073 -266 1040 -278Q1008 -290 962 -301L932 -307Q863 -323 812 -348Q762 -372 735 -411Q708 -450 708 -513Q708 -576 738 -621Q768 -666 823 -690Q878 -714 952 -714Q1026 -714 1084 -689Q1142 -664 1176 -614Q1209 -564 1209 -489V-456H1090V-489Q1090 -532 1073 -558Q1056 -584 1025 -596Q994 -608 952 -608Q890 -608 858 -584Q826 -560 826 -516Q826 -488 840 -468Q855 -449 884 -436Q912 -424 955 -415L985 -408Q1057 -392 1111 -368Q1165 -343 1196 -303Q1226 -263 1226 -199Q1226 -136 1194 -88Q1161 -40 1102 -13Q1044 14 964 14ZM1476 0V-591H1267V-700H1805V-591H1596V0ZM2122 14Q2048 14 1990 -18Q1931 -51 1896 -114Q1862 -176 1862 -267V-433Q1862 -569 1938 -642Q2014 -714 2142 -714Q2270 -714 2339 -646Q2408 -577 2408 -461V-457H2290V-465Q2290 -505 2274 -537Q2258 -569 2225 -588Q2192 -606 2142 -606Q2068 -606 2026 -560Q1983 -515 1983 -435V-265Q1983 -186 2026 -139Q2068 -92 2144 -92Q2220 -92 2255 -133Q2290 -174 2290 -238V-250H2113V-352H2408V0H2298V-69H2281Q2273 -51 2256 -32Q2239 -12 2208 1Q2176 14 2122 14ZM2520 0V-700H2819Q2885 -700 2934 -677Q2983 -654 3010 -612Q3038 -571 3038 -513V-502Q3038 -437 3007 -398Q2976 -359 2932 -341V-325Q2971 -323 2994 -298Q3016 -273 3016 -231V0H2896V-214Q2896 -239 2882 -254Q2869 -270 2839 -270H2641V0ZM2641 -379H2807Q2859 -379 2888 -406Q2918 -434 2918 -480V-489Q2918 -536 2889 -564Q2860 -591 2807 -591H2641ZM3083 0 3275 -700H3484L3676 0H3552L3510 -160H3249L3207 0ZM3277 -270H3482L3388 -625H3371ZM3910 0V-591H3701V-700H4239V-591H4030V0Z')),LB=[52,-714,4239,14];
+    const s=(W-Cg)/(LB[2]-LB[0]),capH=-LB[1]*s,Hh=Math.ceil(capH/Cg+1)*Cg;
     cv.style.height=Hh+'px';
     const k=[Cg,W,Math.round(fx),Math.round(fy)].join();if(k===key)return;key=k;
     const c0=Math.ceil(fx/Cg),c1=Math.floor((fx+W)/Cg),r0=Math.floor(fy/Cg),r1=Math.floor((fy+Hh)/Cg),nc=c1-c0+1,nr=r1-r0+1;
     const off=document.createElement('canvas');off.width=nc*SS;off.height=nr*SS;const o=off.getContext('2d');
     /* Zelle (c,r) deckt x ∈ [(c-.5)Cg,(c+.5)Cg], y ∈ [r·Cg,(r+1)Cg] im Rahmen ab */
     const X0=(c0-.5)*Cg,Y0=r0*Cg;o.setTransform(SS/Cg,0,0,SS/Cg,-X0*SS/Cg,-Y0*SS/Cg);
-    o.font=font(fs);if('letterSpacing' in o)o.letterSpacing=(-2*fs/100)+'px';o.fillStyle='#000';
-    lines.forEach((l,i)=>{const t=o.measureText(l),w=t.actualBoundingBoxLeft+t.actualBoundingBoxRight;o.fillText(l,fx+(W-w)/2+t.actualBoundingBoxLeft,fy+Cg*.5+capH+i*lh);});
+    o.fillStyle='#000';o.save();o.translate(fx+Cg/2-LB[0]*s,fy+Cg*.5+capH);o.scale(s,s);o.fill(LOGO);o.restore();
     const d=o.getImageData(0,0,off.width,off.height).data,out=new Uint8Array(nc*nr);
     for(let r=0;r<nr;r++)for(let c=0;c<nc;c++){let s=0;for(let y=0;y<SS;y++)for(let x=0;x<SS;x++)s+=d[((r*SS+y)*off.width+c*SS+x)*4+3];out[r*nc+c]=Math.round(s/(SS*SS));}
     window.ostMark={c0,r0,nc,nr,cw:Cg,data:out,ver:++ver,up:0};};

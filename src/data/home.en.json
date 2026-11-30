@@ -1,4 +1,8 @@
 {
+  "seo": {
+    "title": "Ostgrat – Cybersecurity for mid-sized companies",
+    "description": "Managed SOC, pentest & red teaming, OT security and NIS2 compliance from Linz, Austria. We protect the IT and production of mid-sized companies around the clock."
+  },
   "blocks": [
     {
       "type": "hero",
