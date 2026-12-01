@@ -8,13 +8,13 @@
       "type": "hero",
       "ansicht": "/uploads/bloecke/start-hero.jpg",
       "theme": "dunkel",
-      "kicker": "Cybersecurity von IT bis OT",
-      "line1": "Sicherheit für",
-      "line2": "den Mittelstand.",
-      "highlight": "Auf Konzern-Niveau.",
-      "lead": "Wir schützen IT und Produktion von Unternehmen, die zu groß für Standardlösungen und zu klein für ein eigenes Security-Team sind. Unser Red Team greift jedes System an, das wir aufbauen. Unser SOC wacht rund um die Uhr.",
       "ctaLabel": "Beratung vereinbaren",
       "ctaLink": "#kontakt",
+      "line1": "Sicherheit für",
+      "line2": "den Mittelstand.",
+      "kicker": "Cybersecurity von IT bis OT",
+      "highlight": "Auf Konzern-Niveau.",
+      "lead": "Wir schützen IT und Produktion von Unternehmen, die zu groß für Standardlösungen und zu klein für ein eigenes Security-Team sind. Unser Red Team greift jedes System an, das wir aufbauen. Unser SOC wacht rund um die Uhr.",
       "ticker": [
         "24/7 Security Operations Center",
         "Reaktion in unter 15 Minuten",
@@ -35,8 +35,12 @@
       "ansicht": "/uploads/bloecke/start-fakten.jpg",
       "theme": "hell",
       "heading": "IT- und OT-Sicherheit.\nUnabhängig geprüft.",
+      "ctaLabel": "",
+      "ctaLink": "",
       "sub": "In unter 15 Minuten im Einsatz – rund um die Uhr.",
       "text": "Drei Leistungen, ein Team: Spezialistinnen und Spezialisten, die Ihre Systeme kennen.",
+      "linkLabel": "",
+      "linkHref": "",
       "services": [
         {
           "title": "Managed SOC",
@@ -122,10 +126,10 @@
       "ansicht": "/uploads/bloecke/start-team.jpg",
       "theme": "hell",
       "heading": "65 Menschen in Linz, die Ihre Systeme kennen.",
-      "lead": "Pentester, SOC-Analystinnen, OT-Ingenieure und Beraterinnen – keine Callcenter, keine Subunternehmer.",
-      "hint": "Wer hinter Ostgrat steht und wem Sie im Ernstfall vertrauen.",
       "ctaLabel": "Das ganze Team",
       "ctaLink": "/ueber-uns/",
+      "lead": "Pentester, SOC-Analystinnen, OT-Ingenieure und Beraterinnen – keine Callcenter, keine Subunternehmer.",
+      "hint": "Wer hinter Ostgrat steht und wem Sie im Ernstfall vertrauen.",
       "image": "/uploads/start/team-gruppe.jpg",
       "imageAlt": "Das Ostgrat-Team vor dem Büro in Linz"
     },
@@ -134,7 +138,11 @@
       "ansicht": "/uploads/bloecke/start-nis2.jpg",
       "theme": "hell",
       "heading": "Wir machen Sie NIS2-konform.",
+      "ctaLabel": "Zum NIS2-Check",
+      "ctaLink": "/nis2-check/",
       "text": "Mit [NIS2](/nis2-check/) werden Risikomanagement, Meldepflichten und die Haftung der Geschäftsführung für viele Mittelständler verbindlich. Wir klären, ob Sie betroffen sind, schließen die Lücken und dokumentieren alles so, dass es vor Behörde und Audit hält.",
+      "image": "/uploads/start/aufbauen.jpg",
+      "imageAlt": "Serverschrank mit sauber geführten Netzwerkkabeln",
       "steps": [
         {
           "title": "Betroffenheitscheck",
@@ -148,21 +156,16 @@
           "title": "Umsetzung und Selbstdeklaration",
           "text": "Begleitet bis zur Meldung an die Behörde."
         }
-      ],
-      "image": "/uploads/start/aufbauen.jpg",
-      "imageAlt": "Serverschrank mit sauber geführten Netzwerkkabeln",
-      "ctaLabel": "Zum NIS2-Check",
-      "ctaLink": "/nis2-check/"
+      ]
     },
     {
       "type": "redteam",
       "ansicht": "/uploads/bloecke/start-redteam.jpg",
       "theme": "hell",
       "heading": "Was wir aufbauen,",
-      "headingAccent": "greifen wir selbst an.",
-      "text": "So arbeiten wir: Jede Maßnahme durchläuft drei Schritte. Wir setzen sie um, unser eigenes Red Team versucht sie zu knacken, und erst dann geht sie live – rund um die Uhr überwacht von unserem SOC in Linz.",
       "ctaLabel": "Fallstudien ansehen",
       "ctaLink": "/blog/",
+      "text": "So arbeiten wir: Jede Maßnahme durchläuft drei Schritte. Wir setzen sie um, unser eigenes Red Team versucht sie zu knacken, und erst dann geht sie live – rund um die Uhr überwacht von unserem SOC in Linz.",
       "steps": [
         {
           "title": "Aufbauen",
@@ -182,7 +185,8 @@
           "image": "/uploads/start/ueberwachen.jpg",
           "imageAlt": "Leuchtende Glasfaserenden vor dunklem Hintergrund"
         }
-      ]
+      ],
+      "headingAccent": "greifen wir selbst an."
     },
     {
       "type": "warum",
@@ -216,60 +220,64 @@
       "intro": "Vom ersten Pentest bis zum Anruf um drei Uhr nachts. Sie sprechen mit den Menschen, die testen, überwachen und reagieren.",
       "items": [
         {
+          "anchor": "",
           "title": "Managed SOC",
           "text": "Wir überwachen Ihre Systeme rund um die Uhr aus unserem SOC in Linz und greifen im Ernstfall selbst ein, statt nur zu alarmieren.",
+          "link": "/managed-soc/",
           "label1": "Einstieg",
           "value1": "ab € 2.400 / Monat",
           "label2": "Dauer",
           "value2": "Start in 4 Wochen",
           "video": "/uploads/start/sv-soc.mp4",
-          "poster": "/uploads/start/sv-soc.jpg",
-          "link": "/managed-soc/"
+          "poster": "/uploads/start/sv-soc.jpg"
         },
         {
+          "anchor": "",
           "title": "Pentest & Red Teaming",
           "text": "Unser Red Team zeigt, wie weit ein echter Angreifer in Netzwerk, Web, Cloud und Organisation käme. Sie erhalten eine priorisierte Maßnahmenliste und einen Nachtest.",
+          "link": "/pentest-red-teaming/",
           "label1": "Einstieg",
           "value1": "ab € 6.900",
           "label2": "Dauer",
           "value2": "1 bis 3 Wochen",
           "video": "/uploads/start/sv-pentest.mp4",
-          "poster": "/uploads/start/sv-pentest.jpg",
-          "link": "/pentest-red-teaming/"
+          "poster": "/uploads/start/sv-pentest.jpg"
         },
         {
+          "anchor": "",
           "title": "Incident Response",
           "text": "Ein Retainer mit garantierter Reaktionszeit: Wir dämmen Vorfälle ein, sichern Spuren und bringen den Betrieb zurück. Inklusive einer Notfallübung pro Jahr.",
+          "link": "/managed-soc/#incident-response",
           "label1": "Einstieg",
           "value1": "ab € 950 / Monat",
           "label2": "Laufzeit",
           "value2": "12 Monate",
           "video": "/uploads/start/sv-ir.mp4",
-          "poster": "/uploads/start/sv-ir.jpg",
-          "link": "/managed-soc/#incident-response"
+          "poster": "/uploads/start/sv-ir.jpg"
         },
         {
+          "anchor": "",
           "title": "OT-Security",
           "text": "Schutz für Anlagen, die man nicht einfach updaten kann: Wir segmentieren und sichern Produktionsnetze nach IEC 62443, ohne Stillstand.",
+          "link": "/ot-security/",
           "label1": "Einstieg",
           "value1": "ab € 9.800",
           "label2": "Dauer",
           "value2": "2 bis 6 Wochen",
           "video": "/uploads/start/sv-ot.mp4",
-          "poster": "/uploads/start/sv-ot.jpg",
-          "link": "/ot-security/"
+          "poster": "/uploads/start/sv-ot.jpg"
         },
         {
+          "anchor": "nis2",
           "title": "NIS2 & ISO 27001",
           "text": "Vom Betroffenheitscheck über Gap-Analyse und Maßnahmenplan bis zur Selbstdeklaration – dokumentiert für Behörde und Audit.",
+          "link": "/nis2-check/",
           "label1": "Preis",
           "value1": "nach Umfang",
           "label2": "Dauer",
           "value2": "3 bis 9 Monate",
           "video": "/uploads/start/sv-nis2.mp4",
-          "poster": "/uploads/start/sv-nis2.jpg",
-          "link": "/nis2-check/",
-          "anchor": "nis2"
+          "poster": "/uploads/start/sv-nis2.jpg"
         }
       ]
     },
@@ -277,11 +285,11 @@
       "type": "globus",
       "ansicht": "/uploads/bloecke/start-globus.jpg",
       "theme": "dunkel",
-      "srHeading": "Wir arbeiten mit Unternehmen, die nicht ausfallen dürfen.",
       "line1": "Vom Umspannwerk bis",
       "line2": "zum Zahlungsverkehr.",
       "sub": "Wir kennen Ihr Risiko, nicht nur Ihre IT.",
       "text": "Von Linz aus schützen wir Energieversorger, Produktion und Finanzdienstleister – im Mittelstand und an ihren Standorten weltweit.",
+      "srHeading": "Wir arbeiten mit Unternehmen, die nicht ausfallen dürfen.",
       "branches": [
         {
           "title": "Industrie",
@@ -309,9 +317,9 @@
       "type": "insights",
       "ansicht": "/uploads/bloecke/start-insights.jpg",
       "theme": "dunkel",
-      "kicker": "News & Insights aus SOC und Red Team",
       "heading": "Was unsere Welt gerade bewegt.",
       "ctaLabel": "Alle Beiträge ansehen",
+      "kicker": "News & Insights aus SOC und Red Team",
       "count": 6
     },
     {
