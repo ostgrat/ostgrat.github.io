@@ -77,6 +77,9 @@ Deutsch ist Standard (ohne Präfix), Englisch liegt unter `/en/`.
 - **SEO:** Startseite im CMS unter „SEO (Google und Teilen)“ (`seo.title`, `seo.description` in `home.json`/`home.en.json`); Seiten über `title` und `description`, Blogbeiträge über `excerpt`. `FramePage.astro` gibt Beschreibung, Canonical und Open-Graph-Tags aus.
 - **Schriftwerte im CSS:** Jede Regel, die eine Schriftfamilie setzt (`font:` oder `font-family:`), setzt auch `--fk` (Größe), `--fl` (Zeile), `--ft` (Laufweite): Erode `1.08/.8/0em`, PP Model Sans `.88/1.17/.01em`, sonst `1/1/0em`. Größen schreiben `calc(Wert * var(--fk))` (nicht bei em/%), Zeilenabstände `calc(Wert * var(--fl))` plus `--lhb:Wert`, Laufweiten `calc(Wert + var(--ft))` plus `--lsb:Wert`. Eine allgemeine Regel ganz oben rechnet geerbte Werte um. Neue Schriftregeln genauso schreiben.
 - **Animationen starten spät:** ASCII-Raster nach dem ersten Bild, Globus erst 1,5 Bildschirmhöhen vor seinem Block, Buchstaben-Positionen für den Maus-Effekt erst bei Mausbewegung.
+- **Ohne Grafikkarte** (`window.ostSoftGL`: SwiftShader, llvmpipe – gesperrte Treiber, PageSpeed Insights) zeichnet das Raster nur bei Änderungen (max. 8×/s, einfache Auflösung, ohne Intro-Welle), der Globus mit 20 Bildern/s. PageSpeed misst so; lokales Lighthouse mit Grafikkarte nicht. Nachstellen: Lighthouse mit `--use-gl=swiftshader`.
+- **Fließtext nur mit Maus in Buchstaben zerlegt** (`FINE` in `bottom.html`); ohne Maus trägt der Absatz `.lq.ns`. Headlines (`.sp`) werden immer zerlegt (Schreib- und Einblend-Animationen).
+- **Bilder unten laden spät:** Teamfoto `loading="lazy"`, Video-Vorschaubilder als `data-poster` (gesetzt eine Bildschirmhöhe vorher). JetBrains-Mono-CSS steht direkt in der Seite (`FramePage.astro`).
 - **Tablet (601–900 px)** verhält sich wie Mobil: kein eingezogener Rahmen, nur die Seitenlinien (`.side-grid`).
 
 ## Prüfen vor dem Push

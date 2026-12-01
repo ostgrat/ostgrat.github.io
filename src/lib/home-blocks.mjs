@@ -100,7 +100,7 @@ const R = {
         ${cta('team-cta', b.ctaLink, b.ctaLabel)}</div>
     </div>
     <div class="team-fig">
-      <div class="team-img"><div class="team-move"><img src="${img(b.image, c.asset)}" alt="${esc(b.imageAlt)}" width="2000" height="1170"></div></div>
+      <div class="team-img"><div class="team-move"><img src="${img(b.image, c.asset)}" alt="${esc(b.imageAlt)}" width="2000" height="1170" loading="lazy" decoding="async"></div></div>
       <div class="team-grad" aria-hidden="true"></div>
       ${S.team[1]}
       <div class="team-tag" aria-live="polite"></div>
@@ -148,7 +148,7 @@ const R = {
 
   warum: (b, c) => `<section class="rev" id="warum" aria-labelledby="h-warum">
     <div class="rev-in">
-      <div class="rev-bg" aria-hidden="true"><video disablepictureinpicture disableremoteplayback src="/img/verlauf.mp4" poster="/img/verlauf.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="rev-bg" aria-hidden="true"><video disablepictureinpicture disableremoteplayback src="/img/verlauf.mp4" data-poster="/img/verlauf.jpg" muted loop playsinline preload="none"></video></div>
       <i class="rev-ln h t" aria-hidden="true"></i><i class="rev-ln h b" aria-hidden="true"></i><i class="rev-ln v l" aria-hidden="true"></i><i class="rev-ln v r" aria-hidden="true"></i>
       <div class="rev-c">
         <h2 id="h-warum" class="rev-h">${esc(b.heading)}</h2>
@@ -166,7 +166,7 @@ const R = {
       ${list(b.items).map((it, i) => {
         const vid = c.asset(it.video || '');
         const clip = vid.split('/').pop();
-        return `<li class="sv-row"${it.anchor ? ` id="${esc(it.anchor)}"` : ''}><figure class="sv-ill" aria-hidden="true">${S.services[0]}</figure><div class="sv-vid" aria-hidden="true" data-clip="${esc(clip)}"><video muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" poster="${img(it.poster, c.asset)}" src="${esc(vid)}"></video></div>
+        return `<li class="sv-row"${it.anchor ? ` id="${esc(it.anchor)}"` : ''}><figure class="sv-ill" aria-hidden="true">${S.services[0]}</figure><div class="sv-vid" aria-hidden="true" data-clip="${esc(clip)}"><video muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" data-poster="${img(it.poster, c.asset)}" src="${esc(vid)}"></video></div>
         <div class="sv-c"><p class="sv-n">${n2(i)}</p><h3>${esc(it.title)}</h3><p class="sv-txt">${inl(it.text)}</p></div>
         <div class="sv-side"><dl class="sv-m"><div><dt class="lab">${esc(it.label1)}</dt><dd>${esc(it.value1)}</dd></div><div><dt class="lab">${esc(it.label2)}</dt><dd>${esc(it.value2)}</dd></div></dl><a class="sv-go" href="${esc(it.link || '#kontakt')}" aria-label="${esc(it.title)} anfragen">${S.services[1]}</a></div></li>`;
       }).join('\n      ')}
@@ -226,7 +226,7 @@ const R = {
         </ul>
       </div>
       <div class="ct-r">
-        <div class="ct-bgv" aria-hidden="true"><video disablepictureinpicture disableremoteplayback src="/img/verlauf.mp4" poster="/img/verlauf.jpg" muted loop playsinline preload="none"></video>
+        <div class="ct-bgv" aria-hidden="true"><video disablepictureinpicture disableremoteplayback src="/img/verlauf.mp4" data-poster="/img/verlauf.jpg" muted loop playsinline preload="none"></video>
           ${S.kontakt[0]}</div>
         <form class="ct-form" aria-live="polite" data-v="A">
           <div class="ct-row">

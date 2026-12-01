@@ -3,6 +3,7 @@
 // Inhalt: entweder Startseiten-Blöcke (blocks) oder fertiges HTML (html), z. B. ein Blogbeitrag.
 // Englisch: Oberflächentexte und Links übersetzt die Middleware (src/i18n/en.json).
 import head from '../legacy/head.html?raw';
+import fontsCss from '../../public/styles/fonts.css?raw';   /* direkt in die Seite: keine eigene Anfrage, die das erste Bild blockiert */
 import top from '../legacy/top.html?raw';
 import bottom from '../legacy/bottom.html?raw';
 import { renderHome } from '../lib/home-blocks.mjs';
@@ -34,7 +35,7 @@ const topHtml = anchors(top.replace(/<a class="lang"[^>]*>.*?<\/a>/, sw));
 <meta property="og:type" content="website"><meta property="og:site_name" content="Ostgrat Security"><meta property="og:locale" content={lang === 'en' ? 'en_GB' : 'de_AT'}>
 <meta property="og:title" content={title}>{description && <meta property="og:description" content={description}>}<meta property="og:url" content={site + path}>
 <link rel="alternate" hreflang="de" href={deUrl}><link rel="alternate" hreflang="en" href={enUrl}><link rel="alternate" hreflang="x-default" href={deUrl}>
-<link rel="stylesheet" href="/styles/fonts.css">
+<style set:html={fontsCss}></style>
 <Fragment set:html={head} />
 </head>
 <body class:list={[!home && 'pg-sub']}>

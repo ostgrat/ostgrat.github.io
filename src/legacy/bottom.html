@@ -103,6 +103,10 @@ const MAXL = 8, MAXH = 48, MAXP = 32, MAXT = 32;
 const g2 = cv.getContext('webgl2', {alpha:true, premultipliedAlpha:true, antialias:false});
 const GL = {ok:!!g2};
 if (!g2) cv.style.display = 'none';
+/* Ohne Grafikkarte (Software-Grafik wie SwiftShader: gesperrte Treiber, Server-Tests wie PageSpeed) ist jedes Bild teuer:
+   dann zeichnet das Raster nur bei Änderungen, höchstens 8× pro Sekunde, in einfacher Auflösung, ohne Intro-Welle. Der Globus läuft mit 20 Bildern/s. */
+const SOFTGL = window.ostSoftGL = !!g2 && (() => { try { const e = g2.getExtension('WEBGL_debug_renderer_info'); return /swiftshader|llvmpipe|softpipe|software|basic render/i.test(g2.getParameter(e ? e.UNMASKED_RENDERER_WEBGL : g2.RENDERER)); } catch (err) { return false; } })();
+let GLV = 0;   /* zählt Neuaufbauten des Rasters; neues Bild nötig */
 function glProg(vs, fs) {
   const mk = (t, s) => { const sh = g2.createShader(t); g2.shaderSource(sh, s); g2.compileShader(sh); if (!g2.getShaderParameter(sh, g2.COMPILE_STATUS)) throw new Error(g2.getShaderInfoLog(sh)); return sh; };
   const p = g2.createProgram(); g2.attachShader(p, mk(g2.VERTEX_SHADER, vs)); g2.attachShader(p, mk(g2.FRAGMENT_SHADER, fs)); g2.linkProgram(p);
@@ -230,7 +234,8 @@ if (GL.ok) {
   } catch (err) { console.error(err); GL.ok = false; cv.style.display = 'none'; }
 }
 function layout() {
-  dpr = innerWidth <= 900 ? Math.min(1.5, window.devicePixelRatio || 1) : Math.min(2, window.devicePixelRatio || 1, Math.max(1.25, 3000 / innerWidth));   /* Handy: Raster mit 1,5× – spart Rechenzeit */   /* scharf, aber bei sehr breiten Retina-Bildschirmen nicht über ~3000 px Breite */
+  GLV++;
+  dpr = SOFTGL ? 1 : innerWidth <= 900 ? Math.min(1.5, window.devicePixelRatio || 1) : Math.min(2, window.devicePixelRatio || 1, Math.max(1.25, 3000 / innerWidth));   /* Handy: Raster mit 1,5× – spart Rechenzeit */   /* scharf, aber bei sehr breiten Retina-Bildschirmen nicht über ~3000 px Breite */
   W = host.clientWidth; H = host.clientHeight; VH = innerHeight;
   /* 12 Spalten: Zellbreite so gewählt, dass jede Spaltenlinie (und der Rahmen) genau auf einer Zellmitte liegt */
   const m = Math.max(2, Math.round(W / (12 * S.cell))); nc = 12 * m; cw = W / nc; window.ostCW = cw;
@@ -320,9 +325,12 @@ const split = (el, kind) => {
   };
   walk(el);
 };
-for (const p of document.querySelectorAll('.copy p, .s2-text > p, .s2-list p, #gcopy > p:not(.gx-sub), .cta b > span, nav a span')) { p.classList.add('lq'); split(p, 'lq'); }
+/* Fließtext in Buchstaben zerlegen braucht nur der Maus-Effekt. Ohne Maus (Handy, Tablet) bleibt der Text ganz: viel weniger Elemente, Seite schneller da. */
+const FINE = matchMedia('(hover: hover) and (pointer: fine)').matches;
+const splitLq = p => { if (FINE) split(p, 'lq'); else p.classList.add('ns'); };
+for (const p of document.querySelectorAll('.copy p, .s2-text > p, .s2-list p, #gcopy > p:not(.gx-sub), .cta b > span, nav a span')) { p.classList.add('lq'); splitLq(p); }
 /* übriger Fließtext: gleiche Wirkung, behält seine eigene Farbe */
-for (const p of document.querySelectorAll('#frame p:not(.lab):not(.lq), .ot-list li > span:not(.lab), .ct-opts li > :not(.lab), .ct-legal')) { if (p.closest('.lq, h1, h2, h3, .team-tag')) continue; p.classList.add('lq', 'lqa'); split(p, 'lq'); }
+for (const p of document.querySelectorAll('#frame p:not(.lab):not(.lq), .ot-list li > span:not(.lab), .ct-opts li > :not(.lab), .ct-legal')) { if (p.closest('.lq, h1, h2, h3, .team-tag')) continue; p.classList.add('lq', 'lqa'); splitLq(p); }
 for (const h of document.querySelectorAll('h1 .ln, h2, .sv-list h3, .bl-card h3, .fq h3, .s2-list h3')) { h.classList.add('sp'); split(h, 'sp'); }   /* alle Headlines weichen dem Zeiger aus */
 /* Positionen braucht nur der Maus-Effekt: hier nur als veraltet markieren, gemessen wird beim ersten Zeichnen danach (Touch-Geräte messen nie) */
 let charsDirty = true;
@@ -589,6 +597,11 @@ function frame(now) {
   /* Bildschirmbereiche: Navbar (nur Grundrauschen), Globus (Licht weich ausgeblendet) */
   const hr = hdr.getBoundingClientRect(), gsr = gsec ? gsec.getBoundingClientRect() : {left:0, top:-1e9, bottom:-1e9}, og = gsec && window.ostGlobe;
   const r0 = Math.floor(-oy / cw) - 1;
+  if (SOFTGL) {   /* nur bei Änderungen zeichnen, höchstens 8× pro Sekunde */
+    const k = GLV + '|' + Math.round(oy) + '|' + Math.round(ox) + '|' + THEME.t + '|' + (mouse ? Math.round(mouse.x / 8) + ',' + Math.round(mouse.y / 8) : '') + '|' + dg.s.toFixed(2);
+    if (k === frame.sk || now - (frame.st || 0) < 125) return;
+    frame.sk = k; frame.st = now;
+  }
   /* Durchgang 1: Zellen */
   g2.bindBuffer(g2.ARRAY_BUFFER, quad);
   const draw = (P) => { const loc = g2.getAttribLocation(P.p, 'a'); g2.enableVertexAttribArray(loc); g2.vertexAttribPointer(loc, 2, g2.FLOAT, false, 0, 0); g2.drawArrays(g2.TRIANGLE_STRIP, 0, 4); };
@@ -709,8 +722,9 @@ const fontReady = document.fonts && document.fonts.load ? document.fonts.load(`5
 let BOOT = 1e12;
 requestAnimationFrame(() => setTimeout(() => {
   cancelAnimationFrame(rz); layout();
-  fontReady.then(build, build);
-  BOOT = performance.now() + 120;   /* Start des Raster-Aufbaus */
+  const b = () => { build(); GLV++; };
+  fontReady.then(b, b);
+  BOOT = SOFTGL ? -1e5 : performance.now() + 120;   /* Start des Raster-Aufbaus */
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(relayout);
   requestAnimationFrame(frame);
 }, 0));
@@ -961,6 +975,13 @@ if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
   document.addEventListener('mouseenter', () => cur.classList.add('on'));
 }
 
+
+/* ---------- Vorschaubilder von Videos weiter unten erst laden, wenn man in die Nähe kommt (data-poster statt poster) ---------- */
+{
+  const vs = document.querySelectorAll('video[data-poster]'), set = v => { v.poster = v.dataset.poster; v.removeAttribute('data-poster'); };
+  if (!window.IntersectionObserver) vs.forEach(set);
+  else { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); set(e.target); } }), {rootMargin: '100% 0px'}); vs.forEach(v => io.observe(v)); }
+}
 
 /* ---------- Schriftwerte ----------
    Stehen fest im CSS (head.html: --fk/--fl/--ft an jeder Regel, die eine Schriftfamilie setzt). Hier nur neu layouten, sobald die Schriften da sind. */
@@ -1484,7 +1505,7 @@ nav.addEventListener('click', e => { if (e.target.closest('a')) setTimeout(() =>
   // Layout-Werte cachen, damit pro Frame nichts gemessen werden muss
   let scrollTop0 = 0, scrollSpan = 1, boxH = 72;
   function resize() {
-    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    DPR = window.ostSoftGL ? 1 : Math.min(window.devicePixelRatio || 1, 2);
     W = canvas.clientWidth; H = canvas.clientHeight;
     for (const c of [canvas, fxCanvas]) { c.width = Math.round(W * DPR); c.height = Math.round(H * DPR); }
     if (gl) gl.viewport(0, 0, canvas.width, canvas.height);
@@ -1690,6 +1711,7 @@ nav.addEventListener('click', e => { if (e.target.closest('a')) setTimeout(() =>
   let last = performance.now();
 
   function frame(now) {
+    if (window.ostSoftGL && now - last < 48) { if (running) rafId = requestAnimationFrame(frame); return; }   /* ohne Grafikkarte: 20 Bilder/s */
     const dt = Math.min(0.05, (now - last) / 1000); last = now; tNow = now / 1000;
     /* Aufbau folgt dem Scrollen; ist die Erde fast fertig (ab SNAP), läuft sie von selbst zu Ende,
        bis die Standorte eingezeichnet sind. Erst wenn man ein Stück zurückscrollt, folgt sie wieder dem Scrollen. */
