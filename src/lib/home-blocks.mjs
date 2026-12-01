@@ -85,7 +85,7 @@ const R = {
       <div class="why-c"><h2 id="h-fakten" class="why-h">${lines(b.heading)}</h2>
         <p class="why-sub">${esc(b.sub)}</p>
         <p class="why-p">${inl(b.text)}</p>
-        ${list(b.services).length ? `<ol class="ti-steps why-svc">${list(b.services).map((s, i) => `<li><span class="n">${n2(i)}</span><span><b>${esc(s.title)}</b> ${esc(s.text)}</span></li>`).join('')}</ol>` : ''}
+        ${list(b.services).length ? `<ol class="ti-steps why-svc">${list(b.services).map((s, i) => (s.link ? `<li class="lk"><a href="${esc(s.link)}"><span class="n">${n2(i)}</span><span><b>${esc(s.title)}<i class="ar">${arrow}</i></b> ${esc(s.text)}</span></a></li>` : `<li><span class="n">${n2(i)}</span><span><b>${esc(s.title)}</b> ${esc(s.text)}</span></li>`)).join('')}</ol>` : ''}
         ${b.ctaLabel || b.linkLabel ? `<div class="why-acts">${cta('why-cta', b.ctaLink, b.ctaLabel)}${b.linkLabel ? `<a class="tlink why-tl" href="${esc(b.linkHref || '#')}">${esc(b.linkLabel)}</a>` : ''}</div>` : ''}<ul class="why-logos" aria-label="Zertifizierungen" data-v="A">${list(b.logos).map((l) => `<li><img src="${img(l.image, c.asset)}" alt="${esc(l.alt)}" style="height:${Number(l.height) || 32}px" loading="lazy"></li>`).join('')}</ul>
         </div>
       <div class="why-side"><dl class="why-stats">${list(b.stats).map((s) => `<div><dt>${esc(s.value)}</dt><dd>${esc(s.label)}</dd></div>`).join('')}</dl></div></div>
@@ -120,7 +120,7 @@ const R = {
         <h2 id="h-ti">${esc(b.heading)}</h2>
         <p class="ti-p">${inl(b.text)}</p>
         <ol class="ti-steps">
-          ${list(b.steps).map((s, i) => `<li><span class="n">${n2(i)}</span><span><b>${esc(s.title)}</b> ${esc(s.text)}</span></li>`).join('\n          ')}
+          ${list(b.steps).map((s, i) => (s.link ? `<li class="lk"><a href="${esc(s.link)}"><span class="n">${n2(i)}</span><span><b>${esc(s.title)}<i class="ar">${arrow}</i></b> ${esc(s.text)}</span></a></li>` : `<li><span class="n">${n2(i)}</span><span><b>${esc(s.title)}</b> ${esc(s.text)}</span></li>`)).join('\n          ')}
         </ol>
         ${cta('ti-cta', b.ctaLink, b.ctaLabel)}
       </div>

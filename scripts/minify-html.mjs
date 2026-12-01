@@ -3,6 +3,14 @@
 import { readdirSync, statSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { minify } from 'html-minifier-terser';
+import CleanCSS from 'clean-css';
+
+// Erst prüfen, ob der CSS-Minifier alle Styles versteht. Sonst baut er stillschweigend kaputtes CSS
+// (Beispiel: Regel endet mit einer CSS-Variable ohne Semikolon, danach ein Kommentar).
+for (const css of readFileSync('src/legacy/head.html', 'utf-8').matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)) {
+  const w = new CleanCSS({}).minify(css[1]).warnings;
+  if (w.length) { console.error('CSS in head.html nicht lesbar:\n' + w.join('\n')); process.exit(1); }
+}
 
 const walk = (d) => readdirSync(d).flatMap((n) => {
   const p = join(d, n);

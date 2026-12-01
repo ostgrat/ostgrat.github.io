@@ -16,8 +16,8 @@ const path = Astro.url.pathname;
 const deUrl = site + (lang === 'de' ? path : alt), enUrl = site + (lang === 'en' ? path : alt);
 // Sprachumschalter: gleiche Seite in der anderen Sprache, aktive Sprache hell, die andere leise
 const sw = lang === 'en'
-  ? `<a class="lang" href="${alt}" hreflang="de" lang="de" aria-label="DE EN: Auf Deutsch wechseln"><span class="off">DE</span><span>EN</span></a>`
-  : `<a class="lang" href="${alt}" hreflang="en" lang="en" aria-label="DE EN: Switch to English"><span>DE</span><span class="off">EN</span></a>`;
+  ? `<a class="lang" href="${alt}" hreflang="de" lang="de" aria-label="DE EN: Auf Deutsch wechseln"><span class="off">DE</span> <span>EN</span></a>`
+  : `<a class="lang" href="${alt}" hreflang="en" lang="en" aria-label="DE EN: Switch to English"><span>DE</span> <span class="off">EN</span></a>`;
 // Sprungmarken aus Navbar und Footer (#team, #kontakt …) zeigen auf die Startseite, wenn es das Ziel auf dieser Seite nicht gibt
 const ids = new Set([...body.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]));
 const anchors = (s: string) => (home ? s : s.replace(/href="#([^"]+)"/g, (m, id) => (ids.has(id) ? m : `href="/#${id}"`)));

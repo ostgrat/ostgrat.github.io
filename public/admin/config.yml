@@ -337,6 +337,11 @@ collections:
               name: text
               i18n: true
               widget: text
+            - label: Link
+              name: link
+              widget: string
+              required: false
+              hint: Deutsche Seitenadresse, z. B. /managed-soc/. Leer lassen = kein Link.
           - label: Logos
             name: logos
             i18n: duplicate
