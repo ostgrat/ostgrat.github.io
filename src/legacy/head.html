@@ -1218,6 +1218,7 @@ video{pointer-events:none}   /* dekorative Videos: keine Browser-Bedienelemente 
 .why-fig.in .why-stats > div:nth-child(2){transition-delay:.1s}.why-fig.in .why-stats > div:nth-child(3){transition-delay:.2s}.why-fig.in .why-stats > div:nth-child(4){transition-delay:.3s}
 @media(max-width:900px){.why{padding:96px 24px 0}.why-top{flex-direction:column;align-items:flex-start;gap:36px}.why-c{max-width:none}.why-c::before{left:-24px}.why-fig{margin:40px -24px 0;min-height:520px}.why-stats{padding:24px;grid-template-columns:1fr 1fr;gap:32px 24px}}
 @media(prefers-reduced-motion:reduce){.why-stats > div{opacity:1;translate:none}}
+@media(min-width:901px) and (max-width:1179px){.why-stats{grid-template-columns:repeat(2,minmax(0,max-content))}}   /* Tablet quer: Spalten schrumpfen, Beschriftung bricht um; zweite Zeile beginnt bündig */
 /* Kontakt: Formular liegt mittig auf dem Verlaufs-Video; das Video wird per Verlaufsumsetzung in den Studio-Farben eingefärbt */
 .ct .ct-r{position:relative;justify-content:center;padding:clamp(48px,8vh,96px) clamp(24px,4vw,72px)}
 .ct-bgv{position:absolute;inset:0;overflow:hidden;background:var(--p-dk,#0f0e12)}

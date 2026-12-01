@@ -104,7 +104,7 @@ const g2 = cv.getContext('webgl2', {alpha:true, premultipliedAlpha:true, antiali
 const GL = {ok:!!g2};
 if (!g2) cv.style.display = 'none';
 /* Ohne Grafikkarte (Software-Grafik wie SwiftShader: gesperrte Treiber, Server-Tests wie PageSpeed) ist jedes Bild teuer:
-   dann zeichnet das Raster nur bei Änderungen, höchstens 8× pro Sekunde, in einfacher Auflösung, ohne Intro-Welle. Der Globus läuft mit 20 Bildern/s. */
+   dann zeichnet das Raster nur bei Änderungen, höchstens 8× pro Sekunde, in einfacher Auflösung, ohne Intro-Welle und nur mit Punkten statt Zeichen. Der Globus läuft mit 20 Bildern/s. */
 const SOFTGL = window.ostSoftGL = !!g2 && (() => { try { const e = g2.getExtension('WEBGL_debug_renderer_info'); return /swiftshader|llvmpipe|softpipe|software|basic render/i.test(g2.getParameter(e ? e.UNMASKED_RENDERER_WEBGL : g2.RENDERER)); } catch (err) { return false; } })();
 let GLV = 0;   /* zählt Neuaufbauten des Rasters; neues Bild nötig */
 function glProg(vs, fs) {
@@ -200,7 +200,7 @@ const FS_DRAW = `#version 300 es
 precision highp float; precision highp int;
 uniform sampler2D uCells, uAtlas;
 uniform vec2 uCell, uOrg; uniform vec4 uFrame; uniform float uR0, uDpr, uVH, uRows, uCols;
-uniform vec3 uBg, uFg, uTint, uAcc; uniform float uSub, uLt, uTm;
+uniform vec3 uBg, uFg, uTint, uAcc; uniform float uSub, uLt, uTm, uDots;
 out vec4 o;
 float h21(vec2 q){ return fract(sin(dot(q, vec2(127.1, 311.7))) * 43758.5453); }
 float vn(vec2 q){ vec2 i = floor(q), f = fract(q); f = f * f * (3. - 2. * f);
@@ -214,6 +214,7 @@ void main(){
   vec2 lc = vec2(f.x - (col - .5) * uCell.x, f.y - row * uCell.y) - (cell.yz - .5) * 8.;
   vec2 uv = lc / uCell;
   float k = floor(cell.x * 47. + .5), vk = k / 47., gi = floor(vk * 9. + .5);
+  if (uDots > .5 && gi > 0.) gi = 1.;   /* ohne Grafikkarte: nur Punkte statt Zeichen */
   vec2 dx = vec2(1. / (uCell.x * uDpr * 9.), 0.), dy = vec2(0., 1. / (uCell.y * uDpr));
   float cov = textureGrad(uAtlas, vec2((max(gi, 1.) - 1. + clamp(uv.x, 0., 1.)) / 9., clamp(uv.y, 0., 1.)), dx, dy).a;
   bool inside = uv.x >= 0. && uv.x < 1. && uv.y >= 0. && uv.y < 1.;
@@ -630,7 +631,7 @@ function frame(now) {
     g2.uniform4f(u2.uFrame, ox, Math.max(oy, 0, hb), ox + host.clientWidth, oy + host.clientHeight); }
   g2.uniform1f(u2.uR0, r0); g2.uniform1f(u2.uDpr, cv.width / innerWidth); g2.uniform1f(u2.uVH, innerHeight); g2.uniform1f(u2.uRows, cellH); g2.uniform1f(u2.uCols, cellW);
   g2.uniform3f(u2.uBg, T.bg[0] / 255, T.bg[1] / 255, T.bg[2] / 255); g2.uniform3f(u2.uFg, T.fg[0] / 255, T.fg[1] / 255, T.fg[2] / 255); g2.uniform3f(u2.uTint, T.tint[0] / 255, T.tint[1] / 255, T.tint[2] / 255); g2.uniform3f(u2.uAcc, ...(THEME.acc || [240, 112, 79]).map(v => v / 255));
-  g2.uniform1f(u2.uSub, 1 - .4 * THEME.t);   /* auf Hell dezentere Zeichen */
+  g2.uniform1f(u2.uSub, 1 - .4 * THEME.t); if (u2.uDots) g2.uniform1f(u2.uDots, SOFTGL ? 1 : 0);   /* auf Hell dezentere Zeichen */
   draw(P2);
   drawHeader(t, ox, oy, hr, T);
   for (const b of barfx()) { const r = b.el.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) drawHeader(t, ox, oy, r, T, b.cv, b.ctx, b); }
