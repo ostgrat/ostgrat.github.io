@@ -5,51 +5,6 @@
 <div id="cur" aria-hidden="true"><svg class="cf" viewBox="-1 -1 24 24"><path d="M0 0L8.486 21.214L12.299 12.298L21.214 8.486Z" stroke-width="1.6" stroke-linejoin="round"/></svg><svg class="co" viewBox="-1 -1 24 24"><path d="M0 0L8.486 21.214L12.299 12.298L21.214 8.486Z" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
 <!-- Notfall-Zugang (Ziel: eigene Notfall-Seite, folgt) -->
 
-<div class="ft" id="ft" data-studio-tool>
-  <div class="ft-p" id="ftp" hidden>
-    <h4>Headline</h4>
-    <div class="ft-row"><button data-d="h" data-s="-1" aria-label="Vorherige Headline-Schrift">‹</button><select id="fth" aria-label="Headline-Schrift"></select><button data-d="h" data-s="1" aria-label="Nächste Headline-Schrift">›</button></div>
-    <input id="fthx" placeholder="Schrift aus /schriften/, Enter" aria-label="Eigene Headline-Schrift">
-    <div class="px-row"><label for="fthw">Schnitt</label><select id="fthw"></select></div>
-    <div class="px-row"><label for="fths">Größe</label><output id="fthso"></output><input type="range" id="fths" min="50" max="160" step="1"></div>
-    <div class="px-row"><label for="fthl">Zeilenabstand</label><output id="fthlo"></output><input type="range" id="fthl" min="70" max="150" step="1"></div>
-    <div class="px-row"><label for="ftht">Laufweite</label><output id="fthto"></output><input type="range" id="ftht" min="-8" max="20" step="0.5"></div>
-    <h4>Fließtext &amp; Button</h4>
-    <div class="ft-row"><button data-d="b" data-s="-1" aria-label="Vorherige Textschrift">‹</button><select id="ftb" aria-label="Textschrift"></select><button data-d="b" data-s="1" aria-label="Nächste Textschrift">›</button></div>
-    <input id="ftbx" placeholder="Schrift aus /schriften/, Enter" aria-label="Eigene Textschrift">
-    <div class="px-row"><label for="ftbw">Schnitt</label><select id="ftbw"></select></div>
-    <div class="px-row"><label for="ftbs">Größe</label><output id="ftbso"></output><input type="range" id="ftbs" min="50" max="160" step="1"></div>
-    <div class="px-row"><label for="ftbl">Zeilenabstand</label><output id="ftblo"></output><input type="range" id="ftbl" min="70" max="150" step="1"></div>
-    <div class="px-row"><label for="ftbt">Laufweite</label><output id="ftbto"></output><input type="range" id="ftbt" min="-8" max="20" step="0.5"></div>
-    <div class="ft-act"><button id="ftr">Zurücksetzen</button><button id="ftc">Werte kopieren</button></div>
-    <small id="ftm">Größe, Zeilenabstand und Laufweite gelten für alle Stufen einer Rolle im gleichen Verhältnis.</small>
-  </div>
-  <div class="ft-p" id="pxp" hidden>
-    <h4>Pixel-Bild (Hero 2)</h4>
-    <div class="px-row"><label for="pxs">Pixelgröße</label><output id="pxso"></output><input type="range" id="pxs" min="3" max="48" step="1"></div>
-    <div class="px-row"><label for="pxr">Effektradius</label><output id="pxro"></output><input type="range" id="pxr" min="40" max="500" step="5"></div>
-    <div class="px-row"><label for="pxw">Gitterstärke</label><output id="pxwo"></output><input type="range" id="pxw" min="1" max="4" step="0.5"></div>
-    <div class="px-row"><label for="pxa">Gitter-Deckkraft</label><output id="pxao"></output><input type="range" id="pxa" min="0.1" max="1" step="0.05"></div>
-    <div class="ft-act"><button id="pxreset">Zurücksetzen</button><button id="pxcopy">Werte kopieren</button></div>
-  </div>
-  <div class="vsw" role="group" aria-label="Hero-Variante" hidden><button data-v="1">Hero 1</button><button data-v="2">Hero 2</button></div>
-  <div class="ft-p" id="tkp" hidden>
-    <h4>Farben</h4>
-    <div class="ce-pal" id="cepal"></div>
-    <div class="ce-rc">
-      <div class="ce-rh"><span>Umfärben</span><output id="cehue">0°</output><button id="cerc0" hidden>Zurück</button><button id="celink" aria-pressed="true" title="Verbunden: alle Farben drehen gemeinsam. Alt beim Ziehen = einzeln.">Verbunden</button></div>
-      <canvas id="cewheel" aria-label="Farbrad: Punkte ziehen, um das Schema zu drehen"></canvas>
-      <div class="px-row"><label for="cesat">Sättigung</label><input type="range" id="cesat" min="0" max="2" step="0.01"></div>
-      <div class="px-row"><label for="cebri">Helligkeit</label><input type="range" id="cebri" min="0.5" max="1.5" step="0.01"></div>
-    </div>
-    <div id="cebase"></div>
-    <button class="ce-more" id="cemore" aria-expanded="false">Alle Töne<svg viewBox="0 0 12 12"><path d="M2 4.5l4 4 4-4"/></svg></button>
-    <div id="ceall" hidden></div>
-    <div class="ft-act"><button id="tkr">Zurücksetzen</button><button id="tkc">CSS kopieren</button></div>
-  </div>
-  <div class="ft-bar"><button class="ft-b" id="tkt" aria-label="Farb-Editor öffnen" aria-expanded="false"><span class="tk-sw"><i></i><i></i></span></button><button class="ft-b" id="pxt" aria-label="Pixel-Editor öffnen" aria-expanded="false"><svg viewBox="0 0 18 18" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1"><path d="M3 3h12v12H3zM7 3v12M11 3v12M3 7h12M3 11h12"/></svg></button>
-  <button class="ft-b" id="ftt" aria-label="Font-Tester öffnen" aria-expanded="false">Aa</button></div>
-</div>
 <div class="mm th" data-mm="1" aria-label="Leistungen"><div class="mm-in"><div class="mm-c mm-big"><p class="mm-k lab">Leistungen</p><ul><li><a href="/leistungen/">Alle Leistungen</a></li><li><a href="/nis2-check/">NIS2-Check</a></li></ul></div><div class="mm-c"><a class="mm-k lab" href="/managed-soc/">Managed SOC &amp; Incident Response</a><ul><li><a href="/managed-soc/#ueberwachung">24/7-Überwachung</a></li><li><a href="/managed-soc/#cloud-security">Cloud Security</a></li><li><a href="/managed-soc/#incident-response">Incident Response</a></li><li><a href="/managed-soc/#backup-recovery">Backup &amp; Recovery</a></li><li><a href="/managed-soc/#notfalluebungen">Notfallübungen</a></li></ul></div><div class="mm-c"><a class="mm-k lab" href="/pentest-red-teaming/">Pentest &amp; Red Teaming</a><ul><li><a href="/pentest-red-teaming/#penetrationstests">Penetrationstests</a></li><li><a href="/pentest-red-teaming/#red-teaming">Red Teaming</a></li><li><a href="/pentest-red-teaming/#phishing-simulation">Phishing-Simulation</a></li><li><a href="/pentest-red-teaming/#security-awareness">Security Awareness</a></li><li><a href="/pentest-red-teaming/#security-awareness">Schulungen für IT-Teams</a></li></ul></div><div class="mm-c"><a class="mm-k lab" href="/ot-security/">OT-Security</a><ul><li><a href="/ot-security/#ot-check">OT-Check</a></li><li><a href="/ot-security/#produktionssicherheit">Produktionssicherheit</a></li><li><a href="/ot-security/#netzwerksegmentierung">Netzwerksegmentierung</a></li><li><a href="/ot-security/#fernwartung">Sichere Fernwartung</a></li></ul></div><form class="mm-nl" novalidate><p class="mm-k lab">Newsletter</p><p class="mm-t">Das Lagebild für den Mittelstand – einmal im Monat, ohne Werbung.</p><div class="mm-f"><input type="email" required placeholder="name@firma.at" aria-label="E-Mail für den Newsletter"><button type="submit" aria-label="Anmelden"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></button></div><small class="mm-ok" hidden>Danke – bitte bestätigen Sie die E-Mail in Ihrem Postfach.</small></form></div></div>
 <div class="frame" id="frame">
   <canvas id="fx" aria-hidden="true"></canvas>

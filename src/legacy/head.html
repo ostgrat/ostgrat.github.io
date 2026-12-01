@@ -3,6 +3,8 @@
 <link rel="preload" href="/schriften/erode/Erode-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/schriften/pp/PPModelSans-Medium.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+:root{--p-dk:#0f0e12;--p-lt:#ebe9e4;--p-acc:#f0704f;--p-army:#4b5320;--p-inkd:#f1eee8;--p-inkl:#16151a;--p-mutd:#c2bfc6;--p-mutl:#4c4a52;--p-army2:#a4b26c;--p-cardfg:#f1eee8}   /* Palette „Ostgrat“ (früher vom Farb-Editor gesetzt) */
+
 /* Erode (Fontshare) zum Testen im Studio */
 @font-face{font-family:'Erode';src:url(/schriften/erode/Erode-Bold.woff2) format('woff2');font-weight:700;font-style:normal;font-display:swap}
 @font-face{font-family:'Erode';src:url(/schriften/erode/Erode-Italic.woff2) format('woff2');font-weight:400;font-style:italic;font-display:swap}
@@ -245,7 +247,6 @@ main#inhalt{display:contents}   /* Landmark für Screenreader, ohne das Layout z
 .mon .inc{transition:clip-path .38s cubic-bezier(.2,.7,.2,1),opacity .2s,color .15s,border-color .15s}
 .mon .inc.ok{color:#a4b26c;border-color:#a4b26c}.mon .inc.ok i{animation:none}   /* gelöst: immer Grün, unabhängig von der gewählten Palette */
 @keyframes inc{50%{opacity:0}}
-body.v2 .mon{display:none}
 @media(max-width:900px){
   .hero{flex-direction:column;justify-content:center;align-items:stretch}
   .mon{position:relative;order:-1;left:auto;right:auto;top:auto!important;width:100%;height:230px!important;margin:0 0 28px}
@@ -342,7 +343,6 @@ h2{font-size:clamp(32px,3.4vw,46px);line-height:1.12;letter-spacing:-.01em;max-w
   .brand svg{height:22px}
   .hero{min-height:calc(100svh - 51px - var(--bb));   /* Laufband grenzt genau an die Bottom-Bar */align-items:stretch;justify-content:center;padding:40px 24px 48px}   /* mittig statt ganz unten; Chart steht über dem Text */
   h1{font-size:calc((100vw - 48px) / 10)}
-  body.v2 h1{font-size:calc((100vw - 48px) / 10)}
   :root{--fs-p:15px;--fs-btn:14px}
   .lead{margin-top:20px}
   .cta{height:40px;margin-top:32px}
@@ -367,7 +367,6 @@ h2{font-size:clamp(32px,3.4vw,46px);line-height:1.12;letter-spacing:-.01em;max-w
 #cur.txt .cf path{opacity:1}
 #cur.down path{transform:rotate(-4deg)}
 #cur.on{opacity:1}
-.vsw[hidden]{display:none!important}
 #cur.lt .co{mix-blend-mode:normal}#cur.lt .co path{fill:var(--p-inkl,#16151a);stroke:var(--p-inkl,#16151a)}#cur.lt .cf path{fill:var(--p-lt,#ebe9e4)}#cur.lt.txt .co path{fill:transparent}
 @media(hover:hover) and (pointer:fine){html.cc,html.cc *{cursor:none!important}}
 /* Parallax läuft im Browser-Compositor (scroll-driven animations) – ruckelt nicht beim Scrollen */
@@ -381,46 +380,7 @@ h2{font-size:clamp(32px,3.4vw,46px);line-height:1.12;letter-spacing:-.01em;max-w
   @keyframes rv{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
   @keyframes up{from{translate:0 0}to{translate:0 calc(-1 * var(--up,300px))}}
 }
-/* Font-Tester (nur zum Ausprobieren, kommt später wieder raus) */
-.ft{position:fixed;z-index:50;right:16px;bottom:16px;font:13px/1.3 system-ui,sans-serif;color:#f1eee8;--mut:rgba(241,238,232,.55)}
-.ft-b{width:44px;height:44px;margin-left:auto;display:grid;place-items:center;border:var(--sw) solid rgba(241,238,232,.18);background:rgba(19,18,23,.85);color:inherit;font:600 16px/1 Georgia,serif;cursor:pointer}
-.ft-p{width:300px;margin-bottom:8px;padding:12px;border:var(--sw) solid rgba(241,238,232,.18);background:rgba(19,18,23,.92);}
-.ft-p[hidden]{display:none}
-.ft-p h4{margin:0 0 6px;font:600 12px/1.2 system-ui,sans-serif;color:var(--mut)}
-.ft-row{display:grid;grid-template-columns:36px minmax(0,1fr) 36px;margin-bottom:6px}
-.ft-row button{height:36px;border:var(--sw) solid rgba(241,238,232,.18);background:none;color:inherit;font-size:15px;cursor:pointer}
-.ft-row button:hover{background:rgba(241,238,232,.08)}
-.ft select,.ft input{width:100%;height:36px;padding:0 8px;border:var(--sw) solid rgba(241,238,232,.18);border-left:0;border-right:0;background:#131217;color:inherit;font:14px system-ui,sans-serif}
-.ft input{border:var(--sw) solid rgba(241,238,232,.18);margin-bottom:12px}
-.ft-act{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.ft-act button{height:36px;border:var(--sw) solid rgba(241,238,232,.18);background:none;color:inherit;cursor:pointer}
-.ft-act button:hover{background:rgba(241,238,232,.08)}
-.ft small{display:block;margin-top:8px;color:var(--mut)}
-/* ---------- Hero 2: Text links, rechts eine eingezogene Ebene mit Pixel-Bild ---------- */
-.h2m{display:none}
-body.v2 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:stretch;padding:0 0 0 clamp(24px,6vw,120px)}
-body.v2 .copy{align-self:center;padding:clamp(40px,7vh,88px) clamp(24px,3vw,48px) clamp(48px,9vh,110px) 0}
-body.v2 h1{font-size:clamp(26px,min(3.9vw,calc((100vw - 48px) / 10.8)),60px)}
-body.v2 .h2m{display:block;position:relative;pointer-events:auto;border-left:var(--sw) solid var(--line);padding:clamp(16px,2.2vw,32px)}
-.h2box{position:relative;height:100%;min-height:340px;overflow:hidden;background:color-mix(in srgb,var(--p-dk,#0f0e12) 82%,#000);border:var(--sw) solid var(--line)}
-.h2box canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-@media(max-width:900px){
-  body.v2 .hero{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;padding:0;min-height:0}
-  body.v2 .h2m{grid-row:1;border-left:0;border-bottom:var(--sw) solid var(--line);padding:12px}
-  body.v2 .h2box{height:40svh;min-height:0}
-  body.v2 .copy{grid-row:2;padding:32px 24px 48px}
-}
-/* Seitenwahl + Pixel-Editor (Werkzeuge, kommen später raus) */
-.vsw{display:grid;grid-template-columns:1fr 1fr;margin-bottom:8px;border:var(--sw) solid rgba(241,238,232,.18);background:rgba(19,18,23,.85);}
-.vsw button{height:36px;padding:0 12px;border:0;background:none;color:#c2bfc6;font:var(--fw-lab) var(--fs-lab)/1 var(--fb),system-ui,sans-serif;letter-spacing:var(--ls-lab);text-transform:uppercase;cursor:pointer}
-.vsw button[aria-pressed=true]{background:#f1eee8;color:#0f0e12}
-.ft-bar{display:flex;gap:8px;justify-content:flex-end}
-.ft-bar .ft-b{margin-left:0}
-#pxt{display:none}body.v2 #pxt{display:grid}
-.px-row{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 8px;margin-bottom:8px}
-.px-row label{font:13px system-ui,sans-serif}
-.px-row output{font:12px ui-monospace,monospace;color:var(--mut)}
-.px-row input{grid-column:1/-1;width:100%;height:24px;margin:0;padding:0;border:0;background:none;accent-color:var(--ink)}
+
 /* ---------- Kunden-Globus ---------- */
 #gscroll{--fg:var(--p-inkd,#f1eee8);--muted:color-mix(in srgb,var(--p-inkd,#f1eee8) 45%,transparent);--gline:color-mix(in srgb,var(--p-inkd,#f1eee8) 16%,transparent);--stroke:var(--sw);--accent:var(--p-acc,#f0704f);
     position:relative;z-index:1;font:300 12px/1.4 var(--fb),system-ui,sans-serif;letter-spacing:.01em;color:var(--fg)}   /* Fließtext-Schrift aus dem Font-Tester */
@@ -485,30 +445,6 @@ body.v2 .h2m{display:block;position:relative;pointer-events:auto;border-left:var
 @media(prefers-reduced-motion:reduce){.tick-r{animation:none}}
 .hero{padding-bottom:calc(clamp(64px,14vh,180px) + 52px)}
 @media(max-width:900px){.tick{height:44px}.tick-g span{font-size:13px;gap:22px;padding-right:22px}.hero{padding-bottom:92px}}
-/* Farb-Editor */
-.tk-sw{display:grid;grid-template-columns:repeat(2,6px)}.tk-sw i{height:18px;background:var(--p-acc)}.tk-sw i:nth-child(2){background:var(--p-army)}
-.ft .ce-pal{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
-#tkp{max-height:calc(100vh - 40px);overflow:auto}
-.ft .ce-rc{margin:0 0 10px;padding-top:10px;border-top:var(--sw) solid rgba(241,238,232,.1)}
-.ft .ce-rh{display:flex;align-items:center;gap:8px;margin-bottom:8px;font:12px system-ui,sans-serif;color:var(--mut)}
-.ft .ce-rh span{color:#f1eee8}.ft .ce-rh output{margin-right:auto;font:11px ui-monospace,monospace}
-.ft .ce-rh button{height:24px;padding:0 8px;border:var(--sw) solid rgba(241,238,232,.18);background:none;color:var(--mut);font:11px system-ui,sans-serif;cursor:pointer}
-.ft .ce-rh button[aria-pressed=true]{border-color:#f1eee8;color:#f1eee8}
-.ft #cewheel{display:block;margin:0 auto 8px;cursor:crosshair;touch-action:none}
-.ft .ce-rc .px-row{grid-template-columns:76px 1fr}.ft .ce-rc .px-row input{margin:0}
-.ft .ce-pal button{display:grid;grid-template-rows:22px auto;gap:5px;padding:4px;border:var(--sw) solid rgba(241,238,232,.18);background:none;color:var(--mut);font:11px system-ui,sans-serif;cursor:pointer}
-.ft .ce-pal button[aria-pressed="true"]{border-color:#f1eee8;color:#f1eee8}
-.ft .ce-pal span{display:grid;grid-template-columns:repeat(4,1fr)}
-.ft .ce-row{display:grid;grid-template-columns:28px 1fr 74px 22px;align-items:center;gap:8px;height:34px;border-top:var(--sw) solid rgba(241,238,232,.1)}
-.ft .ce-row label{position:relative;width:28px;height:22px;border:var(--sw) solid rgba(241,238,232,.25);cursor:pointer}
-.ft .ce-row input[type=color]{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;opacity:0;cursor:pointer}
-.ft .ce-row span{color:#f1eee8;font:12px system-ui,sans-serif}
-.ft .ce-row input.ce-hex{height:24px;margin:0;padding:0 6px;font:11px ui-monospace,monospace;text-transform:uppercase}
-.ft .ce-row button{width:22px;height:22px;padding:0;border:0;background:none;color:var(--mut);cursor:pointer;font:13px system-ui}
-.ft .ce-row button[hidden]{visibility:hidden;display:block}
-.ft .ce-more{display:flex;align-items:center;justify-content:space-between;width:100%;height:32px;margin:6px 0 8px;padding:0;border:0;border-top:var(--sw) solid rgba(241,238,232,.1);background:none;color:var(--mut);font:12px system-ui,sans-serif;cursor:pointer}
-.ft .ce-more svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1;transition:transform .2s}
-.ft .ce-more[aria-expanded="true"] svg{transform:rotate(180deg)}
 /* Warum-Kacheln: leuchten beim Überfahren farbig auf, „Mehr erfahren“ oben rechts */
 .why-card .wx-more{position:absolute;top:34px;right:44px;display:flex;align-items:center;color:var(--ink);text-decoration:none;opacity:0;translate:-6px 0;transition:opacity .35s,translate .5s cubic-bezier(.2,.7,.2,1)}
 .why-card .wx-more b,.svc-m b{position:absolute;left:0;top:50%;width:4px;height:4px;margin-top:-2px;background:currentColor;opacity:0;transition:opacity .25s}
@@ -535,7 +471,7 @@ body.v2 .h2m{display:block;position:relative;pointer-events:auto;border-left:var
 .sos-l > span{overflow:hidden;white-space:nowrap;padding-right:0;transition:padding-right .55s cubic-bezier(.6,0,.2,1)}
 .sos.open .sos-l,.sos:hover .sos-l,.sos:focus-visible .sos-l{grid-template-columns:1fr}
 .sos.open .sos-l > span,.sos:hover .sos-l > span,.sos:focus-visible .sos-l > span{padding-right:18px}
-@media(max-width:600px){.sos{left:12px;bottom:12px}.ft{right:12px;bottom:12px}}
+@media(max-width:600px){.sos{left:12px;bottom:12px}}
 
 
 /* ---------- Team: Gruppenfoto im eingezogenen Raster ---------- */
@@ -577,8 +513,7 @@ body.v2 .h2m{display:block;position:relative;pointer-events:auto;border-left:var
   .team-tag{width:220px}
   .team{padding-bottom:200px}   /* Platz für die Infobox unter dem Bild */
 }
-@media(prefers-reduced-motion:reduce){.team-fig::before,.team-fig::after{transform:none}}
-.ft-bar{display:none}   /* Schrift- und Farbwerkzeug laufen jetzt über das Studio (unten links) */
+@media(prefers-reduced-motion:reduce){.team-fig::before,.team-fig::after{transform:none}}   /* Schrift- und Farbwerkzeug laufen jetzt über das Studio (unten links) */
 
 /* ===== Reveal „Für Angreifer …“: liegt fest hinter dem Hero; der Hero schiebt sich nach oben weg und legt sie frei ===== */
 .rev{position:relative;z-index:1;height:calc(2 * var(--rh,100svh));margin-top:calc(-1 * var(--rh,100svh))}
@@ -659,9 +594,7 @@ body.v2 .h2m{display:block;position:relative;pointer-events:auto;border-left:var
 .s2-list{margin-top:0}
 @media(min-width:901px){.s2-text{will-change:translate}}
 
-@media(min-width:901px){
 
-}
 /* Globus: Titel sitzt in einer Rasterbox bis zum Seitenrahmen; sie wächst, während sich die Erde bildet */
 .gbox{position:absolute;left:0;right:0;z-index:1;pointer-events:none;border-top:var(--sw) solid var(--gline);border-bottom:var(--sw) solid var(--gline)}
 /* Fakten: Logos der Zertifizierungen unter der Headline, Button rechts */

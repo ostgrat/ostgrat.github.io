@@ -50,9 +50,6 @@ const R = {
       <canvas></canvas>
       <div class="inc"><i></i><span>Incident recorded</span></div>
     </div>
-    <div class="h2m" aria-label="Team bei der Arbeit an einem Industrieroboter">
-      <div class="h2box" id="h2box"><canvas id="pxc" aria-hidden="true"></canvas></div>
-    </div>
     <div class="tick" id="tick" aria-label="Leistungen"><div class="tick-r"><div class="tick-g">${list(b.ticker).map((t) => `<span>${inl(t)}</span>`).join('')}</div></div></div>
   </section>`,
 
@@ -89,14 +86,14 @@ const R = {
         <p class="why-sub">${esc(b.sub)}</p>
         <p class="why-p">${inl(b.text)}</p>
         ${list(b.services).length ? `<ol class="ti-steps why-svc">${list(b.services).map((s, i) => `<li><span class="n">${n2(i)}</span><span><b>${esc(s.title)}</b> ${esc(s.text)}</span></li>`).join('')}</ol>` : ''}
-        ${b.ctaLabel || b.linkLabel ? `<div class="why-acts">${cta('why-cta', b.ctaLink, b.ctaLabel)}${b.linkLabel ? `<a class="tlink why-tl" href="${esc(b.linkHref || '#')}">${esc(b.linkLabel)}</a>` : ''}</div>` : ''}<ul class="why-logos" aria-label="Zertifizierungen" data-pin="certs" data-pin-label="Zertifizierungen: Farbe" data-pin-variants='[{"v":"A","label":"Monochrom"},{"v":"B","label":"Original"}]'>${list(b.logos).map((l) => `<li><img src="${img(l.image, c.asset)}" alt="${esc(l.alt)}" style="height:${Number(l.height) || 32}px" loading="lazy"></li>`).join('')}</ul>
+        ${b.ctaLabel || b.linkLabel ? `<div class="why-acts">${cta('why-cta', b.ctaLink, b.ctaLabel)}${b.linkLabel ? `<a class="tlink why-tl" href="${esc(b.linkHref || '#')}">${esc(b.linkLabel)}</a>` : ''}</div>` : ''}<ul class="why-logos" aria-label="Zertifizierungen" data-v="A">${list(b.logos).map((l) => `<li><img src="${img(l.image, c.asset)}" alt="${esc(l.alt)}" style="height:${Number(l.height) || 32}px" loading="lazy"></li>`).join('')}</ul>
         </div>
       <div class="why-side"><dl class="why-stats">${list(b.stats).map((s) => `<div><dt>${esc(s.value)}</dt><dd>${esc(s.label)}</dd></div>`).join('')}</dl></div></div>
     <ul class="why-certs" aria-label="Zertifizierungen">${list(b.certs).map((x, i) => `<li style="--sc:${pick(CERT_COLORS, i)}" tabindex="0">${pick(S.fakten.slice(1), i)}<span class="wc-t"><span><b>${esc(x.title)}</b><small>${esc(x.subtitle)}</small></span></span></li>`).join('')}</ul>
     <div class="why-fig"><canvas class="why-chart" aria-hidden="true"></canvas></div>
   </section>`,
 
-  team: (b, c) => `<section class="team" id="team" aria-labelledby="h-team" data-pin="team-layout" data-pin-label="Team: Layout" data-pin-variants='[{"v":"A","label":"Text über dem Bild"},{"v":"B","label":"Bild bildschirmfüllend"},{"v":"C","label":"Porträt-Raster"}]'>
+  team: (b, c) => `<section class="team" id="team" aria-labelledby="h-team" data-v="A">
     <div class="team-head">
       <div><h2 id="h-team">${esc(b.heading)}</h2></div>
       <div class="team-side"><p class="team-lead">${esc(b.lead)} <span class="team-hint">${esc(b.hint)}</span></p>
@@ -165,7 +162,7 @@ const R = {
 
   services: (b, c) => `<section class="sv" id="services" aria-labelledby="h-sv">
     <div class="sv-top"><div class="sv-hd"><h2 id="h-sv"><span>${esc(b.line1)}</span> <span>${esc(b.line2)}</span></h2></div><p>${inl(b.intro)}</p></div>
-    <ol class="sv-list" data-v="4" data-pin="sv-cols" data-pin-label="Leistungen: Darstellung" data-pin-variants='[{"v":"4","label":"Video, scrollend"},{"v":"1","label":"1 Spalte"},{"v":"2","label":"2 Spalten"},{"v":"3","label":"3 Spalten"}]'>
+    <ol class="sv-list" data-v="4">
       ${list(b.items).map((it, i) => {
         const vid = c.asset(it.video || '');
         const clip = vid.split('/').pop();
@@ -231,7 +228,7 @@ const R = {
       <div class="ct-r">
         <div class="ct-bgv" aria-hidden="true"><video disablepictureinpicture disableremoteplayback src="/img/verlauf.mp4" poster="/img/verlauf.jpg" muted loop playsinline preload="none"></video>
           ${S.kontakt[0]}</div>
-        <form class="ct-form" aria-live="polite" data-pin="kontakt-ausrichtung" data-pin-label="Kontakt · Ausrichtung am Handy" data-pin-variants='[{"v":"A","label":"Links"},{"v":"B","label":"Zentriert"}]'>
+        <form class="ct-form" aria-live="polite" data-v="A">
           <div class="ct-row">
             <label class="ct-f"><span class="lab">Name</span><input name="name" autocomplete="name" placeholder="Maria Huber" required></label>
             <label class="ct-f"><span class="lab">Geschäftliche E-Mail</span><input type="email" name="email" autocomplete="email" placeholder="m.huber@firma.at" required></label>

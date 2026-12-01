@@ -72,7 +72,8 @@ Deutsch ist Standard (ohne Präfix), Englisch liegt unter `/en/`.
 
 - **Build** (`npm run build`): Schriften vorbereiten → `astro build` → `scripts/optimize-images.mjs` (verkleinert Bilder in `dist/` an Ort und Stelle, Logos `cert-*`/`logo-*` auf 200 px Höhe, sonst max. 2000 px breit) → `scripts/minify-html.mjs` (HTML, CSS und JS in `dist/`). Quellen in `src/` und `public/` bleiben unverändert.
 - **Minify:** Namen werden nicht gekürzt, aber Terser entfernt scheinbar ungenutzte Variablen. Keine globale Variable gleich heißen lassen wie eine lokale, die sie als Standardwert nutzt (Beispiel: `HCTX` vs. `hctx` in `drawHeader`).
-- **Schriften nur selbst gehostet:** PP-Schriften und Erode unter `public/schriften/`, JetBrains Mono über `@fontsource` (`scripts/prepare.mjs`). Keine Google Fonts, auch nicht im Studio. Das Footer-Logo „OSTGRAT“ ist ein Vektorpfad, keine Schrift.
+- **Schriften nur selbst gehostet:** PP-Schriften und Erode unter `public/schriften/`, JetBrains Mono über `@fontsource` (`scripts/prepare.mjs`). Keine Google Fonts. Das Footer-Logo „OSTGRAT“ ist ein Vektorpfad, keine Schrift.
+- **Kein Studio mehr** (Design-Werkzeug, Pins, Schrift-/Farb-/Pixel-Editor, Hero 2 entfernt). Feste Werte stattdessen: Farben als `--p-*` in `:root` (`head.html`), Schriftfaktoren im Modul „Schriftwerte“ in `bottom.html` (Headline 108 %/80 %, Text 88 %/117 %/+0,01 em), Layout-Varianten als festes `data-v` im Markup (Team A, Leistungen 4, Kontakt A).
 - **SEO:** Startseite im CMS unter „SEO (Google und Teilen)“ (`seo.title`, `seo.description` in `home.json`/`home.en.json`); Seiten über `title` und `description`, Blogbeiträge über `excerpt`. `FramePage.astro` gibt Beschreibung, Canonical und Open-Graph-Tags aus.
 - **Tablet (601–900 px)** verhält sich wie Mobil: kein eingezogener Rahmen, nur die Seitenlinien (`.side-grid`).
 

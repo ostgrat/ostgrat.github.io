@@ -268,8 +268,8 @@ function build() {
    (zuerst werden die Zeichen grau, dann hellt der Grund auf), vor dem Globus wieder zurück. */
 const THEME = {
   D0:rgb('#0f0e12'), D1:rgb('#ebe9e4'),                   /* Hintergrund dunkel / hell */
-  T0:rgb('#f1eee8'), TG:rgb('#8d8b91'), T1:rgb('#17161b'), /* helle Zeichen: weiß -> grau -> dunkel */
-  F0:rgb('#36353d'), FG:rgb('#4c4b52'), F1:rgb('#cfccc6'), /* Grundzeichen */
+  T0:rgb('#f1eee8'), TG:[132,130,129], T1:rgb('#16151a'), /* helle Zeichen: weiß -> grau -> dunkel (Mischwerte der Palette) */
+  F0:[53,52,54], FG:[76,74,76], F1:[207,205,202], acc:[240,112,79], /* Grundzeichen */
   t:0, p:0, goal:0, dur:.75,                              /* Zustand 0 = dunkel, 1 = hell; Dauer des Wechsels in s */
   at(q) {
     const c = v => Math.max(0, Math.min(1, v)), mx = (p, r, t) => p.map((v, i) => Math.round(v + (r[i] - v) * t));
@@ -953,62 +953,31 @@ if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
 }
 
 
-/* ---------- Schriften im Studio: Familie, Schnitt, Größe, Zeilenabstand und Laufweite je Rolle (Headline / Fließtext) ----------
-   Alles liegt in localStorage. Öffnet das Studio die Seite als Vorschau im iframe, wendet die Vorschau Änderungen über das storage-Event an. */
+/* ---------- Schriftwerte (fest; früher im Studio einstellbar) ----------
+   Headline (Erode): Größe 108 %, Zeilenabstand 80 %. Fließtext und Button (PP Model Sans): Größe 88 %, Zeilenabstand 117 %, Laufweite +0,01 em.
+   Jedes Element wird aus seinem CSS-Wert umgerechnet, die Abstufungen bleiben. Läuft sofort beim Laden, nicht erst nach document.fonts.ready – sonst springt die Seite. */
 {
-  const PP = ['PP Fragment Serif','PP Fragment Glare','PP Fragment Text','PP Fragment Sans','Erode','PP Altera Serif','PP Model Sans','PP Model Mono'];   /* hochgeladene Schriften, liegen unter /schriften/ */
-  const HEAD = [...PP];   /* nur selbst gehostete Schriften (liegen im Repo unter /schriften/) – keine Google Fonts */
-  const BODY = ['PP Model Sans','PP Model Mono','PP Fragment Sans','PP Fragment Text','PP Fragment Serif','PP Fragment Glare','PP Altera Serif','Erode'];
-  const DEF = {h:'Erode', b:'PP Model Sans', hw:'', bw:'', hs:108, bs:88, hl:80, bl:117, ht:0, bt:1}, K = 'ostgrat-fonts-3';   /* Standard = von Sascha im Studio gewählt (28.11.); Headline-Zeilenhöhe 29.11. leicht erhöht */
-  const read = () => { const c = {...DEF}; try { const s = JSON.parse(localStorage.getItem(K) || '{}'); if (s.hl == 77) { s.hl = 80; localStorage.setItem(K, JSON.stringify(s)); } Object.assign(c, s); } catch (e) {} return c; };   /* gespeicherter alter Standard 77 wandert mit */
-  let cur = read();
-  try { localStorage.removeItem('ostgrat-fsize'); localStorage.removeItem('ostgrat-fonts-2'); } catch (e) {}   /* alte Regler und Auswahl */
-  const loaded = new Set();
-  const $ = id => document.getElementById(id), msg = $('ftm');
-  const say = t => { if (msg) msg.textContent = t; };
-  const load = name => new Promise(res => {
-    if (loaded.has(name)) return res(true);
-    if (PP.includes(name)) return document.fonts.load(`400 20px "${name}"`).then(() => { loaded.add(name); res(true); }, () => res(false));
-    res(false);   /* andere Schriften werden nicht nachgeladen: alles bleibt selbst gehostet */
-  });
-
-  /* Rolle eines Elements = erste Schrift seiner font-family; jeder Wert wird pro Element aus dem Original berechnet, die Abstufungen bleiben */
-  const SKIP = '#ftp, #pxp, #tkp, .ft-bar, #fe, .st-side, [class^="st-"], script, style, svg, canvas, noscript';
+  const CUR = {h:'Erode', b:'PP Model Sans', hw:'', bw:'', hs:108, bs:88, hl:80, bl:117, ht:0, bt:1};
   let undo = [], rt = 0;
   const first = ff => ff.split(',')[0].trim().replace(/^["']|["']$/g, '');
-  const neutral = d => !cur[d + 'w'] && cur[d + 's'] == 100 && cur[d + 'l'] == 100 && cur[d + 't'] == 0;
+  const neutral = d => !CUR[d + 'w'] && CUR[d + 's'] == 100 && CUR[d + 'l'] == 100 && CUR[d + 't'] == 0;
+  const SKIP = 'script, style, svg, canvas, noscript';
   const typeApply = () => {
     for (const [el, pr, v, pri] of undo) el.style.setProperty(pr, v, pri); undo = [];
-    if (neutral('h') && neutral('b')) return;
     const els = [document.body, ...[...document.body.querySelectorAll('*')].filter(el => !el.closest(SKIP))];
     const rd = els.map(el => { const s = getComputedStyle(el); return [el, first(s.fontFamily), parseFloat(s.fontSize), s.lineHeight, parseFloat(s.letterSpacing) || 0, +s.fontWeight]; });
     const set = (el, pr, v) => { undo.push([el, pr, el.style.getPropertyValue(pr), el.style.getPropertyPriority(pr)]); el.style.setProperty(pr, v, 'important'); };
     for (const [el, fam, fs, lh, ls, fw] of rd) {
-      const d = fam === cur.h ? 'h' : fam === cur.b ? 'b' : '';
+      const d = fam === CUR.h ? 'h' : fam === CUR.b ? 'b' : '';
       if (!d || neutral(d)) continue;
-      const k = cur[d + 's'] / 100, nfs = fs * k;
+      const k = CUR[d + 's'] / 100, nfs = fs * k;
       if (k !== 1) set(el, 'font-size', nfs.toFixed(2) + 'px');
-      if (cur[d + 'w'] && fw < 500) set(el, 'font-weight', cur[d + 'w']);   /* Auszeichnungen (Medium und kräftiger) behalten ihren Schnitt */
-      if (cur[d + 'l'] != 100 || k !== 1) { const l = lh === 'normal' ? 0 : parseFloat(lh); if (l) set(el, 'line-height', (l * k * cur[d + 'l'] / 100).toFixed(2) + 'px'); }
-      if (cur[d + 't'] || k !== 1) set(el, 'letter-spacing', (ls * k + cur[d + 't'] / 100 * nfs).toFixed(3) + 'px');
+      if (CUR[d + 'w'] && fw < 500) set(el, 'font-weight', CUR[d + 'w']);
+      if (CUR[d + 'l'] != 100 || k !== 1) { const l = lh === 'normal' ? 0 : parseFloat(lh); if (l) set(el, 'line-height', (l * k * CUR[d + 'l'] / 100).toFixed(2) + 'px'); }
+      if (CUR[d + 't'] || k !== 1) set(el, 'letter-spacing', (ls * k + CUR[d + 't'] / 100 * nfs).toFixed(3) + 'px');
     }
   };
-  const inSide = () => document.documentElement.classList.contains('sb-on');   /* Seite selbst ist ausgeblendet, die Vorschau rendert */
-  const render = async quiet => {
-    for (const d of ['h', 'b']) if (!(await load(cur[d]))) { say(`„${cur[d]}“ liegt nicht im Projekt – nur Schriften aus /schriften/ sind möglich.`); cur[d] = DEF[d]; }
-    const r = document.documentElement.style;
-    r.setProperty('--fh', `"${cur.h}"`); r.setProperty('--fb', `"${cur.b}"`);
-    if (!inSide()) { typeApply(); titleWeight(); relayout(); dispatchEvent(new Event('ostgrat-font')); }
-    sync(); if (!quiet) say(`Headline: ${cur.h} · Text: ${cur.b}`);
-  };
-  const save = () => { try { localStorage.setItem(K, JSON.stringify(cur)); } catch (e) {} };
-  const set = (patch, quiet) => { Object.assign(cur, patch); save(); render(quiet); };
-
-  /* Bedienfeld */
-  const W = [['', 'Standard'], ['100', '100 Thin'], ['200', '200 ExtraLight'], ['300', '300 Light'], ['400', '400 Regular'], ['500', '500 Medium'], ['600', '600 Semibold'], ['700', '700 Bold'], ['800', '800 ExtraBold'], ['900', '900 Black']];
-  const fill = (sel, list) => { if (sel) sel.innerHTML = list.map(n => `<option>${n}</option>`).join(''); };
-  fill($('fth'), HEAD); fill($('ftb'), BODY);
-  /* Schnitte, die die Schrift wirklich hat (aus den geladenen @font-face-Regeln); unbekannt = alle */
+  /* Schnitte, die die Schrift wirklich hat (aus den @font-face-Regeln) */
   const avail = name => {
     const ws = new Set();
     for (const f of document.fonts) if (f.family.replace(/["']/g, '') === name && f.style === 'normal') {
@@ -1016,7 +985,6 @@ if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
     }
     return ws.size ? [...ws].sort((x, y) => x - y) : [100, 200, 300, 400, 500, 600, 700, 800, 900];
   };
-  /* Welcher Schnitt wirklich erscheint (Regel der Browser, wenn der gewünschte fehlt) */
   const shown = (name, w) => {
     const A = avail(name); if (A.includes(w)) return w;
     const up = A.filter(a => a > w), dn = A.filter(a => a < w).reverse();
@@ -1026,44 +994,12 @@ if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
   /* Titel in Listen und Karten: immer ein Schnitt kräftiger als der Fließtext */
   const TITLES = '.ti-steps li b, .why-svc li b, .s2-list h3, .why-card .lab';
   const titleWeight = () => {
-    const A = avail(cur.b), bw = shown(cur.b, +(cur.bw || 400)), tw = A.find(a => a > bw) ?? bw;
+    const A = avail(CUR.b), bw = shown(CUR.b, +(CUR.bw || 400)), tw = A.find(a => a > bw) ?? bw;
     for (const el of document.querySelectorAll(TITLES)) el.style.setProperty('font-weight', tw, 'important');
-    return tw;
   };
-  const fillW = d => { const s = $('ft' + d + 'w'); if (!s) return; const N = Object.fromEntries(W);
-    s.innerHTML = `<option value="">Standard (${shown(cur[d], 400)})</option>` + avail(cur[d]).map(w => `<option value="${w}">${N[w] || w}</option>`).join(''); };
-  const fmt = {s: v => v + ' %', l: v => v + ' %', t: v => (v > 0 ? '+' : '') + (v / 100).toFixed(2).replace('.', ',') + ' em'};
-  function sync() {
-    for (const [d, list] of [['h', HEAD], ['b', BODY]]) {
-      const s = $('ft' + d); if (!s) continue;
-      if (![...s.options].some(o => o.value === cur[d])) s.append(new Option(cur[d]));
-      s.value = cur[d]; fillW(d); $('ft' + d + 'w').value = cur[d + 'w'];
-      for (const k of ['s', 'l', 't']) { const i = $('ft' + d + k); if (i) { i.value = cur[d + k]; $('ft' + d + k + 'o').textContent = fmt[k](+cur[d + k]); } }
-    }
-  }
-  for (const d of ['h', 'b']) {
-    $('ft' + d)?.addEventListener('change', e => set({[d]: e.target.value}));
-    $('ft' + d + 'w')?.addEventListener('change', e => set({[d + 'w']: e.target.value}));
-    for (const k of ['s', 'l', 't']) $('ft' + d + k)?.addEventListener('input', e => set({[d + k]: +e.target.value}, true));
-    $('ft' + d + 'x')?.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.value.trim()) set({[d]: e.target.value.trim()}); });
-  }
-  for (const b of document.querySelectorAll('.ft-row button')) b.addEventListener('click', () => {
-    const d = b.dataset.d, list = d === 'h' ? HEAD : BODY, i = list.indexOf(cur[d]);
-    set({[d]: list[(i + +b.dataset.s + list.length) % list.length]});
-  });
-  $('ftr')?.addEventListener('click', () => { cur = {...DEF}; save(); render(true); say('Zurückgesetzt.'); });
-  $('ftc')?.addEventListener('click', async () => {
-    const row = d => `${cur[d]}${cur[d + 'w'] ? ' ' + cur[d + 'w'] : ''} · Größe ${cur[d + 's']} % · Zeilenabstand ${cur[d + 'l']} % · Laufweite ${fmt.t(cur[d + 't'])}`;
-    const txt = `Headline: ${row('h')}\nFließtext & Button: ${row('b')}`;
-    try { await navigator.clipboard.writeText(txt); say('Kopiert.'); } catch (e) { say(txt); }
-  });
-  $('ftt')?.addEventListener('click', () => { const p = $('ftp'), o = p.hidden; p.hidden = !o; $('ftt').setAttribute('aria-expanded', o); });
-  addEventListener('resize', () => { if (inSide() || (neutral('h') && neutral('b'))) return; clearTimeout(rt); rt = setTimeout(() => { typeApply(); relayout(); }, 300); });
-  addEventListener('storage', e => { if (e.key === K) { cur = read(); render(true); } });   /* Vorschau im Studio folgt dem Bedienfeld */
-  addEventListener('ostgrat-side', () => render(true));   /* Studio geschlossen: Seite selbst wieder anpassen */
-  sync();
-  if (!inSide()) { typeApply(); titleWeight(); }   /* sofort, nicht erst wenn alle Schriften geladen sind – sonst springt die Seite */
-  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => render(true));
+  typeApply(); titleWeight();
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { typeApply(); titleWeight(); relayout(); dispatchEvent(new Event('ostgrat-font')); });
+  addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { typeApply(); relayout(); }, 300); });
 }
 
 /* ---------- Bildwechsel aus Pixeln ----------
@@ -1332,7 +1268,7 @@ function pixSwap(cv, srcs) {
       }
       o.tip.style.transform = `translateY(${(p * o.list.offsetHeight).toFixed(1)}px)`;
       o.tip.style.opacity = p > .002 ? 1 : 0;
-      if (o.imgs.length || pxs) o.show(Math.min(n - 1, Math.floor(p * n * .999)));
+      o.show(Math.min(n - 1, Math.floor(p * n * .999)));   /* früher hing das an window.pxs (Regler im Studio) und lief dadurch immer */
       if (desk() && o.lis) {   /* aktiver Punkt = der Schritt, dessen Überschrift die Bildschirmmitte erreicht hat */
         const line = innerHeight * .58; let vi = 0; o.lis.forEach((li, k) => { if (li.getBoundingClientRect().top < line) vi = k; });
         if (vi !== o.vis) { o.vis = vi; o.mark(vi); } }
@@ -1348,100 +1284,6 @@ function pixSwap(cv, srcs) {
   addEventListener('resize', () => { size(); upd(); });
   size(); upd();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { size(); upd(); });
-}
-
-/* ---------- Hero 2: Seitenwahl (#hero-2) und Pixel-Bild ---------- */
-if (document.getElementById('h2box')) {   /* Block „Hero“ kann im CMS fehlen */
-  const btns = [...document.querySelectorAll('.vsw button')];
-  const pick = () => 1;   /* Umschalter entfernt: immer Hero 1 */
-  let V = 0;
-  const setV = v => {
-    if (v === V) return; V = v;
-    document.body.classList.toggle('v2', v === 2);
-    btns.forEach(b => b.setAttribute('aria-pressed', +b.dataset.v === v));
-    try { localStorage.setItem('ostgrat-hero', v); } catch (e) {}
-    relayout(); requestAnimationFrame(() => { layout(); pix.resize(); });
-  };
-  btns.forEach(b => b.addEventListener('click', () => { const v = +b.dataset.v; try { history.replaceState(null, '', '#hero-' + v); } catch (e) { location.hash = 'hero-' + v; } setV(v); }));
-  addEventListener('hashchange', () => { if (/^#hero-[12]$/.test(location.hash)) setV(pick()); });
-
-  /* Pixel-Bild: Foto als grobes Quadratraster, schwarzes Gitter erscheint nur im Umkreis des Zeigers */
-  const DEFP = {size:12, radius:190, line:1, alpha:.85}, KP = 'ostgrat-pixel';
-  const P = {...DEFP}; try { Object.assign(P, JSON.parse(localStorage.getItem(KP) || '{}')); } catch (e) {}
-  const box = document.getElementById('h2box'), cv2 = document.getElementById('pxc'), g = cv2.getContext('2d');
-  const small = document.createElement('canvas'), sg = small.getContext('2d');
-  const grid = document.createElement('canvas'), gg = grid.getContext('2d');
-  const tmp = document.createElement('canvas'), tg = tmp.getContext('2d');
-  const img = new Image(); img.decoding = 'async'; img.src = '/img/team.jpg';
-  let r = 1, w = 0, h = 0, m = {x:0, y:0, tx:0, ty:0, a:0, ta:0}, raf = 0, base = null;
-  const pix = {
-    resize() {
-      r = Math.min(2, devicePixelRatio || 1); w = box.clientWidth; h = box.clientHeight;
-      if (!w || !h) return;
-      for (const c of [cv2, grid, tmp]) { c.width = Math.round(w * r); c.height = Math.round(h * r); }
-      this.build(); draw();
-    },
-    build() {
-      if (!img.complete || !img.naturalWidth || !w) return;
-      const cs = P.size * r, cols = Math.ceil(cv2.width / cs), rows = Math.ceil(cv2.height / cs);
-      small.width = cols; small.height = rows;
-      /* Bild wie object-fit: cover zuschneiden, dann auf ein Pixel pro Zelle verkleinern */
-      const ir = img.naturalWidth / img.naturalHeight, br = (cols * cs) / (rows * cs);
-      let sw = img.naturalWidth, sh = img.naturalHeight, sx = 0, sy = 0;
-      if (ir > br) { sw = sh * br; sx = (img.naturalWidth - sw) * .5; } else { sh = sw / br; sy = (img.naturalHeight - sh) * .3; }
-      sg.imageSmoothingEnabled = true; sg.imageSmoothingQuality = 'high';
-      sg.clearRect(0, 0, cols, rows); sg.drawImage(img, sx, sy, sw, sh, 0, 0, cols, rows);
-      base = {cs, cols, rows};
-      gg.clearRect(0, 0, grid.width, grid.height); gg.fillStyle = '#000';
-      const lw = Math.max(1, Math.round(P.line * r));
-      for (let x = 0; x <= cols; x++) gg.fillRect(Math.round(x * cs - lw / 2), 0, lw, grid.height);
-      for (let y = 0; y <= rows; y++) gg.fillRect(0, Math.round(y * cs - lw / 2), grid.width, lw);
-    }
-  };
-  function draw() {
-    if (!base) return;
-    g.imageSmoothingEnabled = false;
-    g.clearRect(0, 0, cv2.width, cv2.height);
-    g.drawImage(small, 0, 0, base.cols, base.rows, 0, 0, base.cols * base.cs, base.rows * base.cs);
-    if (m.a > .005) {
-      const x = m.x * r, y = m.y * r, R = P.radius * r;
-      tg.globalCompositeOperation = 'source-over'; tg.clearRect(0, 0, tmp.width, tmp.height);
-      tg.drawImage(grid, 0, 0);
-      const gr = tg.createRadialGradient(x, y, 0, x, y, R);
-      gr.addColorStop(0, `rgba(0,0,0,${P.alpha * m.a})`); gr.addColorStop(.55, `rgba(0,0,0,${P.alpha * m.a * .45})`); gr.addColorStop(1, 'rgba(0,0,0,0)');
-      tg.globalCompositeOperation = 'destination-in'; tg.fillStyle = gr; tg.fillRect(0, 0, tmp.width, tmp.height);
-      g.drawImage(tmp, 0, 0);
-    }
-  }
-  const tick = () => {
-    raf = 0;
-    m.x += (m.tx - m.x) * .25; m.y += (m.ty - m.y) * .25; m.a += (m.ta - m.a) * .14;
-    draw();
-    if (Math.abs(m.tx - m.x) > .3 || Math.abs(m.ty - m.y) > .3 || Math.abs(m.ta - m.a) > .005) raf = requestAnimationFrame(tick);
-  };
-  const go = () => { if (!raf) raf = requestAnimationFrame(tick); };
-  box.addEventListener('pointerenter', e => { const b = box.getBoundingClientRect(); m.x = m.tx = e.clientX - b.left; m.y = m.ty = e.clientY - b.top; m.ta = 1; go(); });
-  box.addEventListener('pointermove', e => { const b = box.getBoundingClientRect(); m.tx = e.clientX - b.left; m.ty = e.clientY - b.top; m.ta = 1; go(); });
-  box.addEventListener('pointerleave', () => { m.ta = 0; go(); });
-  img.addEventListener('load', () => pix.resize());
-  new ResizeObserver(() => pix.resize()).observe(box);
-
-  /* Pixel-Editor */
-  const $ = id => document.getElementById(id), save = () => { try { localStorage.setItem(KP, JSON.stringify(P)); } catch (e) {} };
-  const F = {pxs:['size', v => v + ' px'], pxr:['radius', v => v + ' px'], pxw:['line', v => v + ' px'], pxa:['alpha', v => Math.round(v * 100) + ' %']};
-  const syncP = () => { for (const [id, [k, f]] of Object.entries(F)) { $(id).value = P[k]; $(id + 'o').textContent = f(P[k]); } };
-  for (const [id, [k, f]] of Object.entries(F)) $(id).addEventListener('input', e => {
-    P[k] = +e.target.value; $(id + 'o').textContent = f(P[k]); save();
-    if (k === 'size' || k === 'line') pix.build();
-    if (!m.a) { m.x = m.tx = w / 2; m.y = m.ty = h / 2; m.a = 1; m.ta = 0; }   /* Vorschau: Gitter kurz in der Mitte zeigen */
-    go(); draw();
-  });
-  $('pxreset').addEventListener('click', () => { Object.assign(P, DEFP); save(); syncP(); pix.build(); draw(); });
-  $('pxcopy').addEventListener('click', async () => { const s = `Pixelgröße ${P.size} px · Radius ${P.radius} px · Gitter ${P.line} px · Deckkraft ${Math.round(P.alpha * 100)} %`; try { await navigator.clipboard.writeText(s); } catch (e) {} });
-  $('pxt').addEventListener('click', () => { const p = $('pxp'), o = p.hidden; p.hidden = !o; $('pxt').setAttribute('aria-expanded', o); if (o) $('ftp').hidden = true; });
-  $('ftt').addEventListener('click', () => { if (!$('ftp').hidden) $('pxp').hidden = true; });
-  syncP();
-  setV(pick());
 }
 
 /* Mobile Navigation */
@@ -2214,164 +2056,6 @@ if (document.getElementById('tick')) {   /* Block „Hero“ kann im CMS fehlen 
   let rw = innerWidth; addEventListener('resize', () => { if (Math.abs(innerWidth - rw) > 40) { rw = innerWidth; fit(); } });
 }
 
-/* ---------- Farb-Editor: Paletten liefern die Grundfarben, alles andere wird abgeleitet; jeder Ton lässt sich einzeln überschreiben ---------- */
-{
-  const $ = id => document.getElementById(id), KEY = 'ostgrat-colors';
-  const PAL = [
-    {n:'Ostgrat',      dk:'#0f0e12', lt:'#ebe9e4', acc:'#f0704f', army:'#4b5320', inkd:'#f1eee8', inkl:'#16151a', mutd:'#c2bfc6', mutl:'#4c4a52', army2:'#a4b26c'},
-    {n:'Wild Pine',    dk:'#263d30', lt:'#eeeae3', acc:'#ff3d12', army:'#8a6f45', army2:'#c5af8c'},
-    {n:'Pine Timber',  dk:'#2a2520', lt:'#efe7d8', acc:'#ff3d12', army:'#263d30', army2:'#9fb3a2'},
-    {n:'Marigold',     dk:'#1c2a22', lt:'#c5af8c', acc:'#ff3d12', army:'#263d30', inkl:'#14201a', mutl:'#3e4a3c', army2:'#eeeae3'},
-    {n:'Manifest',     dk:'#27303f', lt:'#f2ece0', acc:'#d2381f', army:'#b97a2a', army2:'#f0b35b'},
-    {n:'Ember',        dk:'#341a18', lt:'#f4eadb', acc:'#f0a33c', army:'#4f6d8e', army2:'#9fb6cf'},
-    {n:'Reformation',  dk:'#11130f', lt:'#eef0e2', acc:'#8fa36a', army:'#3f4b2a', army2:'#b5c48f'},
-    {n:'Sage Paper',   dk:'#1e2419', lt:'#dfe5cc', acc:'#6f8a3f', army:'#2b3320', army2:'#a9bb83'}
-  ];
-  /* Farb-Helfer */
-  const rgb = h => h.slice(1).match(/../g).map(x => parseInt(x, 16));
-  const hex = a => '#' + a.map(v => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, '0')).join('');
-  const mix = (a, b, t) => { const p = rgb(a), q = rgb(b); return hex(p.map((v, i) => v + (q[i] - v) * t)); };
-  const toHsv = h => { const [r, g, b] = rgb(h).map(v => v / 255), mx = Math.max(r, g, b), d = mx - Math.min(r, g, b);
-    let hu = 0; if (d) hu = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
-    return [(hu * 60 + 360) % 360, mx ? d / mx : 0, mx]; };
-  const fromHsv = (h, s, v) => { h = ((h % 360) + 360) % 360; s = Math.max(0, Math.min(1, s)); v = Math.max(0, Math.min(1, v));
-    const f = n => { const k = (n + h / 60) % 6; return v - v * s * Math.max(0, Math.min(k, 4 - k, 1)); };
-    return hex([f(5), f(3), f(1)].map(x => x * 255)); };
-  const contrast = h => { const [r, g, b] = rgb(h); return (.2126 * r + .7152 * g + .0722 * b) / 255 > .55 ? '#0f0e12' : '#f1eee8'; };
-  /* Neue Töne hier ergänzen: base = kommt aus der Palette, auto = Ableitung (eine Palette darf auch auto-Töne fest vorgeben) */
-  const TOK = [
-    {k:'dk',     n:'Dunkel (Grund)',        base:true},
-    {k:'lt',     n:'Hell (Grund)',          base:true},
-    {k:'acc',    n:'Akzent',                base:true},
-    {k:'army',   n:'Zweitfarbe',            base:true},
-    {k:'inkd',   n:'Schrift auf Dunkel',    auto:c => mix(c.lt, '#ffffff', .35)},
-    {k:'inkl',   n:'Schrift auf Hell',      auto:c => mix(c.dk, '#000000', .25)},
-    {k:'mutd',   n:'Text leise (Dunkel)',   auto:c => mix(c.inkd, c.dk, .24)},
-    {k:'mutl',   n:'Text leise (Hell)',     auto:c => mix(c.inkl, c.lt, .3)},
-    {k:'army2',  n:'Zweitfarbe auf Dunkel', auto:c => { const [h, s, v] = toHsv(c.army); return fromHsv(h, s * .65, .45 + .8 * v); }},
-    {k:'cardfg', n:'Kachel Schrift',        auto:c => contrast(c.army)}
-  ];
-  const BASE = TOK.filter(t => t.base);
-  const RC0 = {dh:0, sk:1, vb:1};   /* Umfärben wie in Illustrator: Farbton drehen, Sättigung und Helligkeit skalieren – für alle Grundfarben gemeinsam */
-  let st = {p:0, ov:{}, rc:{...RC0}, link:true};
-  try { st = Object.assign(st, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
-  if (!PAL[st.p] || st.v !== 2) st = {p:0, ov:{}, rc:{...RC0}, link:true, v:2};
-  const T = h => { const [a, s, v] = toHsv(h); return fromHsv(a + st.rc.dh, s * st.rc.sk, v * st.rc.vb); };
-  const invT = h => { const [a, s, v] = toHsv(h); return fromHsv(a - st.rc.dh, st.rc.sk ? s / st.rc.sk : s, st.rc.vb ? v / st.rc.vb : v); };
-  const resolve = () => { const c = {}, P = PAL[st.p];
-    for (const t of TOK) c[t.k] = t.base ? T(st.ov[t.k] || P[t.k]) : (st.ov[t.k] || (P[t.k] ? T(P[t.k]) : t.auto(c)));
-    return c; };
-  const row = t => `<div class="ce-row" data-k="${t.k}"><label><input type="color" aria-label="${t.n}"></label><span>${t.n}</span><input class="ce-hex" spellcheck="false" aria-label="${t.n} Hex"><button title="Zurück auf Palette" aria-label="${t.n} zurücksetzen">↺</button></div>`;
-  $('cepal').innerHTML = PAL.map((p, i) => `<button data-i="${i}"><span>${['dk', 'lt', 'acc', 'army'].map(k => `<i style="background:${p[k]}"></i>`).join('')}</span>${p.n}</button>`).join('');
-  $('cebase').innerHTML = BASE.map(row).join('');
-  $('ceall').innerHTML = TOK.filter(t => !t.base).map(row).join('');
-
-  /* ---- Farbrad ---- */
-  const wc = $('cewheel'), wx = wc.getContext('2d'), WS = 208, DPR = Math.min(2, devicePixelRatio || 1);
-  wc.width = wc.height = WS * DPR; wc.style.width = wc.style.height = WS + 'px';
-  const WR = WS / 2 - 8, CXY = WS / 2;
-  const wheel = document.createElement('canvas'); wheel.width = wheel.height = WS * DPR;
-  { const g = wheel.getContext('2d'), N = WS * DPR, im = g.createImageData(N, N), d = im.data;
-    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
-      const dx = x / DPR - CXY, dy = y / DPR - CXY, r = Math.hypot(dx, dy) / WR, o = (y * N + x) * 4;
-      if (r > 1) continue;
-      const [R, G, B] = rgb(fromHsv(Math.atan2(dy, dx) * 180 / Math.PI, r, 1));
-      d[o] = R; d[o + 1] = G; d[o + 2] = B; d[o + 3] = 255 * Math.min(1, (1 - r) * WR);
-    }
-    g.putImageData(im, 0, 0); }
-  const pos = h => { const [a, s] = toHsv(h), r = s * WR, t = a * Math.PI / 180; return [CXY + Math.cos(t) * r, CXY + Math.sin(t) * r]; };
-  let drag = null;
-  const drawWheel = c => {
-    wx.setTransform(DPR, 0, 0, DPR, 0, 0); wx.clearRect(0, 0, WS, WS);
-    wx.globalAlpha = .35 + .65 * Math.min(1, st.rc.vb); wx.drawImage(wheel, 0, 0, WS, WS); wx.globalAlpha = 1;
-    wx.lineWidth = 1;
-    BASE.forEach(t => { const [x, y] = pos(c[t.k]); wx.strokeStyle = 'rgba(15,14,18,.55)'; wx.beginPath(); wx.moveTo(CXY, CXY); wx.lineTo(x, y); wx.stroke(); });
-    BASE.forEach((t, i) => { const [x, y] = pos(c[t.k]), r = i === 2 ? 9 : 7;   /* Akzent = Leitfarbe, etwas größer */
-      wx.fillStyle = c[t.k]; wx.beginPath(); wx.arc(x, y, r, 0, Math.PI * 2); wx.fill();
-      wx.strokeStyle = '#fff'; wx.beginPath(); wx.arc(x, y, r, 0, Math.PI * 2); wx.stroke();
-      wx.strokeStyle = 'rgba(0,0,0,.6)'; wx.beginPath(); wx.arc(x, y, r + 1, 0, Math.PI * 2); wx.stroke();
-      if (drag && drag.k === t.k) { wx.strokeStyle = '#fff'; wx.beginPath(); wx.arc(x, y, r + 4, 0, Math.PI * 2); wx.stroke(); } });
-  };
-  const ptr = e => { const r = wc.getBoundingClientRect(); return [e.clientX - r.left - CXY, e.clientY - r.top - CXY]; };
-  wc.addEventListener('pointerdown', e => {
-    const c = resolve(), [px, py] = ptr(e); let best = null, bd = 16;
-    BASE.forEach(t => { const [x, y] = pos(c[t.k]), d = Math.hypot(x - CXY - px, y - CXY - py); if (d < bd) { bd = d; best = t.k; } });
-    if (!best) return;
-    const P = PAL[st.p], b = toHsv(st.ov[best] || P[best]);
-    drag = {k:best, b, rc0:{...st.rc}, link:st.link !== e.altKey};   /* Alt = einzeln (wie in Illustrator mit gelöster Kette) */
-    wc.setPointerCapture(e.pointerId); e.preventDefault(); move(e);
-  });
-  const move = e => { if (!drag) return;
-    const [px, py] = ptr(e), a = Math.atan2(py, px) * 180 / Math.PI, s = Math.min(1, Math.hypot(px, py) / WR);
-    if (drag.link) {
-      st.rc.dh = a - drag.b[0];
-      if (drag.b[1] > .04) st.rc.sk = Math.max(0, Math.min(4, s / drag.b[1]));
-    } else {
-      const v = drag.b[2];
-      st.ov[drag.k] = fromHsv(a - st.rc.dh, st.rc.sk ? s / st.rc.sk : s, v);
-    }
-    apply();
-  };
-  wc.addEventListener('pointermove', move);
-  const end = () => { if (drag) { drag = null; apply(); } };
-  wc.addEventListener('pointerup', end); wc.addEventListener('pointercancel', end);
-  $('celink').addEventListener('click', () => { st.link = !st.link; apply(); });
-  $('cesat').addEventListener('input', e => { st.rc.sk = +e.target.value; apply(); });
-  $('cebri').addEventListener('input', e => { st.rc.vb = +e.target.value; apply(); });
-  $('cerc0').addEventListener('click', () => { st.rc = {...RC0}; apply(); });
-  addEventListener('storage', e => { if (e.key !== KEY || !e.newValue) return; try { st = Object.assign(st, JSON.parse(e.newValue)); } catch (er) { return; } apply(); });   /* Studio-Vorschau folgt dem Farb-Editor */
-
-  const apply = () => {
-    const c = resolve(), root = document.documentElement.style;
-    for (const t of TOK) root.setProperty('--p-' + t.k, c[t.k]);
-    /* ASCII-Hintergrund: Grund- und Zeichenfarben aus der Palette */
-    const TH = window.ostTHEME;
-    if (TH) { const R = rgb; Object.assign(TH, {D0:R(c.dk), D1:R(c.lt), T0:R(c.inkd), T1:R(c.inkl), TG:R(mix(c.inkd, c.inkl, .5)),
-      F0:R(mix(c.dk, c.inkd, .17)), FG:R(mix(c.dk, c.inkd, .27)), F1:R(mix(c.lt, c.inkl, .13)), acc:R(c.acc)}); TH.dirty = performance.now(); }
-    Object.assign(window.OSTC, {inkd:rgb(c.inkd).join(','), dk:rgb(c.dk).join(','), army2:rgb(c.army2).join(',')});
-    dispatchEvent(new CustomEvent('ostpal', {detail:{acc:rgb(c.acc)}}));
-    document.querySelectorAll('#tkp .ce-row').forEach(r => {
-      const k = r.dataset.k, v = c[k];
-      r.querySelector('input[type=color]').value = v; r.querySelector('label').style.background = v;
-      if (document.activeElement !== r.querySelector('.ce-hex')) r.querySelector('.ce-hex').value = v.toUpperCase();
-      r.querySelector('button').hidden = !st.ov[k];
-    });
-    document.querySelectorAll('#cepal button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.i === st.p));
-    $('celink').setAttribute('aria-pressed', !!st.link);
-    $('cesat').value = st.rc.sk; $('cebri').value = st.rc.vb;
-    $('cehue').textContent = `${Math.round(((st.rc.dh % 360) + 540) % 360 - 180)}°`;
-    $('cerc0').hidden = st.rc.dh === 0 && st.rc.sk === 1 && st.rc.vb === 1;
-    drawWheel(c);
-    try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {}
-  };
-  const set = (k, v) => { if (!/^#[0-9a-f]{6}$/i.test(v)) return; const base = BASE.some(t => t.k === k); st.ov[k] = base ? invT(v.toLowerCase()) : v.toLowerCase(); apply(); };
-  document.querySelectorAll('#tkp .ce-row').forEach(r => {
-    const k = r.dataset.k;
-    r.querySelector('input[type=color]').addEventListener('input', e => set(k, e.target.value));
-    r.querySelector('.ce-hex').addEventListener('input', e => set(k, '#' + e.target.value.trim().replace(/^#/, '')));
-    r.querySelector('button').addEventListener('click', () => { delete st.ov[k]; apply(); });
-  });
-  $('cepal').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; st.p = +b.dataset.i; st.ov = {}; st.rc = {...RC0}; apply(); });
-  $('cemore').addEventListener('click', () => { const o = $('ceall').hidden; $('ceall').hidden = !o; $('cemore').setAttribute('aria-expanded', o); });
-  $('tkr').addEventListener('click', () => { st = {p:0, ov:{}, rc:{...RC0}, link:true, v:2}; apply(); });
-  $('tkc').addEventListener('click', () => { const c = resolve(); navigator.clipboard && navigator.clipboard.writeText(TOK.map(t => `--p-${t.k}: ${c[t.k]};`).join('\n')); });
-  $('tkt').addEventListener('click', () => { const p = $('tkp'), o = p.hidden; p.hidden = !o; $('tkt').setAttribute('aria-expanded', o); if (o) { $('ftp').hidden = true; $('pxp').hidden = true; } });
-  ['ftt', 'pxt'].forEach(id => $(id).addEventListener('click', () => { $('tkp').hidden = true; $('tkt').setAttribute('aria-expanded', false); }));
-  apply();
-
-  document.querySelectorAll('.sv-row').forEach(r => r.insertAdjacentHTML('afterbegin', '<i class="wx wx-glass" aria-hidden="true"></i><i class="sv-bar" aria-hidden="true"></i>'));
-  /* Warum-Kacheln: „Mehr erfahren“ einsetzen */
-  document.querySelectorAll('.why-card').forEach(card => {
-    card.insertAdjacentHTML('afterbegin', '<i class="wx wx-glass" aria-hidden="true"></i><span class="wx wx-more lab"><b></b><span>Mehr erfahren</span></span>');
-    /* Balken hängt am (stehenden) Raster, über der Spalte der Kachel – fährt nie mit dem Inhalt */
-    const bar = document.createElement('i'), col = [...card.parentNode.querySelectorAll('.why-card')].indexOf(card);
-    bar.className = 'why-bar'; bar.style.left = `calc(100% / 3 * ${col})`; card.parentNode.append(bar);
-    const on = v => bar.classList.toggle('on', v);
-    card.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') on(true); }); card.addEventListener('pointerleave', () => on(false));
-    card.addEventListener('focus', () => on(true)); card.addEventListener('blur', () => on(false));
-  });
-}
-
 /* ---------- Glas-Kacheln: Brechungs-Karte je Kachelgröße (Kanten lenken den Hintergrund wie eine dicke Glasplatte ab) ---------- */
 {
   const chromium = !!(navigator.userAgentData && navigator.userAgentData.brands.some(b => /Chromium/.test(b.brand)));
@@ -2936,317 +2620,7 @@ if (document.getElementById('tick')) {   /* Block „Hero“ kann im CMS fehlen 
 }
 </script>
 
-<script>window.STUDIO_CONFIG={key:'ostgrat-studio-v1',links:[],colors:[['--p-acc','Orange (Akzent)'],['--p-army','Army Green']]}</script>
-<!-- Brücke: der Schrift-Tester der Seite (#ftp) wird über die Studio-Schnittstelle #fe / #feBtn geöffnet -->
-<div id="fe" hidden></div><button id="feBtn" class="fe-btn" type="button" hidden></button>
-<script>
-{ const fe = document.getElementById('fe'), b = document.getElementById('feBtn'), ftp = document.getElementById('ftp');
-  b.addEventListener('click', () => document.getElementById('ftt').click());
-  new MutationObserver(() => fe.classList.toggle('open', !ftp.hidden)).observe(ftp, {attributes: true, attributeFilter: ['hidden']}); }
-</script>
-<style>/* Studio sitzt über dem Notfall-Button, beide unten links */
-</style>
-<!-- ===================== STUDIO · Design-Werkzeug (nicht Teil des Designs) =====================
-  Einbau: diesen Block vor </body> setzen. Optional davor: <script>window.STUDIO_CONFIG={key:'projekt-studio',colors:[['--brand','Marke']]}</script>
-  Pins:   data-pin="id" data-pin-label="Name"
-          data-pin-variants='[{"v":"A","label":"Variante A","html":"…"},{"v":"B","label":"Variante B"}]'
-            · mit "html": Inhalt wird getauscht · ohne "html": nur data-v="B" am Element (für CSS / Event)
-          data-pin-text  → Textfeld im Pin (*Wort* = kursiv)
-  Events: Element feuert "studio:variant" (detail.v) – für Logik wie Spaltenzahl.
-  Werkzeuge: #fe (Schrift-Editor) wird erkannt; Farben kommen aus STUDIO_CONFIG.colors.
-=============================================================================================== -->
-<style>
-.st-launch{position:fixed;left:0;bottom:0;z-index:72;display:inline-flex;align-items:center;justify-content:center;width:26px;height:20px;padding:0;border:0;background:#161612;color:#F5F3EB;cursor:pointer;opacity:.55;transition:opacity .2s}
-.st-launch:hover,.st-launch:focus-visible,.st-launch[aria-expanded=true],.st-on .st-launch{opacity:1}
-.st-launch svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
-.st-launch[aria-expanded=true] svg{transform:rotate(180deg)}
-.st-launch i{display:none;position:absolute;top:-3px;right:-3px;width:7px;height:7px;border-radius:50%;background:#E0533F;border:1.5px solid #fff}.st-on .st-launch i{display:block}
-.st-menu svg,.st-pin svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-/* PIN-Feld: fährt rechts aus dem Pfeil aus */
-.st-lock{position:fixed;left:26px;bottom:0;z-index:72;height:20px;width:0;overflow:hidden;background:#161612;transition:width .25s cubic-bezier(.22,1,.36,1)}
-.st-lock.open{width:74px}
-.st-lock input{width:74px;height:20px;padding:0 8px;border:0;background:transparent;color:#F5F3EB;font:600 12px/20px ui-monospace,monospace;letter-spacing:.35em;outline:none}
-.st-lock input::placeholder{color:rgba(245,243,235,.45)}
-.st-lock.no{animation:stNo .3s}
-@keyframes stNo{25%{translate:-4px}50%{translate:4px}75%{translate:-2px}}
-.st-menu,.st-pop,.st-panel{position:fixed;z-index:71;background:#fff;border:1.5px solid #161612;box-shadow:0 18px 40px rgba(22,22,18,.22);font:13px/1.4 system-ui,sans-serif;color:#161612;letter-spacing:0;color-scheme:light}   /* hell auch auf dunklen Seiten: Formularfelder und Buttons behalten Kontrast */
-.st-menu{left:0;bottom:20px;width:max-content;min-width:220px;padding:4px 0;border-left:0;transform:translateY(calc(100% + 20px));visibility:hidden;transition:transform .3s cubic-bezier(.22,1,.36,1),visibility 0s .3s}
-.st-menu.open{transform:none;visibility:visible;transition:transform .3s cubic-bezier(.22,1,.36,1)}   /* schiebt sich aus dem unteren Rand */
-/* Seitenleiste: Studio links, die Seite läuft rechts daneben als Vorschau */
-.st-side,.st-sframe{display:none}
-html.sb-on{overflow:hidden}
-html.sb-on body > :not(.st-side):not(.st-sframe):not(.st-ov):not(.st-ovb):not(script):not(style){display:none!important}
-html.sb-on .st-side{display:flex;flex-direction:column;position:fixed;z-index:80;left:0;top:0;bottom:0;width:var(--sbw,360px);background:#131217;color:#f1eee8;border-right:1.5px solid rgba(241,238,232,.18);font:13px/1.3 system-ui,sans-serif;--mut:rgba(241,238,232,.55)}
-html.sb-on .st-sframe{display:block;position:fixed;z-index:79;top:0;left:var(--sbw,360px);width:calc(100vw - var(--sbw,360px));height:100vh;border:0;background:#0f0e12}
-html.sb-drag .st-sframe{pointer-events:none}
-.st-sh{display:flex;align-items:center;justify-content:space-between;padding:12px 12px 12px 16px;border-bottom:1.5px solid rgba(241,238,232,.18)}
-.st-sh h2{margin:0;font:700 11px/1.3 system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
-.st-sx{width:32px;height:32px;display:grid;place-items:center;border:1.5px solid rgba(241,238,232,.18);background:none;color:inherit;cursor:pointer}
-.st-sx svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
-.st-sb{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:0 0 24px;position:static!important}
-.st-side .st-menu{position:static;transform:none;visibility:visible;width:auto;min-width:0;border:0;border-bottom:1.5px solid rgba(241,238,232,.18);box-shadow:none;background:none;color:inherit}
-.st-side .st-menu button,.st-side .st-menu a{color:inherit}
-.st-side .st-menu button:hover{background:rgba(241,238,232,.06)}
-.st-side .ft-p{display:block!important;width:auto;margin:0;border:0;border-bottom:1.5px solid rgba(241,238,232,.18);background:none;padding:16px}
-.st-side .ft-p h4{margin-top:14px}.st-side .ft-p h4:first-child{margin-top:0}
-.st-side .px-row select{grid-column:1/-1;border:1.5px solid rgba(241,238,232,.18)}
-.st-side .px-row input[type=range]{grid-column:1/-1;width:100%}
-.st-drag{position:absolute;top:0;right:-5px;width:10px;height:100%;cursor:col-resize;z-index:2}
-.st-drag::after{content:"";position:absolute;left:4px;top:0;bottom:0;width:1.5px;background:transparent;transition:background .2s}
-.st-drag:hover::after,.st-drag:focus-visible::after,html.sb-drag .st-drag::after{background:#f0704f}
-html.sb-on .st-launch,html.sb-on .st-lock{display:none!important}
-.st-side .st-menu h2{display:none}
-/* normaler Mauszeiger in der Leiste (die Seite blendet ihn sonst für den eigenen Zeiger aus) */
-html.cc.sb-on,html.cc.sb-on .st-side *{cursor:auto!important}
-html.cc.sb-on .st-side :is(button,select,a,label,input[type=range],input[type=color],canvas){cursor:pointer!important}
-html.cc.sb-on .st-side input:not([type]),html.cc.sb-on .st-side input[type=text]{cursor:text!important}
-html.cc.sb-on .st-drag{cursor:col-resize!important}
-/* in der Vorschau keine eigenen Studio-Bedienelemente */
-html.st-embed .st-launch,html.st-embed .st-lock,html.st-embed .st-menu,html.st-embed .ft{display:none!important}
-.st-pop[hidden],.st-panel[hidden]{display:none}
-.st-menu h2,.st-pop h3,.st-panel h2{margin:0;font:700 11px/1.3 system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#6B6A60}
-.st-menu h2{padding:8px 12px 4px}
-.st-menu button,.st-link{white-space:nowrap}
-.st-menu button{display:flex;align-items:center;gap:10px;width:100%;min-height:36px;padding:0 12px;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
-.st-menu button:hover,.st-link:hover{background:#F5F3EB}
-.st-link{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:36px;padding:0 12px;color:#161612;text-decoration:none}
-.st-link svg{width:16px;height:16px}
-.st-menu small{margin-left:auto;color:#6B6A60;font-size:12px}
-.st-menu hr{border:0;border-top:1.5px dashed #E4E1D6;margin:6px 0}
-.st-sw{margin-left:auto;flex:none;position:relative;width:34px;height:20px;border:1.5px solid #161612}
-.st-sw::after{content:"";position:absolute;top:2.5px;left:2.5px;width:12px;height:12px;background:#161612;transition:transform .2s}
-[aria-checked=true] .st-sw{background:#161612}[aria-checked=true] .st-sw::after{background:#fff;transform:translateX(14px)}
-.st-layer{position:fixed;inset:0;z-index:65;pointer-events:none}
-.st-pin{position:absolute;left:0;top:0;pointer-events:auto;width:28px;height:28px;display:grid;place-items:center;padding:0;border:1.5px solid #fff;background:#C92E1C;color:#fff;cursor:pointer;box-shadow:0 4px 14px rgba(22,22,18,.35)}
-.st-pin[hidden]{display:none}
-.st-pin svg{width:16px;height:16px;transition:transform .2s}
-.st-pin[aria-expanded=true]{background:#161612}.st-pin[aria-expanded=true] svg{transform:rotate(45deg)}
-.st-pin.chg::after{content:"";position:absolute;top:-5px;right:-5px;width:9px;height:9px;border-radius:50%;background:#26425E;border:1.5px solid #fff}
-.st-pin .tt{position:absolute;left:36px;top:50%;transform:translateY(-50%);white-space:nowrap;padding:5px 8px;background:#161612;color:#fff;font:600 12px/1 system-ui,sans-serif;opacity:0;pointer-events:none;transition:opacity .15s}
-.st-pin:hover .tt,.st-pin:focus-visible .tt{opacity:1}
-.st-hl{outline:1.5px dashed #C92E1C!important;outline-offset:6px}
-.st-pop{width:320px;max-width:calc(100vw - 24px);padding:16px;display:flex;flex-direction:column;gap:12px}
-.st-pop .k{font-size:12px;color:#6B6A60}
-.st-seg{display:flex;flex-wrap:wrap;gap:6px}
-.st-seg button{min-height:32px;padding:0 10px;border:1.5px solid #D8D5CA;background:#fff;font:500 13px system-ui,sans-serif;color:#161612;cursor:pointer}
-.st-seg button[aria-pressed=true]{background:#161612;border-color:#161612;color:#fff}
-.st-pop textarea{box-sizing:border-box;width:100%;min-height:76px;padding:8px 10px;border:1.5px solid #D8D5CA;font:14px/1.4 system-ui,sans-serif;resize:vertical}
-.st-pop textarea:focus-visible,.st-panel input:focus-visible{outline:2px solid #26425E;outline-offset:1px}
-.st-row{display:flex;gap:8px}.st-row button{flex:1;height:36px;border:1.5px solid #161612;background:#fff;color:#161612;font:600 13px system-ui,sans-serif;cursor:pointer}.st-row button:hover{background:#F5F3EB}
-.st-panel{left:0;bottom:20px;width:300px;padding:16px;display:flex;flex-direction:column;gap:10px}
-.st-c{display:grid;grid-template-columns:32px minmax(0,1fr) 80px;align-items:center;gap:10px}
-.st-c input[type=color]{width:32px;height:32px;padding:0;border:1.5px solid #161612;background:none;cursor:pointer}
-.st-c input[type=text]{height:32px;padding:0 6px;border:1.5px solid #D8D5CA;font:13px ui-monospace,monospace}
-/* Übersicht: die Seite live und verkleinert in einem Rahmen – Layout wie im echten Fenster, man sieht nur mehr davon */
-.st-ov{position:fixed;inset:0;z-index:70;background:#121116;overflow:hidden}
-.st-ov[hidden]{display:none}
-.st-ovon .st-launch,.st-ovon .st-lock{visibility:hidden}
-.st-ov iframe{position:absolute;left:50%;top:0;border:0;background:#0f0e12;transform-origin:50% 0;box-shadow:0 0 0 1px rgba(245,243,235,.12)}
-.st-ovb{position:fixed;left:0;bottom:20px;z-index:71;display:flex;align-items:center;gap:4px;padding:6px 8px;background:#fff;border:1.5px solid #161612;border-left:0;box-shadow:0 18px 40px rgba(22,22,18,.22);font:13px/1.4 system-ui,sans-serif;color:#161612;color-scheme:light}
-.st-ovb[hidden]{display:none}
-.st-ovb h2{margin:0 6px 0 4px;font:700 11px/1.3 system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#6B6A60}
-.st-ovb button{min-height:30px;padding:0 10px;border:1.5px solid #D8D5CA;background:#fff;color:#161612;font:500 13px system-ui,sans-serif;cursor:pointer}
-.st-ovb button[aria-pressed=true]{background:#161612;border-color:#161612;color:#fff}
-.st-ovb button:hover{border-color:#161612}
-.fe-btn{display:none!important}
-.fe{bottom:20px!important;left:0!important}
-/* Eigene Werkzeuge der Seite (z. B. Schrift-Editor) öffnen kompakt an der Studio-Ecke: Attribut data-studio-tool */
-[data-studio-tool]{position:fixed!important;left:0!important;right:auto!important;top:auto!important;bottom:20px!important;z-index:71!important}
-[data-studio-tool] > *{margin:0!important}
 
-</style>
-<button class="st-launch" id="stLaunch" type="button" aria-expanded="false" aria-controls="stMenu" aria-label="Studio" title="Studio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg><i></i></button>
-<div class="st-lock" id="stLock"><input id="stPin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="····" aria-label="Studio-PIN" tabindex="-1"></div>
-<div class="st-menu" id="stMenu" role="menu" aria-label="Studio"></div>
-<div class="st-layer" id="stLayer" aria-label="Varianten-Pins"></div>
-<script>
-(()=>{
-  const CFG=Object.assign({key:'studio:'+location.pathname,colors:[],links:[]},window.STUDIO_CONFIG||{});
-  const R=document.documentElement,$=id=>document.getElementById(id);
-  let S={on:false,pins:{},colors:{}};
-  try{S=Object.assign(S,JSON.parse(localStorage.getItem(CFG.key)||'{}'))}catch(e){}
-  const save=()=>{try{localStorage.setItem(CFG.key,JSON.stringify(S))}catch(e){}};
-  const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  const md=t=>esc(t).replace(/\*(.+?)\*/g,'<em>$1</em>').replace(/\n/g,'<br>');
-  const toMd=h=>{const d=document.createElement('div');d.innerHTML=h.replace(/<em>(.*?)<\/em>/g,'*$1*').replace(/<br\s*\/?>/g,'\n');return d.textContent.trim()};
-  const PLUS='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
-
-  /* ---- Pins ---- */
-  const layer=$('stLayer');
-  const P=[...document.querySelectorAll('[data-pin]')].map(el=>{
-    let vars=[];try{vars=JSON.parse(el.dataset.pinVariants||'[]')}catch(e){console.warn('Studio: data-pin-variants ist kein JSON',el)}
-    const p={el,id:el.dataset.pin,label:el.dataset.pinLabel||el.dataset.pin,vars,text:el.hasAttribute('data-pin-text'),def:el.innerHTML};
-    p.swaps=p.text||vars.some(v=>v.html!=null);
-    const b=document.createElement('button');b.type='button';b.className='st-pin';b.setAttribute('aria-expanded','false');
-    b.setAttribute('aria-label','Varianten: '+p.label);b.innerHTML=PLUS+'<span class="tt">'+esc(p.label)+'</span>';
-    b.addEventListener('click',()=>openPop(p));
-    b.addEventListener('pointerenter',()=>el.classList.add('st-hl'));b.addEventListener('pointerleave',()=>el.classList.remove('st-hl'));
-    b.addEventListener('focus',()=>el.classList.add('st-hl'));b.addEventListener('blur',()=>el.classList.remove('st-hl'));
-    layer.appendChild(b);p.pin=b;return p});
-  function apply(p,silent){
-    const st=S.pins[p.id]||{},v=st.v||(p.vars[0]&&p.vars[0].v),vo=p.vars.find(x=>x.v===v);
-    if(p.swaps)p.el.innerHTML=st.html!=null?st.html:(vo&&vo.html!=null?vo.html:p.def);
-    if(v)p.el.dataset.v=v;
-    p.pin.classList.toggle('chg',!!((st.v&&p.vars[0]&&st.v!==p.vars[0].v)||st.html!=null));
-    if(!silent)p.el.dispatchEvent(new CustomEvent('studio:variant',{bubbles:true,detail:{id:p.id,v}}));
-  }
-  P.forEach(p=>apply(p));
-  let raf=0;
-  function place(){raf=0;if(!S.on)return;
-    for(const p of P){const r=p.el.getBoundingClientRect(),vis=r.width>0&&r.bottom>0&&r.top<innerHeight;
-      p.pin.hidden=!vis;if(vis)p.pin.style.transform=`translate(${Math.round(Math.max(4,r.left-14))}px,${Math.round(Math.max(4,r.top-14))}px)`}
-    if(cur)posPop()}
-  const kick=()=>{if(!raf)raf=requestAnimationFrame(place)};
-  addEventListener('scroll',kick,{passive:true,capture:true});addEventListener('resize',kick);
-  function setOn(on){S.on=on;save();R.classList.toggle('st-on',on);layer.hidden=!on;if(!on)closePop();kick();renderMenu()}
-
-  /* ---- Pin-Popover ---- */
-  const pop=document.createElement('div');pop.className='st-pop';pop.setAttribute('role','dialog');pop.hidden=true;document.body.appendChild(pop);
-  let cur=null;
-  function posPop(){const r=cur.pin.getBoundingClientRect();
-    pop.style.left=Math.round(Math.min(r.right+8,innerWidth-pop.offsetWidth-12))+'px';
-    pop.style.top=Math.round(Math.max(12,Math.min(r.top,innerHeight-pop.offsetHeight-12)))+'px'}
-  function openPop(p){
-    if(cur===p){closePop(true);return}closePop();cur=p;p.pin.setAttribute('aria-expanded','true');
-    const st=S.pins[p.id]||{},v=st.v||(p.vars[0]&&p.vars[0].v);
-    pop.setAttribute('aria-label','Varianten: '+p.label);
-    pop.innerHTML=`<h3>${esc(p.label)}</h3>`
-      +(p.vars.length?`<div class="st-seg" role="group" aria-label="Variante">${p.vars.map(x=>`<button type="button" data-v="${esc(x.v)}" aria-pressed="${x.v===v}">${esc(x.label||x.v)}</button>`).join('')}</div>`:'')
-      +(p.text?`<label class="k" for="stTxt">Text (*Wort* = kursiv)</label><textarea id="stTxt">${esc(toMd(p.el.innerHTML))}</textarea>`:'')
-      +`<div class="st-row"><button type="button" data-act="reset">Zurücksetzen</button><button type="button" data-act="close">Fertig</button></div>`;
-    pop.hidden=false;posPop();(pop.querySelector('[aria-pressed=true],textarea,button')||pop).focus();
-  }
-  function closePop(focusPin){if(!cur)return;cur.pin.setAttribute('aria-expanded','false');cur.el.classList.remove('st-hl');pop.hidden=true;if(focusPin)cur.pin.focus();cur=null}
-  pop.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!cur)return;const p=cur;
-    if(b.dataset.v){S.pins[p.id]={v:b.dataset.v};save();apply(p);pop.querySelectorAll('.st-seg button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));const t=pop.querySelector('textarea');if(t)t.value=toMd(p.el.innerHTML);kick()}
-    else if(b.dataset.act==='reset'){delete S.pins[p.id];save();apply(p);openPop(p);openPop(p)}
-    else if(b.dataset.act==='close')closePop(true)});
-  pop.addEventListener('input',e=>{if(e.target.id!=='stTxt'||!cur)return;const st=S.pins[cur.id]||(S.pins[cur.id]={});st.html=md(e.target.value);save();apply(cur,true);kick()});
-
-  /* ---- Farben ---- */
-  const cp=document.createElement('div');cp.className='st-panel';cp.setAttribute('role','dialog');cp.setAttribute('aria-label','Farb-Editor');cp.hidden=true;document.body.appendChild(cp);
-  const hex=v=>{v=v.trim();if(/^#[0-9a-f]{6}$/i.test(v))return v;if(/^#[0-9a-f]{3}$/i.test(v))return '#'+[...v.slice(1)].map(c=>c+c).join('');return '#000000'};
-  const cssVal=n=>getComputedStyle(R).getPropertyValue(n);
-  const DEFC={};CFG.colors.forEach(([n])=>DEFC[n]=hex(cssVal(n)));
-  Object.entries(S.colors).forEach(([n,v])=>R.style.setProperty(n,v));
-  function renderColors(){cp.innerHTML='<h2>Farben</h2>'+CFG.colors.map(([n,l])=>{const v=S.colors[n]||DEFC[n];
-      return `<div class="st-c"><input type="color" value="${v}" data-n="${n}" aria-label="${esc(l)}"><span>${esc(l)}<br><span class="k" style="font-size:11px;color:#6B6A60">${n}</span></span><input type="text" value="${v}" data-n="${n}" aria-label="${esc(l)} als Hex"></div>`}).join('')
-      +'<div class="st-row"><button type="button" data-act="reset">Zurücksetzen</button><button type="button" data-act="close">Fertig</button></div>'}
-  cp.addEventListener('input',e=>{const n=e.target.dataset.n;if(!n)return;const v=e.target.type==='color'?e.target.value:e.target.value.trim();
-    if(!/^#[0-9a-f]{6}$/i.test(v))return;S.colors[n]=v;R.style.setProperty(n,v);save();cp.querySelectorAll(`[data-n="${n}"]`).forEach(i=>{if(i!==e.target)i.value=v})});
-  cp.addEventListener('click',e=>{const a=e.target.closest('button')?.dataset.act;if(a==='reset'){Object.keys(S.colors).forEach(n=>R.style.removeProperty(n));S.colors={};save();renderColors()}else if(a==='close'){cp.hidden=true;launch.focus()}});
-
-  /* ---- Menü ---- */
-  const launch=$('stLaunch'),menu=$('stMenu'),fe=$('fe'),feBtn=$('feBtn');
-  const closeTools=()=>{cp.hidden=true;{const tp=document.getElementById('tkp');if(tp&&!tp.hidden)document.getElementById('tkt').click()}if(fe&&fe.classList.contains('open')&&feBtn)feBtn.click()};
-  function renderMenu(){
-    const changed=Object.keys(S.pins).length;
-    menu.innerHTML=`<h2>Studio</h2>
-      <button type="button" role="menuitemcheckbox" aria-checked="${S.on}" data-act="pins">Varianten-Pins anzeigen <small>${P.length}</small><span class="st-sw" aria-hidden="true"></span></button>
-      <hr>${fe?'<button type="button" role="menuitem" data-act="fonts">Schriften</button>':''}${CFG.colors.length?'<button type="button" role="menuitem" data-act="colors">Farben</button>':''}<button type="button" role="menuitem" data-act="overview">Übersicht</button>
-      ${CFG.links.length?'<hr>'+CFG.links.map(([l,u])=>`<a role="menuitem" class="st-link" href="${esc(u)}" target="_blank" rel="noopener">${esc(l)}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h10v10M19 5 6 18"/></svg></a>`).join(''):''}
-      <hr><button type="button" role="menuitem" data-act="resetAll">Alle Varianten zurücksetzen${changed?` <small>${changed} geändert</small>`:''}</button>`}
-  const isOpen=()=>menu.classList.contains('open');
-  function menuOpen(o){if(!o&&sideOn)return;menu.classList.toggle('open',o);launch.setAttribute('aria-expanded',String(o));if(o){renderMenu();setTimeout(()=>menu.querySelector('button').focus(),50)}}
-  /* Kindersicherung: 4-stelliger PIN, gilt pro Browser-Sitzung – kein echter Schutz */
-  const lock=$('stLock'),pin=$('stPin'),PIN=String(CFG.pin||'0865'),UK=CFG.key+':ok';
-  let unlocked=false;try{unlocked=sessionStorage.getItem(UK)==='1'}catch(e){}
-  function lockOpen(o){lock.classList.toggle('open',o);pin.tabIndex=o?0:-1;launch.setAttribute('aria-expanded',String(o));if(o){pin.value='';setTimeout(()=>pin.focus(),60)}}
-  pin.addEventListener('input',()=>{pin.value=pin.value.replace(/\D/g,'').slice(0,4);if(pin.value.length<4)return;
-    if(pin.value===PIN){unlocked=true;try{sessionStorage.setItem(UK,'1')}catch(e){}lockOpen(false);sideOpen(true)}
-    else{lock.classList.remove('no');void lock.offsetWidth;lock.classList.add('no');pin.value=''}});
-  launch.addEventListener('click',()=>{if(!unlocked){lockOpen(!lock.classList.contains('open'));return}sideOpen(!sideOn)});
-  menu.addEventListener('click',e=>{const a=e.target.closest('button')?.dataset.act;if(!a)return;
-    if(a==='pins'){setOn(!S.on);menu.querySelector('[data-act=pins]').focus();return}
-    menuOpen(false);
-    if(sideOn&&(a==='fonts'||a==='colors')){document.getElementById(a==='fonts'?'ftp':'tkp')?.scrollIntoView({behavior:'smooth',block:'start'});return}
-    if(a==='fonts'&&feBtn)feBtn.click();
-    if(a==='colors'){const t=document.getElementById('tkt');if(t){if(document.getElementById('tkp').hidden)t.click()}else{renderColors();cp.hidden=false;cp.querySelector('input').focus()}}
-    if(a==='overview')ovOpen();
-    if(a==='resetAll'){S.pins={};save();P.forEach(p=>apply(p));closePop()}});
-  document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;
-    if(typeof ov!=='undefined'&&!ov.hidden){ovClose();e.stopPropagation()}else if(cur){closePop(true);e.stopPropagation()}else if(lock.classList.contains('open')){lockOpen(false);launch.focus()}else if(isOpen()){menuOpen(false);launch.focus()}else if(!cp.hidden){cp.hidden=true;launch.focus()}},true);
-  document.addEventListener('pointerdown',e=>{if(isOpen()&&!menu.contains(e.target)&&!launch.contains(e.target))menuOpen(false);if(lock.classList.contains('open')&&!lock.contains(e.target)&&!launch.contains(e.target))lockOpen(false);
-    if(cur&&!pop.contains(e.target)&&!cur.pin.contains(e.target))closePop()});
-
-  /* ---- Seitenleiste ----
-     Das Studio öffnet sich als Leiste links, die Seite rückt nach rechts: sie läuft dafür als Vorschau in einem Rahmen (gleiche Adresse,
-     ?studio=frame), damit Layout und Umbrüche zur schmaleren Breite passen. Die Leiste schreibt in localStorage, die Vorschau übernimmt
-     die Werte über das storage-Event. Breite per Ziehen am rechten Rand, wird gemerkt. */
-  var sideOn=false;
-  const EMBED=/[?&]studio=frame\b/.test(location.search)||(window.top!==window&&!window.__studioOverview&&(()=>{try{return !!parent.document.querySelector('.st-sframe')}catch(e){return false}})());   /* auch nach Klick auf einen Link in der Vorschau */
-  if(EMBED)R.classList.add('st-embed');
-  const side=document.createElement('aside');side.className='st-side';side.setAttribute('aria-label','Studio');
-  side.innerHTML='<div class="st-sh"><h2>Studio</h2><button type="button" class="st-sx" aria-label="Studio schließen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="st-sb ft"></div><div class="st-drag" role="separator" aria-orientation="vertical" aria-label="Breite der Leiste ändern" tabindex="0"></div>';
-  const sframe=document.createElement('iframe');sframe.className='st-sframe';sframe.title='Vorschau der Seite';
-  if(!EMBED){document.body.appendChild(side);document.body.appendChild(sframe)}
-  const sbody=side.querySelector('.st-sb');
-  let sbw=360;try{sbw=+localStorage.getItem('ostgrat-studio-w')||360}catch(e){}
-  const setW=w=>{sbw=Math.round(Math.max(260,Math.min(innerWidth*.6,w)));R.style.setProperty('--sbw',sbw+'px')};setW(sbw);
-  function sideOpen(o){
-    if(EMBED)return;
-    if(o===sideOn)return;sideOn=o;
-    if(o){
-      lockOpen(false);closePop();
-      for(const id of ['ftp','tkp']){const el=document.getElementById(id);if(el){el.hidden=false;sbody.appendChild(el)}}
-      sbody.prepend(menu);menu.classList.add('open');renderMenu();
-      const u=new URL(location.href);u.searchParams.set('studio','frame');
-      if(!sframe.src)sframe.src=u.href;
-      R.classList.add('sb-on');R.dataset.cc=R.classList.contains('cc')?'1':'';R.classList.remove('cc');   /* normaler Mauszeiger in der Leiste */
-    }else{
-      R.classList.remove('sb-on');if(R.dataset.cc)R.classList.add('cc');menu.classList.remove('open');document.body.appendChild(menu);
-      for(const id of ['ftp','tkp']){const el=document.getElementById(id);if(el)el.hidden=true}
-      dispatchEvent(new Event('ostgrat-side'));dispatchEvent(new Event('resize'));
-    }
-    launch.setAttribute('aria-expanded',String(o));
-    try{o?sessionStorage.setItem('ostgrat-studio-side','1'):sessionStorage.removeItem('ostgrat-studio-side')}catch(e){}
-  }
-  side.querySelector('.st-sx').addEventListener('click',()=>sideOpen(false));
-  { const dr=side.querySelector('.st-drag');let x0=0,w0=0;
-    const mv=e=>setW(w0+e.clientX-x0);
-    dr.addEventListener('pointerdown',e=>{x0=e.clientX;w0=sbw;dr.setPointerCapture(e.pointerId);R.classList.add('sb-drag');dr.addEventListener('pointermove',mv)});
-    const up=()=>{dr.removeEventListener('pointermove',mv);R.classList.remove('sb-drag');try{localStorage.setItem('ostgrat-studio-w',sbw)}catch(e){}};
-    dr.addEventListener('pointerup',up);dr.addEventListener('pointercancel',up);
-    dr.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){setW(sbw+(e.key==='ArrowLeft'?-20:20));up();e.preventDefault()}}); }
-  /* Pins und Varianten zwischen Leiste und Vorschau abgleichen */
-  addEventListener('storage',e=>{if(e.key!==CFG.key||!e.newValue)return;try{S=Object.assign(S,JSON.parse(e.newValue))}catch(er){return}
-    P.forEach(p=>apply(p,true));R.classList.toggle('st-on',S.on);layer.hidden=!S.on;kick();if(isOpen())renderMenu()});
-  if(!EMBED&&unlocked){try{if(sessionStorage.getItem('ostgrat-studio-side')==='1')setTimeout(()=>sideOpen(true),0)}catch(e){}}
-
-  /* ---- Übersicht ----
-     Lädt dieselbe Seite in einen Rahmen, so hoch wie Fensterhöhe ÷ Zoom, und verkleinert ihn. Damit das Layout wie im echten
-     Fenster bleibt, rechnen vh/svh dort weiter mit der echten Fensterhöhe (innerHeight und vh-Einheiten werden fixiert). Alles läuft live, man scrollt im Rahmen. */
-  const ov=document.createElement('div');ov.className='st-ov';ov.hidden=true;
-  const ovf=document.createElement('iframe');ovf.title='Übersicht der Seite';ov.appendChild(ovf);document.body.appendChild(ov);
-  const ovb=document.createElement('div');ovb.className='st-ovb';ovb.hidden=true;ovb.setAttribute('role','toolbar');ovb.setAttribute('aria-label','Übersicht');
-  const ZS=[.5,.33,.25];let ovZ=.33,ovH=0;
-  ovb.innerHTML='<h2>Übersicht</h2>'+ZS.map(z=>`<button type="button" data-z="${z}" aria-pressed="false">${Math.round(z*100)} %</button>`).join('')+'<button type="button" data-ovx>Schließen</button>';
-  document.body.appendChild(ovb);
-  const ovFit=()=>{ovf.style.width=innerWidth+'px';ovf.style.height=Math.ceil(ovH/ovZ)+'px';ovf.style.transform=`translateX(-50%) scale(${ovZ})`;
-    ovb.querySelectorAll('[data-z]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.z===ovZ)))};
-  const ovHead=H=>`<base href="${esc(location.href)}"><script>(()=>{const H=${H};Object.defineProperty(window,'innerHeight',{configurable:true,get:()=>H});document.documentElement.style.setProperty('--ovh',H/100+'px');window.__studioOverview=1})()<\/script><style>.st-launch,.st-lock,.st-menu,.st-layer,.st-pop,.st-panel,.st-ov,.st-ovb,[data-studio-tool]{display:none!important}</style>`;
-  async function ovOpen(){
-    closeTools();ovH=innerHeight;ov.hidden=false;ovb.hidden=false;R.classList.add('st-ovon');ovFit();const y=scrollY;
-    ovf.onload=()=>{try{ovf.contentWindow.scrollTo(0,y)}catch(e){}};
-    try{
-      let h=await (await fetch(location.href,{cache:'force-cache'})).text();
-      h=h.replace(/<style([^>]*)>([\s\S]*?)<\/style>/gi,(m,a,c)=>`<style${a}>${c.replace(/(\d*\.?\d+)[sdl]?vh\b/g,'calc($1 * var(--ovh,1vh))')}</style>`);   /* vh → feste Fensterhöhe */
-      h=h.replace(/<head[^>]*>/i,m=>m+ovHead(ovH));
-      ovf.removeAttribute('src');ovf.srcdoc=h;
-    }catch(e){ovf.removeAttribute('srcdoc');ovf.src=location.href}   /* ohne Zugriff: Seite einfach so laden (Layout dann wie bei Browser-Zoom) */
-    ovb.querySelector('[aria-pressed=true]')?.focus();
-  }
-  function ovClose(){
-    if(ov.hidden)return;let y=null;try{y=ovf.contentWindow.scrollY}catch(e){}
-    ov.hidden=true;ovb.hidden=true;R.classList.remove('st-ovon');ovf.removeAttribute('srcdoc');ovf.removeAttribute('src');
-    if(y!=null)scrollTo({top:y,behavior:'instant'});launch.focus();   /* zurück an die Stelle, bis zu der man in der Übersicht gescrollt hat */
-  }
-  ovb.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.z){ovZ=+b.dataset.z;ovFit()}else if(b.hasAttribute('data-ovx'))ovClose()});
-  addEventListener('resize',()=>{if(!ov.hidden)ovFit()});
-  setOn(!!S.on);
-})();
-</script>
-<!-- ===================== /STUDIO ===================== -->
 
 <script>
 /* Leistungen: Spalten-Klassen für Rand, Linien und Hover-Glas */
