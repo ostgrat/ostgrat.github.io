@@ -8,12 +8,22 @@ import top from '../legacy/top.html?raw';
 import bottom from '../legacy/bottom.html?raw';
 import { renderHome } from '../lib/home-blocks.mjs';
 import { getPosts, toCard, type Lang } from '../lib/blog';
-interface Props { lang: Lang; title: string; description?: string; alt: string; blocks?: any[]; html?: string; home?: boolean }
-const { lang, title, description, alt, blocks, html, home = false } = Astro.props;
+import homeDe from '../data/home.json';
+interface Props { lang: Lang; title: string; description?: string; alt: string; blocks?: any[]; html?: string; home?: boolean; image?: string; schema?: string }
+const { lang, title, description, alt, blocks, html, home = false, image, schema } = Astro.props;
 const posts = blocks?.some((b) => b?.type === 'insights') ? (await getPosts(lang)).map(toCard) : [];
 const body = html ?? renderHome(blocks || [], { posts });
 const site = 'https://ostgrat.github.io';
 const path = Astro.url.pathname;
+// Bild beim Teilen: eigenes Bild der Seite, sonst das der Startseite (CMS: SEO → Bild beim Teilen)
+const ogSrc = image || (homeDe as any).seo?.image;
+const ogImage = ogSrc ? (/^https?:/.test(ogSrc) ? ogSrc : site + encodeURI(ogSrc)) : '';
+// Schema.org aus dem CMS: nur gültiges JSON ausgeben, „<“ maskieren, damit der Inhalt das Script-Tag nicht beenden kann
+let jsonLd = '';
+if (schema?.trim()) {
+  try { jsonLd = JSON.stringify(JSON.parse(schema)).replace(/</g, '\\u003c'); }
+  catch (e) { console.warn(`[schema] Ungültiges JSON-LD auf ${path}, wird nicht ausgegeben: ${(e as Error).message}`); }
+}
 const deUrl = site + (lang === 'de' ? path : alt), enUrl = site + (lang === 'en' ? path : alt);
 // Sprachumschalter: gleiche Seite in der anderen Sprache, aktive Sprache hell, die andere leise
 const sw = lang === 'en'
@@ -34,6 +44,8 @@ const topHtml = anchors(top.replace(/<a class="lang"[^>]*>.*?<\/a>/, sw));
 <link rel="canonical" href={site + path}>
 <meta property="og:type" content="website"><meta property="og:site_name" content="Ostgrat Security"><meta property="og:locale" content={lang === 'en' ? 'en_GB' : 'de_AT'}>
 <meta property="og:title" content={title}>{description && <meta property="og:description" content={description}>}<meta property="og:url" content={site + path}>
+{ogImage && <><meta property="og:image" content={ogImage}><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content={ogImage}></>}
+{jsonLd && <script type="application/ld+json" set:html={jsonLd}></script>}
 <link rel="alternate" hreflang="de" href={deUrl}><link rel="alternate" hreflang="en" href={enUrl}><link rel="alternate" hreflang="x-default" href={deUrl}>
 <style set:html={fontsCss}></style>
 <Fragment set:html={head} />

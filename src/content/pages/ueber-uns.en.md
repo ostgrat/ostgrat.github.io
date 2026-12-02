@@ -1,6 +1,7 @@
 ---
 title: About us
-description: 65 people in Linz who know your systems.
+seo:
+  description: 65 people in Linz who know your systems.
 urlSlug: about
 blocks:
 - type: team

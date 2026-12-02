@@ -1,6 +1,7 @@
 ---
 title: NIS2-Check
-description: In einem Tag wissen, ob NIS2 für Ihr Unternehmen gilt – und was als Nächstes zu tun ist.
+seo:
+  description: In einem Tag wissen, ob NIS2 für Ihr Unternehmen gilt – und was als Nächstes zu tun ist.
 blocks:
 - type: intro
   ansicht: /uploads/bloecke/start-intro.jpg

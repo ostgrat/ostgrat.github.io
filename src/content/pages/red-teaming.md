@@ -1,6 +1,7 @@
 ---
 title: Red Teaming
-description: Unser Red Team verfolgt ein echtes Ziel und zeigt, ob Ihre Erkennung und Reaktion im Ernstfall greifen – mit Purple-Team-Workshop und Nachtest.
+seo:
+  description: Unser Red Team verfolgt ein echtes Ziel und zeigt, ob Ihre Erkennung und Reaktion im Ernstfall greifen – mit Purple-Team-Workshop und Nachtest.
 blocks:
 - type: hero
   ansicht: /uploads/bloecke/start-hero.jpg

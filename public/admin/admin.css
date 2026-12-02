@@ -62,3 +62,10 @@
 /* Klick in der Vorschau: Feld im Editor kurz orange umranden */
 @keyframes ost-flash { 0%, 55% { outline-color:#f0704f } 100% { outline-color:transparent } }
 .ost-flash { outline:1px solid transparent; outline-offset:4px; border-radius:4px; animation:ost-flash 1.8s ease-out }
+
+/* Reiter Inhalt | SEO | Schema.org (Leiste neben Deutsch/Englisch, gesetzt in admin/index.astro) */
+.ost-tabs { margin-left:12px }
+[data-ost-tab="inhalt"] > [data-key-path="seo"],
+[data-ost-tab="inhalt"] > [data-key-path="schema"],
+[data-ost-tab="seo"] > [data-key-path]:not([data-key-path="seo"]),
+[data-ost-tab="schema"] > [data-key-path]:not([data-key-path="schema"]) { display:none !important }

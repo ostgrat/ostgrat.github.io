@@ -1,6 +1,7 @@
 ---
 title: Red Teaming
-description: Our Red Team pursues a real objective and shows whether your detection and response hold up in an emergency – with a purple team workshop and a retest.
+seo:
+  description: Our Red Team pursues a real objective and shows whether your detection and response hold up in an emergency – with a purple team workshop and a retest.
 blocks:
 - type: hero
   ansicht: /uploads/bloecke/start-hero.jpg

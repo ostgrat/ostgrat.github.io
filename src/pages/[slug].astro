@@ -11,4 +11,4 @@ export async function getStaticPaths() {
 }
 const { page, alt } = Astro.props;
 ---
-<FramePage lang="de" title={`${page.data.title} – Ostgrat`} description={page.data.description} alt={alt} blocks={page.data.blocks} />
+<FramePage lang="de" title={page.data.seo?.title || `${page.data.title} – Ostgrat`} description={page.data.seo?.description ?? page.data.description} image={page.data.seo?.image} schema={page.data.schema?.jsonld} alt={alt} blocks={page.data.blocks} />

@@ -1,6 +1,7 @@
 ---
 title: Leistungen
-description: Managed SOC, Pentest & Red Teaming, Incident Response, OT-Security und NIS2 – aus einer Hand in Linz.
+seo:
+  description: Managed SOC, Pentest & Red Teaming, Incident Response, OT-Security und NIS2 – aus einer Hand in Linz.
 blocks:
 - type: intro
   ansicht: /uploads/bloecke/start-intro.jpg

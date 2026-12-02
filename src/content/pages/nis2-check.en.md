@@ -1,6 +1,7 @@
 ---
 title: NIS2 check
-description: Know within one day whether NIS2 applies to your company – and what to do next.
+seo:
+  description: Know within one day whether NIS2 applies to your company – and what to do next.
 blocks:
 - type: intro
   ansicht: /uploads/bloecke/start-intro.jpg

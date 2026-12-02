@@ -1,6 +1,7 @@
 ---
 title: OT security
-description: Protection for production networks according to IEC 62443 – segmented and secured, without downtime.
+seo:
+  description: Protection for production networks according to IEC 62443 – segmented and secured, without downtime.
 blocks:
 - type: intro
   ansicht: /uploads/bloecke/start-intro.jpg

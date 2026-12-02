@@ -1,6 +1,7 @@
 ---
 title: Managed SOC & Incident Response
-description: Überwachung rund um die Uhr und Eingriff im Ernstfall – Managed SOC und Incident Response aus einer Hand in Linz.
+seo:
+  description: Überwachung rund um die Uhr und Eingriff im Ernstfall – Managed SOC und Incident Response aus einer Hand in Linz.
 blocks:
 - type: intro
   ansicht: /uploads/bloecke/start-intro.jpg

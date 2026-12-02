@@ -1,6 +1,7 @@
 ---
 title: OT-Security
-description: Schutz für Produktionsnetze nach IEC 62443 – segmentiert und gesichert, ohne Stillstand.
+seo:
+  description: Schutz für Produktionsnetze nach IEC 62443 – segmentiert und gesichert, ohne Stillstand.
 blocks:
 - type: intro
   ansicht: /uploads/bloecke/start-intro.jpg

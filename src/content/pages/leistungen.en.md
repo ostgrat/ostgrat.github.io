@@ -1,6 +1,7 @@
 ---
 title: Services
-description: Managed SOC, pentest & red teaming, incident response, OT security and NIS2 – from one team in Linz.
+seo:
+  description: Managed SOC, pentest & red teaming, incident response, OT security and NIS2 – from one team in Linz.
 urlSlug: services
 blocks:
 - type: intro

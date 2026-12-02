@@ -1,6 +1,7 @@
 ---
 title: Managed SOC & Incident Response
-description: Round-the-clock monitoring and hands-on response in an emergency – managed SOC and incident response from one team in Linz.
+seo:
+  description: Round-the-clock monitoring and hands-on response in an emergency – managed SOC and incident response from one team in Linz.
 blocks:
 - type: intro
   ansicht: /uploads/bloecke/start-intro.jpg

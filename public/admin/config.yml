@@ -143,6 +143,23 @@ collections:
         fields:
         - { label: Titel im Browser-Tab und in Google, name: title, widget: string, i18n: true, hint: 'Höchstens etwa 60 Zeichen.' }
         - { label: Beschreibung für Google, name: description, widget: text, i18n: true, hint: 'Etwa 140 bis 160 Zeichen: was Sie anbieten, für wen, wo.' }
+        - { label: Bild beim Teilen (Open Graph), name: image, widget: image, required: false, i18n: duplicate, hint: 'Erscheint, wenn der Link auf LinkedIn, WhatsApp & Co. geteilt wird. 1200 × 630 px, JPG oder PNG. Gilt auch für alle Seiten ohne eigenes Bild.' }
+      - label: Strukturierte Daten (Schema.org)
+        name: schema
+        widget: object
+        i18n: true
+        collapsed: true
+        hint: 'Unsichtbare Zusatzinfos für Google und KI-Suchen, z. B. Firma, Leistungen, FAQ. Am besten erst ausfüllen, wenn die Seite fertig ist.'
+        fields:
+        - label: JSON-LD
+          name: jsonld
+          widget: code
+          default_language: json
+          allow_language_selection: false
+          output_code_only: true
+          required: false
+          i18n: true
+          hint: 'Von einer KI erstellen lassen, z. B. mit: „Erstelle Schema.org-JSON-LD für diese Seite. Nur Typen, die wirklich zutreffen (Organization, Service, FAQPage …). Gib nur das JSON aus.“ Dazu Seitentext oder Adresse mitgeben. Danach mit dem [Google Rich Results Test](https://search.google.com/test/rich-results) prüfen. Ungültiges JSON wird nicht veröffentlicht. Englisch braucht eine eigene, übersetzte Fassung.'
       - label: Blöcke
         name: blocks
         i18n: duplicate
@@ -959,7 +976,33 @@ collections:
     fields:
       - { label: Titel, name: title, widget: string, hint: "Wird auch zur Adresse, z. B. „NIS2-Check“ → /nis2-check/", i18n: true }
       - *urlslug
-      - { label: Beschreibung für Google, name: description, widget: text, required: false, i18n: true }
+      - label: SEO (Google und Teilen)
+        name: seo
+        widget: object
+        i18n: true
+        collapsed: true
+        summary: '{{fields.description}}'
+        hint: So erscheint die Seite in Google und beim Teilen eines Links.
+        fields:
+        - { label: Titel im Browser-Tab und in Google, name: title, widget: string, required: false, i18n: true, hint: 'Leer = Seitentitel mit „– Ostgrat“. Höchstens etwa 60 Zeichen.' }
+        - { label: Beschreibung für Google, name: description, widget: text, required: false, i18n: true, hint: 'Etwa 140 bis 160 Zeichen: was die Seite bietet, für wen.' }
+        - { label: Bild beim Teilen (Open Graph), name: image, widget: image, required: false, i18n: duplicate, hint: 'Erscheint, wenn der Link auf LinkedIn, WhatsApp & Co. geteilt wird. 1200 × 630 px, JPG oder PNG. Leer = Bild der Startseite.' }
+      - label: Strukturierte Daten (Schema.org)
+        name: schema
+        widget: object
+        i18n: true
+        collapsed: true
+        hint: 'Unsichtbare Zusatzinfos für Google und KI-Suchen, z. B. Firma, Leistungen, FAQ. Am besten erst ausfüllen, wenn die Seite fertig ist.'
+        fields:
+        - label: JSON-LD
+          name: jsonld
+          widget: code
+          default_language: json
+          allow_language_selection: false
+          output_code_only: true
+          required: false
+          i18n: true
+          hint: 'Von einer KI erstellen lassen, z. B. mit: „Erstelle Schema.org-JSON-LD für diese Seite. Nur Typen, die wirklich zutreffen (Organization, Service, FAQPage …). Gib nur das JSON aus.“ Dazu Seitentext oder Adresse mitgeben. Danach mit dem [Google Rich Results Test](https://search.google.com/test/rich-results) prüfen. Ungültiges JSON wird nicht veröffentlicht. Englisch braucht eine eigene, übersetzte Fassung.'
       - *draft
       - label: Blöcke
         name: blocks

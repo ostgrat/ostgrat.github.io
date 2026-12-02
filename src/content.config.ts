@@ -40,7 +40,9 @@ const pages = defineCollection({
   schema: z.object({
     title: z.string(),
     urlSlug: z.string().optional(),
-    description: z.string().optional(),
+    description: z.string().optional(),   // alt, jetzt unter seo.description
+    seo: z.object({ title: z.string().optional(), description: z.string().optional(), image: z.string().optional() }).optional(),
+    schema: z.object({ jsonld: z.string().optional() }).optional(),
     draft: z.boolean().default(false),
     blocks: z.array(block).default([]),
   }),

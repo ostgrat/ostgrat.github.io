@@ -1,6 +1,7 @@
 ---
 title: Branchen
-description: 'Industrie, Energie, Finanzdienstleister: Wir kennen das Risiko Ihrer Branche.'
+seo:
+  description: 'Industrie, Energie, Finanzdienstleister: Wir kennen das Risiko Ihrer Branche.'
 blocks:
 - type: globus
   ansicht: /uploads/bloecke/start-globus.jpg

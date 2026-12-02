@@ -1,6 +1,7 @@
 ---
 title: Industries
-description: 'Manufacturing, energy, financial services: we know the risk in your industry.'
+seo:
+  description: 'Manufacturing, energy, financial services: we know the risk in your industry.'
 urlSlug: industries
 blocks:
 - type: globus

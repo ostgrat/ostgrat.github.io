@@ -1,6 +1,7 @@
 ---
 title: Über uns
-description: 65 Menschen in Linz, die Ihre Systeme kennen.
+seo:
+  description: 65 Menschen in Linz, die Ihre Systeme kennen.
 blocks:
 - type: team
   ansicht: /uploads/bloecke/start-team.jpg

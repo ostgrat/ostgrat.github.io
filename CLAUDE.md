@@ -63,7 +63,7 @@ Deutsch ist Standard (ohne Präfix), Englisch liegt unter `/en/`.
 
 ## CMS-Erweiterungen und Sveltia-Updates
 
-`src/pages/admin/index.astro` erweitert Sveltia: Vorschau aus `/vorschau/`, Klick in der Vorschau öffnet das Feld, Sprachwechsel behält die Scrollposition. Vorschau-Vorlage und -Styles nutzen die offizielle API (`registerPreviewTemplate`, `registerPreviewStyle`). Feld öffnen, Aufklappen und Sprachwechsel greifen dagegen auf Sveltias internes HTML zu (`data-key-path`, `.item-list > .item-wrapper > .item`, `button[aria-controls]`, `button[role=radio][data-mode=edit]`); `public/admin/admin.css` ebenso. Fehlt etwas davon, tun die Erweiterungen nichts, Bearbeiten und Speichern laufen weiter.
+`src/pages/admin/index.astro` erweitert Sveltia: Vorschau aus `/vorschau/`, Klick in der Vorschau öffnet das Feld, Sprachwechsel behält die Scrollposition, Reiter „Inhalt | SEO | Schema.org“ neben Deutsch/Englisch (blendet die Felder `seo` und `schema` ein und aus; ohne Reiter bleiben sie als aufklappbare Bereiche sichtbar). Vorschau-Vorlage und -Styles nutzen die offizielle API (`registerPreviewTemplate`, `registerPreviewStyle`). Feld öffnen, Aufklappen und Sprachwechsel greifen dagegen auf Sveltias internes HTML zu (`data-key-path`, `.item-list > .item-wrapper > .item`, `button[aria-controls]`, `button[role=radio][data-mode=edit]`); `public/admin/admin.css` ebenso. Fehlt etwas davon, tun die Erweiterungen nichts, Bearbeiten und Speichern laufen weiter.
 
 - Sveltia ist über `package-lock.json` fest auf eine Version gesetzt. Nur bewusst aktualisieren.
 - Nach einem Update im Demo-Modus (`backend: name: test-repo`) prüfen: Klick in der Vorschau öffnet das Feld, Sprachwechsel bleibt an der Stelle, Block-Screenshots im Add-Block-Menü.
@@ -81,6 +81,12 @@ Deutsch ist Standard (ohne Präfix), Englisch liegt unter `/en/`.
 - **Fließtext nur mit Maus in Buchstaben zerlegt** (`FINE` in `bottom.html`); ohne Maus trägt der Absatz `.lq.ns`. Headlines (`.sp`) werden immer zerlegt (Schreib- und Einblend-Animationen).
 - **Bilder unten laden spät:** Teamfoto `loading="lazy"`, Video-Vorschaubilder als `data-poster` (gesetzt eine Bildschirmhöhe vorher). JetBrains-Mono-CSS steht direkt in der Seite (`FramePage.astro`).
 - **Tablet (601–900 px)** verhält sich wie Mobil: kein eingezogener Rahmen, nur die Seitenlinien (`.side-grid`).
+
+## SEO und Schema.org
+
+- Startseite und jede Seite haben `seo` (Titel, Beschreibung, `image` = Bild beim Teilen) und `schema.jsonld` (JSON-LD als Text). Ausgabe in `src/components/FramePage.astro`.
+- Ohne eigenes Bild gilt `seo.image` der Startseite. Ungültiges JSON-LD wird beim Build mit Warnung übersprungen, nie ausgegeben.
+- Seiten lesen noch ein altes `description` oben im Frontmatter, neue Daten gehören unter `seo.description`.
 
 ## Prüfen vor dem Push
 

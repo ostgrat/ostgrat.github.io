@@ -10,4 +10,4 @@ const home: any = lang === 'en' ? (Object.values(enFiles)[0] ?? homeDe) : homeDe
 const title = home.seo?.title || (lang === 'en' ? 'Ostgrat – Cybersecurity for mid-sized companies' : 'Ostgrat – Cybersecurity für den Mittelstand');   // aus dem CMS: Startseite → SEO
 const description = home.seo?.description;
 ---
-<FramePage lang={lang} title={title} description={description} alt={lang === 'en' ? '/' : '/en/'} blocks={home.blocks} home />
+<FramePage lang={lang} title={title} description={description} image={home.seo?.image} schema={home.schema?.jsonld} alt={lang === 'en' ? '/' : '/en/'} blocks={home.blocks} home />

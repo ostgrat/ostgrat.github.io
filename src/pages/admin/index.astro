@@ -187,6 +187,7 @@
     };
     // Scrollt zum Feld, setzt den Cursor hinein und markiert es kurz
     const openField = async (path) => {
+      setTab(tabOf(path));   // Feld liegt evtl. in einem anderen Reiter
       const target = await reveal(path);
       if (!target) return;
       target.scrollIntoView({ block: 'center', behavior: 'smooth' });
@@ -223,6 +224,63 @@
         }
       }
     }, true);
+
+    // ---------- Reiter über dem Formular: Inhalt | SEO | Schema.org ----------
+    // Kopie der Sprachumschaltung (gleiches Aussehen wie Sveltia), steht in derselben Leiste. Fehlt sie, bleiben SEO und Schema
+    // als aufklappbare Bereiche über den Blöcken sichtbar – es geht nichts verloren.
+    const TABS = [['inhalt', 'Inhalt'], ['seo', 'SEO'], ['schema', 'Schema.org']];
+    let tab = 'inhalt', tabEntry = location.hash;
+    const tabOf = (path) => (TABS.some(([k]) => k === path.split('.')[0]) ? path.split('.')[0] : 'inhalt');
+    const fieldsBox = () => document.querySelector('[data-key-path="seo"]')?.parentElement;
+    const applyTabs = () => {
+      const box = fieldsBox();
+      if (!box) return;
+      if (location.hash !== tabEntry) { tabEntry = location.hash; tab = 'inhalt'; }   // anderer Eintrag: wieder bei Inhalt anfangen
+      if (box.dataset.ostTab !== tab) box.dataset.ostTab = tab;
+      let bar = document.querySelector('.ost-tabs');
+      if (!bar) {
+        const loc = document.querySelector('button[role="radio"][data-mode="edit"]')?.closest('[role="radiogroup"]');
+        const wrap = loc?.parentElement;
+        if (!wrap) return;
+        bar = wrap.cloneNode(true);
+        bar.classList.add('ost-tabs');
+        const group = bar.querySelector('[role="radiogroup"]');
+        group.setAttribute('aria-label', 'Bereich');
+        group.removeAttribute('aria-controls');
+        const btns = [...group.querySelectorAll('button[role="radio"]')];
+        const holder = btns[0].parentElement;
+        btns.forEach((b) => b.remove());
+        for (const [k, label] of TABS) {
+          const b = btns[0].cloneNode(true);
+          for (const a of ['id', 'data-mode', 'data-value', 'data-label', 'value']) b.removeAttribute(a);
+          b.dataset.tab = k;
+          b.setAttribute('aria-label', label);
+          const t = b.querySelector('.truncated-text') || b;
+          t.textContent = label;
+          holder.appendChild(b);
+        }
+        bar.addEventListener('click', (e) => { const b = e.target.closest('[data-tab]'); if (b) setTab(b.dataset.tab); });
+        wrap.after(bar);
+      }
+      bar.querySelectorAll('[data-tab]').forEach((b) => {
+        const on = String(b.dataset.tab === tab);
+        if (b.getAttribute('aria-checked') !== on) b.setAttribute('aria-checked', on);
+      });
+      // SEO und Schema im eigenen Reiter gleich aufgeklappt zeigen
+      if (tab !== 'inhalt') {
+        const sec = document.querySelector(`[data-key-path="${tab}"]`);
+        const t = sec && [...sec.querySelectorAll('button[aria-controls][aria-expanded="false"]')].find((x) => x.closest('[data-key-path]') === sec);
+        t?.click();
+      }
+    };
+    const setTab = (k) => {
+      if (k === tab) return;
+      tab = k;
+      applyTabs();
+      const sc = scroller(document.querySelector(`[data-key-path="${k === 'inhalt' ? 'blocks' : k}"]`));
+      if (sc) sc.scrollTop = 0;
+    };
+    new MutationObserver(applyTabs).observe(document.body, { childList: true, subtree: true });
 
     // Vorschau-Iframe verdrahten: Hover-Rahmen, Klick öffnet das Feld, Links und Formulare bleiben in der Vorschau
     const wirePreview = (frame) => {
