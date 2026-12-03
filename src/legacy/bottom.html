@@ -1041,7 +1041,7 @@ function cubeSwap(cv) {
     const k = RM ? 1 : 1 - Math.exp(-dt * 3);
     sb += (seg(RAW, -.6, .2) - sb) * k;
     const inAtk = !!cv.atk && sb > .97;   /* Treffer laufen ab „Angreifen“ (wie im Text markiert) durchgehend, solange man in der Section ist */ if (inAtk && !atk0) { atk0 = now; nextHit = now + 300; } if (!inAtk) atk0 = 0; if (P < .3) spawned = 0;   /* zurück im Aufbau: Treffer können beim nächsten Mal wieder starten */
-    sa = atk0 ? (now - atk0) / 1000 : 0;   /* Sekunden seit Beginn von Angreifen */ const MON = P > .665 ? 1 : 0;   /* Überwachen: Auslöser, sobald der dritte Punkt aktiv ist (p ≥ 2/3), dann zeitbasiert */ sc += (MON - sc) * k; sr += (lin(RAW, -.6, .72) - sr) * k;   /* Treffer erst, wenn der Würfel fertig steht */
+    sa = atk0 ? (now - atk0) / 1000 : 0;   /* Sekunden seit Beginn von Angreifen */ const MON = (cv.mon != null ? cv.mon : P > .665) ? 1 : 0;   /* Überwachen: Auslöser, sobald der dritte Punkt aktiv ist (p ≥ 2/3), dann zeitbasiert */ sc += (MON - sc) * k; sr += (lin(RAW, -.6, .72) - sr) * k;   /* Treffer erst, wenn der Würfel fertig steht */
     sg += (MON - sg) * (RM ? 1 : 1 - Math.exp(-dt * (MON < sg ? 5 : 2.6)));   /* Raster rückt in gut einer Sekunde zusammen, verschwindet beim Zurückscrollen schnell */
     const b = sb, a = sa, c = sc, t = now / 1000;
     const yawFree = (45 + 180 * sr + (RM ? 0 : 6 * Math.sin(t * .35))) * Math.PI / 180, yawEnd = 283 * Math.PI / 180;   /* nicht symmetrisch: nur leicht verdreht */
@@ -1250,11 +1250,11 @@ function pixSwap(cv, srcs) {
       if (!desk()) { o.bar.style.transform = '';
         if (o.cv && o.cv.setP) { const r = o.sec.getBoundingClientRect(), span = Math.max(1, o.sec.offsetHeight - o.pin.offsetHeight), p = Math.max(0, Math.min(1, (56 - r.top) / span)), n = o.items.length, k = Math.min(n - 1, Math.floor(p * n * .999));
           o.cv.setP(p, p); o.cv.style.opacity = 1; if (o.cv._f !== 'none') { o.cv._f = 'none'; o.cv.style.filter = 'none'; }
-          const kk = o.vis == null ? k : (Math.abs(p * n - Math.round(p * n)) < .06 && Math.abs(k - o.vis) === 1 ? o.vis : k); if (kk !== o.vis) { o.vis = kk; o.markM(kk); } o.cv.atk = o.vis === 1 && r.bottom > innerHeight * .3; }
+          const kk = o.vis == null ? k : (Math.abs(p * n - Math.round(p * n)) < .06 && Math.abs(k - o.vis) === 1 ? o.vis : k); if (kk !== o.vis) { o.vis = kk; o.markM(kk); } o.cv.mon = o.vis >= 2; o.cv.atk = o.vis === 1 && r.bottom > innerHeight * .3; }
         continue; }   /* Handy: oberer Block klebt, Würfel läuft darunter */
       const p = Math.max(0, Math.min(1, (scrollY - o.start) / o.len)), n = o.items.length;
       o.bar.style.transform = `scaleY(${p.toFixed(4)})`; if (o.cv && o.cv.setP) o.cv.setP(p, (scrollY - o.start) / o.len);
-      const tx = o.txt || (o.txt = o.sec.querySelector('.s2-text')); if (tx) { const pin = o.pinEl || (o.pinEl = o.sec.querySelector('.s2-pin')), over = Math.max(0, tx.scrollHeight - pin.clientHeight), sm = p * p * (3 - 2 * p); tx.style.translate = innerWidth > 900 ? `0 ${(20 - (over + 420) * sm).toFixed(1)}px` : '';
+      const tx = o.txt || (o.txt = o.sec.querySelector('.s2-text')); if (tx) { const pin = o.pinEl || (o.pinEl = o.sec.querySelector('.s2-pin')), over = Math.max(0, tx.scrollHeight - pin.clientHeight), sm = p * p * (3 - 2 * p); tx.style.translate = innerWidth > 900 ? `0 ${(20 - (over + 120) * sm).toFixed(1)}px` : '';
         (o.lis || (o.lis = [...tx.querySelectorAll('.s2-list li')])).forEach((li, i) => li.style.setProperty('--py', innerWidth > 900 ? ((1 - sm) * 90 * (i + 1) - sm * 30 * i).toFixed(1) + 'px' : '0px')); }   /* Schritte kommen gestaffelt entgegen */   /* starke Parallax: der lange Textblock zieht durch den Bildschirm */
       if (o.card) {
         /* vor dem Fortschritt: Glaskasten wächst von klein zur Bildgröße, das erste Bild erscheint verschwommen darunter;
@@ -1274,9 +1274,11 @@ function pixSwap(cv, srcs) {
       o.tip.style.transform = `translateY(${(p * o.list.offsetHeight).toFixed(1)}px)`;
       o.tip.style.opacity = p > .002 ? 1 : 0;
       o.show(Math.min(n - 1, Math.floor(p * n * .999)));   /* früher hing das an window.pxs (Regler im Studio) und lief dadurch immer */
-      if (desk() && o.lis) {   /* aktiver Punkt = der Schritt, dessen Überschrift die Bildschirmmitte erreicht hat */
-        const line = innerHeight * .58; let vi = 0; o.lis.forEach((li, k) => { if (li.getBoundingClientRect().top < line) vi = k; });
+      if (desk() && o.lis) {   /* aktiver Punkt = der Schritt, dessen Überschrift die Spitze der Fortschrittslinie erreicht hat */
+        const lr = o.lis[0].parentElement.getBoundingClientRect(), tip = lr.top + p * lr.height + 6; let vi = 0;
+        o.lis.forEach((li, k) => { const h = li.querySelector('h3') || li; if (h.getBoundingClientRect().top < tip) vi = k; });
         if (vi !== o.vis) { o.vis = vi; o.mark(vi); } }
+      if (o.cv) o.cv.mon = o.vis >= 2;   /* Würfel: Überwachen genau mit dem dritten Punkt */
       if (o.cv) { const sr = o.sec.getBoundingClientRect(); o.cv.atk = desk() ? o.vis === 1 && sr.bottom > innerHeight * .3 : p > .34 && p < .67; }   /* Treffer nur im Schritt „Angreifen“, dort in Schleife */
       if (o.cards.length) {
         const tg = Math.min(n - 1, Math.floor(p * n * .999));
