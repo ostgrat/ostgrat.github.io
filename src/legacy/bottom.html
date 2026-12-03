@@ -1239,7 +1239,7 @@ function pixSwap(cv, srcs) {
         continue; }   /* Handy: oberer Block klebt, Würfel läuft darunter */
       const p = Math.max(0, Math.min(1, (scrollY - o.start) / o.len)), n = o.items.length;
       o.bar.style.transform = `scaleY(${p.toFixed(4)})`; if (o.cv && o.cv.setP) o.cv.setP(p, (scrollY - o.start) / o.len);
-      const tx = o.txt || (o.txt = o.sec.querySelector('.s2-text')); if (tx) { const pin = o.pinEl || (o.pinEl = o.sec.querySelector('.s2-pin')), over = Math.max(0, tx.scrollHeight - pin.clientHeight), sm = p * p * (3 - 2 * p); tx.style.translate = innerWidth > 900 ? `0 ${(110 - (over + 420) * sm).toFixed(1)}px` : '';
+      const tx = o.txt || (o.txt = o.sec.querySelector('.s2-text')); if (tx) { const pin = o.pinEl || (o.pinEl = o.sec.querySelector('.s2-pin')), over = Math.max(0, tx.scrollHeight - pin.clientHeight), sm = p * p * (3 - 2 * p); tx.style.translate = innerWidth > 900 ? `0 ${(20 - (over + 420) * sm).toFixed(1)}px` : '';
         (o.lis || (o.lis = [...tx.querySelectorAll('.s2-list li')])).forEach((li, i) => li.style.setProperty('--py', innerWidth > 900 ? ((1 - sm) * 90 * (i + 1) - sm * 30 * i).toFixed(1) + 'px' : '0px')); }   /* Schritte kommen gestaffelt entgegen */   /* starke Parallax: der lange Textblock zieht durch den Bildschirm */
       if (o.card) {
         /* vor dem Fortschritt: Glaskasten wächst von klein zur Bildgröße, das erste Bild erscheint verschwommen darunter;
