@@ -60,9 +60,13 @@ blocks:
   theme: hell
   heading: In vier Wochen
   headingAccent: rund um die Uhr geschützt.
-  text: Wir binden Ihre Systeme an, stimmen die Erkennung auf Ihren Betrieb ab und übernehmen dann die Überwachung.
+  text: 'Wir binden Ihre Systeme an, stimmen die Erkennung auf Ihren Betrieb ab und übernehmen dann die Überwachung. Ihr Team bleibt dabei im Bild: Sie sehen jeden Schritt, jede Regel und jeden Alarm in einem gemeinsamen Dashboard.'
   ctaLabel: Beratung vereinbaren
   ctaLink: '#kontakt'
+  logos:
+  - image: /uploads/start/cert-iso.png
+    alt: ISO/IEC 27001 zertifiziert
+    height: 36
   steps:
   - icon: anbinden
     title: Anbinden

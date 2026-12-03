@@ -60,9 +60,13 @@ blocks:
   theme: hell
   heading: Fully protected
   headingAccent: within four weeks.
-  text: We connect your systems, tune detection to your operations and then take over monitoring.
+  text: 'We connect your systems, tune detection to your operations and then take over monitoring. Your team stays in the picture: every step, every rule and every alert is visible in one shared dashboard.'
   ctaLabel: Book a consultation
   ctaLink: '#kontakt'
+  logos:
+  - image: /uploads/start/cert-iso.png
+    alt: ISO/IEC 27001 certified
+    height: 36
   steps:
   - icon: anbinden
     title: Connect

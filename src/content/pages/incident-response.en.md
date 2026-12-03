@@ -61,7 +61,7 @@ blocks:
   theme: hell
   heading: From alarm
   headingAccent: back to business.
-  text: Three phases, one team – from the first call to the final report.
+  text: Three phases, one team – from the first call to the final report. The same people who contain the attack also investigate and bring you back to business. No hand-offs, no lost information.
   ctaLabel: Book a consultation
   ctaLink: '#kontakt'
   steps:

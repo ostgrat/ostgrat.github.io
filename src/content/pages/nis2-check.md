@@ -61,7 +61,7 @@ blocks:
   theme: hell
   heading: Vom Workshop
   headingAccent: zum Maßnahmenplan.
-  text: Kein 200-Seiten-Bericht, sondern ein Plan mit Prioritäten, Aufwand und klarer Reihenfolge.
+  text: Kein 200-Seiten-Bericht, sondern ein Plan mit Prioritäten, Aufwand und klarer Reihenfolge. Danach wissen Sie, ob NIS2 für Sie gilt, was bis wann zu tun ist und was Sie selbst umsetzen können.
   ctaLabel: Beratung vereinbaren
   ctaLink: '#kontakt'
   logos:

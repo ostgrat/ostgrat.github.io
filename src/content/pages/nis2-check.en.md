@@ -61,7 +61,7 @@ blocks:
   theme: hell
   heading: From workshop
   headingAccent: to action plan.
-  text: Not a 200-page report, but a plan with priorities, effort and a clear order.
+  text: No 200-page report, but a plan with priorities, effort and a clear order. Afterwards you know whether NIS2 applies to you, what has to be done by when and what you can handle yourselves.
   ctaLabel: Book a consultation
   ctaLink: '#kontakt'
   logos:

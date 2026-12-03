@@ -60,7 +60,7 @@ blocks:
   theme: hell
   heading: Vom Alarm
   headingAccent: zurück zum Betrieb.
-  text: Drei Phasen, ein Team – vom ersten Anruf bis zum Bericht.
+  text: Drei Phasen, ein Team – vom ersten Anruf bis zum Bericht. Dieselben Leute, die eindämmen, klären auch auf und bringen Sie zurück in den Betrieb. Keine Übergaben, kein Informationsverlust.
   ctaLabel: Beratung vereinbaren
   ctaLink: '#kontakt'
   steps:

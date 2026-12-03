@@ -60,9 +60,13 @@ blocks:
   theme: hell
   heading: Understand first,
   headingAccent: then secure.
-  text: We only intervene where we understand what runs behind it. That is why every OT project starts with an inventory.
+  text: We only intervene where we understand what runs behind it. That is why every OT project starts with an inventory. We plan every measure with your maintenance team and carry it out in your maintenance windows.
   ctaLabel: Book a consultation
   ctaLink: '#kontakt'
+  logos:
+  - image: /uploads/start/cert-isa.png
+    alt: ISA/IEC 62443 Cybersecurity Expert
+    height: 38
   steps:
   - icon: liste
     title: Inventory

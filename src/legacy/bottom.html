@@ -86,7 +86,7 @@ let REVS = null;
 const gsec = document.querySelector('#gscroll section'), hdr = document.getElementById('hdr'), hfx = document.getElementById('hfx'), HCTX = hfx.getContext('2d');   /* eigener Name: Minifier verwechselt ihn sonst mit dem lokalen hctx in drawHeader */
 /* Laufband und Bottom-Bar bekommen dieselbe Grund-Ebene wie die Navbar */
 let BARFX = null;   /* erst beim ersten Zeichnen anlegen – die Bottom-Bar steht weiter unten im Dokument */
-const barfx = () => BARFX || (BARFX = ['.tick'].map(q => document.querySelector(q)).filter(Boolean).map(el => { const cv = document.createElement('canvas'); cv.className = 'hfx'; cv.setAttribute('aria-hidden', 'true'); el.prepend(cv); return {el, cv, ctx: cv.getContext('2d'), key: ''}; }));
+const barfx = () => BARFX || (BARFX = ['.tick', '.mm'].map(q => document.querySelector(q)).filter(Boolean).map(el => { const cv = document.createElement('canvas'); cv.className = 'hfx'; cv.setAttribute('aria-hidden', 'true'); el.prepend(cv); return {el, cv, ctx: cv.getContext('2d'), key: ''}; }));
 /* gemeinsamer Scroll-Takt: Aufgaben laufen gebündelt einmal pro Bild (statt bei jedem Scroll-Event einzeln) */
 const onScrollFrame = window.onScrollFrame = (() => { const fns = []; let q = 0; const run = () => { q = 0; for (const f of fns) f(); };
   addEventListener('scroll', () => { if (!q) q = requestAnimationFrame(run); }, {passive: true}); return f => fns.push(f); })();
@@ -634,7 +634,7 @@ function frame(now) {
   g2.uniform1f(u2.uSub, 1 - .4 * THEME.t); if (u2.uDots) g2.uniform1f(u2.uDots, SOFTGL ? 1 : 0);   /* auf Hell dezentere Zeichen */
   draw(P2);
   drawHeader(t, ox, oy, hr, T);
-  for (const b of barfx()) { const r = b.el.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) drawHeader(t, ox, oy, r, T, b.cv, b.ctx, b); }
+  for (const b of barfx()) { if (b.el.classList.contains('mm') && !b.el.classList.contains('open')) continue; const r = b.el.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) drawHeader(t, ox, oy, r, T, b.cv, b.ctx, b); }   /* Mega-Menü: gleiche Raster-Grundebene, nur wenn offen */
 }
 /* Navbar-Ebene: gleiches Raster, nur Grundrauschen, kein Licht – klein genug für 2D, zeichnet nur bei Änderungen */
 const hhash = (x, y, s) => { let h = Math.imul(x, 1597334677) ^ Math.imul(y, 3812015801) ^ Math.imul(s, 2654435769); h ^= h >>> 16; h = Math.imul(h, 2246822519); h ^= h >>> 13; return (h >>> 0) / 4294967295; };
@@ -992,7 +992,15 @@ if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
     abs.forEach(ab => {
       ab.classList.add('ab-wait');
       const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {rootMargin: '0px 0px -15% 0px'});
-      ab.querySelectorAll('.ab-text, .ab-list').forEach(el => io.observe(el));
+      ab.querySelectorAll('.ab-text').forEach(el => io.observe(el));
+      /* Karten: Desktop nach Scrollfortschritt eine nach der anderen (rückwärts wieder aus), Handy beim Reinscrollen */
+      const cards = [...ab.querySelectorAll('.ab-card')], media = ab.querySelector('.ab-media');
+      const ioM = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && innerWidth <= 900) { e.target.classList.add('in'); ioM.unobserve(e.target); } }), {rootMargin: '0px 0px -12% 0px'});
+      cards.forEach(c => ioM.observe(c));
+      if (media && cards.length) { let rq = 0;
+        const step = () => { rq = 0; if (innerWidth <= 900) return; const r = media.getBoundingClientRect(), V = innerHeight - 56, span = Math.max(1, r.height - V), p = Math.min(1, Math.max(0, (56 - r.top) / span)), n = cards.length;
+          cards.forEach((c, i) => c.classList.toggle('in', RM || r.top < innerHeight * .55 && p >= i / n * .78)); };
+        addEventListener('scroll', () => { if (!rq) rq = requestAnimationFrame(step); }, {passive: true}); addEventListener('resize', step); step(); }
       const v = ab.querySelector('.ab-bg video');
       if (v && !RM) new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause(); }), {rootMargin: '200px'}).observe(v);
     });
@@ -1046,9 +1054,9 @@ function cubeSwap(cv) {
     if (now - colT > 500) { colT = now; const cs = getComputedStyle(document.documentElement); A = hexRGB(cs.getPropertyValue('--p-acc') || '#f0704f'); const h = cv.closest('section').querySelector('h2'); if (h) ink = rgbOf(getComputedStyle(h).color); const pm = cv.closest('section').querySelector('.s2-text > p'); if (pm) mutC = rgbOf(getComputedStyle(pm).color);   /* Scanlinien in Grau statt Schwarz */ }
     const k = RM ? 1 : 1 - Math.exp(-dt * 3);
     sb += (seg(RAW, -.6, .2) - sb) * k;
-    const inAtk = !!cv.atk && sb > .97;   /* Treffer laufen ab „Angreifen“ (wie im Text markiert) durchgehend, solange man in der Section ist */ if (inAtk && !atk0) { atk0 = now; nextHit = now + 300; } if (!inAtk) atk0 = 0; if (P < .3) spawned = 0;   /* zurück im Aufbau: Treffer können beim nächsten Mal wieder starten */
-    sa = atk0 ? (now - atk0) / 1000 : 0;   /* Sekunden seit Beginn von Angreifen */ const MON = (cv.mon != null ? cv.mon : P > .665) ? 1 : 0;   /* Überwachen: Auslöser, sobald der dritte Punkt aktiv ist (p ≥ 2/3), dann zeitbasiert */ sc += (MON - sc) * k; sr += (lin(RAW, -.6, .72) - sr) * k;   /* Treffer erst, wenn der Würfel fertig steht */
-    sg += (MON - sg) * (RM ? 1 : 1 - Math.exp(-dt * (MON < sg ? 5 : 2.6)));   /* Raster rückt in gut einer Sekunde zusammen, verschwindet beim Zurückscrollen schnell */
+    const inAtk = !!cv.atk && sb > .97;   /* Treffer laufen ab „Angreifen“ (wie im Text markiert) durchgehend, solange man in der Section ist */ if (inAtk && !atk0) { atk0 = now; nextHit = now + 450; } if (!inAtk) atk0 = 0; if (P < .3) spawned = 0;   /* zurück im Aufbau: Treffer können beim nächsten Mal wieder starten */
+    sa = atk0 ? (now - atk0) / 1000 : 0;   /* Sekunden seit Beginn von Angreifen */ const MON = (cv.mon != null ? cv.mon : P > .665) ? 1 : 0;   /* Überwachen: Auslöser, sobald der dritte Punkt aktiv ist (p ≥ 2/3), dann zeitbasiert */ sc += (MON - sc) * (RM ? 1 : 1 - Math.exp(-dt * (MON < sc ? 3 : 1.9)));   /* Übergang zu Überwachen ruhiger */ sr += (lin(RAW, -.6, .72) - sr) * k;   /* Treffer erst, wenn der Würfel fertig steht */
+    sg += (MON - sg) * (RM ? 1 : 1 - Math.exp(-dt * (MON < sg ? 5 : 1.8)));   /* Raster rückt in gut einer Sekunde zusammen, verschwindet beim Zurückscrollen schnell */
     const b = sb, a = sa, c = sc, t = now / 1000;
     const yawFree = (45 + 180 * sr + (RM ? 0 : 6 * Math.sin(t * .35))) * Math.PI / 180, yawEnd = 283 * Math.PI / 180;   /* nicht symmetrisch: nur leicht verdreht */
     const yaw = yawFree + (yawEnd - yawFree) * c, pitch = (35.26 + (90 - 35.26) * c) * Math.PI / 180;   /* Endbild: komplett von oben, nur leicht verdreht */   /* landet schräg und bleibt leicht isometrisch */
@@ -1056,7 +1064,7 @@ function cubeSwap(cv) {
     const S = Math.min(W / 1.6, H) * (W < 700 ? .38 : .2) * (1 - .62 * c), ox = W / 2, oy = H * (W < 700 ? .68 : .5);   /* Handy: Würfel größer */
     const Pj = (x, y, z) => { const X = x * cy + z * sy, Z0 = -x * sy + z * cy; return [ox + X * S, oy - (y * cp - Z0 * sp) * S, Z0 * cp + y * sp]; };
     const facing = f => { const n = f[0], Z0 = -n[0] * sy + n[2] * cy; return Z0 * cp + n[1] * sp; };
-    if (atk0 && now >= nextHit) { const fr = [0, 1, 2, 3, 4].filter(fi => facing(FACES[fi]) > .3), H0 = spawned < NH ? HITS[spawned] : {u: (Math.random() * 2 - 1) * .7, v: (Math.random() * 2 - 1) * .7}; live.push({fi: fr.length ? fr[Math.floor(Math.random() * fr.length)] : 0, u: H0.u, v: H0.v, t0: now}); spawned++; nextHit = now + 330 + Math.random() * 260; }   /* neue Treffer nur im Schritt Angreifen */
+    if (atk0 && now >= nextHit) { const fr = [0, 1, 2, 3, 4].filter(fi => facing(FACES[fi]) > .3), H0 = spawned < NH ? HITS[spawned] : {u: (Math.random() * 2 - 1) * .7, v: (Math.random() * 2 - 1) * .7}; live.push({fi: fr.length ? fr[Math.floor(Math.random() * fr.length)] : 0, u: H0.u, v: H0.v, t0: now, d: spawned === 0 ? 3000 : spawned === 1 ? 2300 : 1700}); spawned++; nextHit = now + (spawned === 1 ? 1500 : spawned === 2 ? 800 : 330 + Math.random() * 260); }   /* erster Treffer langsam und allein, dann schneller */   /* neue Treffer nur im Schritt Angreifen */
     const faceAl = fc => fc > 0 ? (.18 + .77 * fc) * sm(fc / .22) : .05 * (1 - c);   /* Vorderseiten kräftig, Kanten-nahe Seiten blass, Rückseiten fast weg */
     mk += ((mOn ? 1 : 0) - mk) * (1 - Math.exp(-dt * 6));
     const MR = 45, flee = p => { if (mk < .01) return p; const dx = p[0] - mx, dy = p[1] - my, d2 = dx * dx + dy * dy; if (d2 > MR * MR * 4) return p; const d = Math.sqrt(d2) || 1, f = 2 * mk * Math.exp(-d2 / (MR * MR)); return [p[0] + dx / d * f, p[1] + dy / d * f, p[2]]; };
@@ -1074,7 +1082,7 @@ function cubeSwap(cv) {
     if (na > .01) {
       const fcs = FACES.map(facing), q = px, BK = Array.from({length: 16}, () => []);
       for (const [gx, gz] of GRID) { const ring = Math.max(Math.abs(gx), Math.abs(gz)), kr = seg(sg, .07 * ring, .62 + .06 * ring), sx = gx * sp2 * (1 + SPREAD * (1 - kr)), sz = gz * sp2 * (1 + SPREAD * (1 - kr)), ER = W / 1.6 * .58, EH = H * .4;   /* Ausblenden je Pixel (elliptisch), nicht je Würfel */
-      for (let fi = 0; fi < 5; fi++) { const base = na * kr * faceAl(fcs[fi]); if (base < .01 || fcs[fi] <= .02) continue;   /* ganze Würfel: Deckel und sichtbare Seiten */
+      for (let fi = 0; fi < 5; fi++) { const base = na * kr * faceAl(fcs[fi]) * (fi === 4 ? 1 : 1 - seg(c, .02, .4)); if (base < .01 || fcs[fi] <= .02) continue;   /* Seitenwände der Raster-Würfel früh weg, sonst dunkle Flecken beim Zusammenrücken */   /* ganze Würfel: Deckel und sichtbare Seiten */
       for (let i = fi * N2; i < fi * N2 + N2; i++) { const d = D2[i], p = flee(Pj(d.x + sx, d.y, d.z + sz)), fp = Math.pow(cl(1 - Math.hypot((p[0] - ox) / ER, (p[1] - oy) / EH)), 1.4); if (fp <= 0) continue;
         const al = base * fp; if (al < .012) continue; const b = Math.min(15, Math.round(al * 16)); BK[b].push(p[0] - q / 2, p[1] - q / 2);
         if (SL.length && fi === 4) { const e2 = scanHit(d.x + sx, d.z + sz); if (e2 > 0) HL.push([p, e2 * fp]); } } }
@@ -1088,12 +1096,12 @@ function cubeSwap(cv) {
       gr.addColorStop(0, `rgba(${mutC},0)`); gr.addColorStop(1, `rgba(${mutC},${(.8 * s.k * ef).toFixed(3)})`); g.strokeStyle = gr; g.lineWidth = 1; g.beginPath(); g.moveTo(a0[0], a0[1]); g.lineTo(a1[0], a1[1]); g.stroke(); }
     /* --- Treffer vorbereiten --- */
     /* laufende Treffer spielen immer zu Ende, auch wenn schon der nächste Schritt beginnt */
-    for (let i = live.length - 1; i >= 0; i--) if (now - live[i].t0 > 1700) live.splice(i, 1);
-    const hits = live.map(L => ({fi: L.fi, u: L.u, v: L.v, q: (now - L.t0) / 1700}));
+    for (let i = live.length - 1; i >= 0; i--) if (now - live[i].t0 > (live[i].d || 1700)) live.splice(i, 1);
+    const hits = live.map(L => ({fi: L.fi, u: L.u, v: L.v, q: (now - L.t0) / (L.d || 1700)}));
     /* --- Hauptwürfel: Pixel kommen von unten nach oben --- */
     const front = -1.25 + 3.05 * b, list = [];
     for (const d of D1) {
-      let al = cl((front - d.y - d.r * .4) / .28); if (d.fi !== 4 && c > 0) { const dc = seg(c, .18, .7); al *= cl((d.y - (-1.3 + 2.6 * dc) + d.r * .5) / .5) * (1 - .55 * dc); } if (al <= 0) continue;   /* Seiten lösen sich beim Rauszoomen von unten nach oben auf, Deckel bleibt */
+      let al = cl((front - d.y - d.r * .4) / .28); if (d.fi !== 4 && c > 0) { const dc = seg(c, .04, .42); al *= cl((d.y - (-1.3 + 2.6 * dc) + d.r * .5) / .5) * (1 - dc); } if (al <= 0) continue;   /* Seiten lösen sich beim Rauszoomen von unten nach oben auf, Deckel bleibt */
       const f = FACES[d.fi], fc = facing(f); if (fc < -.02 && c > .5) continue;
       let x = d.x, y = d.y, z = d.z, hot = 0;   /* erscheint an seinem Platz, ohne Überlappen */
       for (const H0 of hits) { if (H0.fi !== d.fi) continue;
@@ -1185,7 +1193,7 @@ function pixSwap(cv, srcs) {
 
 /* ---------- Abschnitte 2 und 3: Box klebt, Fortschritt läuft durch die Punkte, Bild wechselt ---------- */
 {
-  const LEN = 1.9;                    /* Scrollstrecke für die drei Punkte, in Bildschirmhöhen */
+  const LEN = 2.6;                    /* Scrollstrecke für die drei Punkte, in Bildschirmhöhen (gebremst: jeder Punkt bleibt länger) */
   const desk = () => innerWidth > 900;
   const topPx = () => (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--frame')) || 0) + 55;   /* Unterkante der Navbar: die Box legt ihre Oberlinie genau auf die Linie der Navbar */
   const secs = [...document.querySelectorAll('.s2')].map(sec => {
@@ -1277,13 +1285,15 @@ function pixSwap(cv, srcs) {
         o.glass.style.opacity = (1 - gl).toFixed(3);
         o.glassTxt.style.opacity = (1 - sm(Math.min(1, pre / .55))).toFixed(3);
       }
-      o.tip.style.transform = `translateY(${(p * o.list.offsetHeight).toFixed(1)}px)`;
+      /* Jeder Punkt bekommt gleich viel Scrollstrecke (p in Dritteln); die Linie erreicht die Überschrift eines Punkts genau, wenn er aktiv wird */
+      const LH = o.list.offsetHeight; let tipY = p * LH, vi = Math.min(n - 1, Math.floor(p * n * .999));
+      if (desk() && o.lis) { const lr = o.list.getBoundingClientRect(), A = [0, ...o.lis.slice(1).map(li => (li.querySelector('h3') || li).getBoundingClientRect().top - lr.top - 6), LH], k = Math.min(n - 1, Math.floor(p * n)), f = Math.min(1, p * n - k);
+        tipY = Math.max(0, Math.min(LH, A[k] + (A[k + 1] - A[k]) * f)); }
+      o.bar.style.transform = `scaleY(${(LH ? tipY / LH : p).toFixed(4)})`;
+      o.tip.style.transform = `translateY(${tipY.toFixed(1)}px)`;
       o.tip.style.opacity = p > .002 ? 1 : 0;
-      o.show(Math.min(n - 1, Math.floor(p * n * .999)));   /* früher hing das an window.pxs (Regler im Studio) und lief dadurch immer */
-      if (desk() && o.lis) {   /* aktiver Punkt = der Schritt, dessen Überschrift die Spitze der Fortschrittslinie erreicht hat */
-        const lr = o.lis[0].parentElement.getBoundingClientRect(), tip = lr.top + p * lr.height + 6; let vi = 0;
-        o.lis.forEach((li, k) => { const h = li.querySelector('h3') || li; if (h.getBoundingClientRect().top < tip) vi = k; });
-        if (vi !== o.vis) { o.vis = vi; o.mark(vi); } }
+      o.show(vi);   /* früher hing das an window.pxs (Regler im Studio) und lief dadurch immer */
+      if (desk() && o.lis && vi !== o.vis) { o.vis = vi; o.mark(vi); }
       if (o.cv) o.cv.mon = o.vis >= 2;   /* Würfel: Überwachen genau mit dem dritten Punkt */
       if (o.cv) { const sr = o.sec.getBoundingClientRect(); o.cv.atk = desk() ? o.vis === 1 && sr.bottom > innerHeight * .3 : p > .34 && p < .67; }   /* Treffer nur im Schritt „Angreifen“, dort in Schleife */
       if (o.cards.length) {

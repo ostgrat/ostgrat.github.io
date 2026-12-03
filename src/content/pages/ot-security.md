@@ -60,9 +60,13 @@ blocks:
   theme: hell
   heading: Erst verstehen,
   headingAccent: dann absichern.
-  text: Wir greifen nur ein, wo wir verstehen, was dahinter läuft. Deshalb beginnt jedes OT-Projekt mit einer Bestandsaufnahme.
+  text: Wir greifen nur ein, wo wir verstehen, was dahinter läuft. Deshalb beginnt jedes OT-Projekt mit einer Bestandsaufnahme. Jede Maßnahme planen wir mit Ihrer Instandhaltung und setzen sie in Ihren Wartungsfenstern um.
   ctaLabel: Beratung vereinbaren
   ctaLink: '#kontakt'
+  logos:
+  - image: /uploads/start/cert-isa.png
+    alt: ISA/IEC 62443 Cybersecurity Expert
+    height: 38
   steps:
   - icon: liste
     title: Inventarisieren
