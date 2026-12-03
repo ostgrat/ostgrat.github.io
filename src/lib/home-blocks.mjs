@@ -34,7 +34,7 @@ const CERT_COLORS = [
 
 /** Standard-Farbe je Block, wenn im CMS nichts gewählt ist (entspricht dem Entwurf). */
 export const defaultTheme = {
-  hero: 'dunkel', intro: 'dunkel', kacheln: 'hell', fakten: 'hell', team: 'hell', nis2: 'hell', redteam: 'hell', ablauf: 'hell', warum: 'dunkel',
+  hero: 'dunkel', intro: 'dunkel', kacheln: 'hell', fakten: 'hell', team: 'hell', nis2: 'hell', redteam: 'hell', ablauf: 'hell', menschen: 'dunkel', warum: 'dunkel',
   services: 'dunkel', globus: 'dunkel', insights: 'dunkel', faq: 'dunkel', kontakt: 'dunkel',
 };
 
@@ -93,12 +93,13 @@ const R = {
     <div class="why-fig"><canvas class="why-chart" aria-hidden="true"></canvas></div>
   </section>`,
 
-  team: (b, c) => `<section class="team" id="team" aria-labelledby="h-team" data-v="A">
-    <div class="team-head">
+  team: (b, c) => { const head = `<div class="team-head">
       <div><h2 id="h-team">${esc(b.heading)}</h2></div>
       <div class="team-side"><p class="team-lead">${esc(b.lead)} <span class="team-hint">${esc(b.hint)}</span></p>
         ${cta('team-cta', b.ctaLink, b.ctaLabel)}</div>
-    </div>
+    </div>`;
+    return `<section class="team${b.bildOben ? ' team-top' : ''}" id="team" aria-labelledby="h-team" data-v="A">
+    ${b.bildOben ? '' : head}
     <div class="team-fig">
       <div class="team-img"><div class="team-move"><img src="${img(b.image, c.asset)}" alt="${esc(b.imageAlt)}" width="2000" height="1170" loading="lazy" decoding="async"></div></div>
       <div class="team-grad" aria-hidden="true"></div>
@@ -111,6 +112,18 @@ const R = {
       <figure class="tw-feat"><div class="tw-ph"></div></figure>
       <div class="tw-info"><p class="tw-name"><b></b> <span></span></p><p class="tw-lead">${esc(b.lead)}</p></div>
     </div>
+    ${b.bildOben ? head : ''}
+  </section>`; },
+
+  /* Menschen: Raster aus Porträts, das man wie eine Weltkugel ziehen kann; Infobox neben dem Porträt unter dem Zeiger */
+  menschen: (b, c, bi = 0) => `<section class="mg" id="${esc(b.anchor || 'menschen')}" aria-labelledby="h-mg-${bi}">
+    <div class="mg-hd"><h2 id="h-mg-${bi}">${esc(b.heading)}${b.headingAccent ? ` <em class="red">${esc(b.headingAccent)}</em>` : ''}</h2>${b.text ? `<p class="mg-lead">${inl(b.text)}</p>` : ''}</div>
+    <div class="mg-view" aria-label="${esc(b.hint || 'Ziehen, um das Team zu erkunden')}">
+      <div class="mg-stage" aria-hidden="true"></div>
+      <div class="mg-info" aria-live="polite"></div>
+      ${b.hint ? `<p class="mg-hint lab">${S.menschen}<span>${esc(b.hint)}</span></p>` : ''}
+    </div>
+    <ul class="mg-src">${list(b.people).map((m) => `<li data-img="${img(m.image, c.asset)}"><p class="lab"><span>${esc(m.team)}</span>${m.since ? `<span>Seit ${esc(m.since)}</span>` : ''}</p><h3>${esc(m.name)}</h3><p class="mg-role">${esc(m.role)}</p>${m.text ? `<p class="mg-q">${inl(m.text)}</p>` : ''}</li>`).join('')}</ul>
   </section>`,
 
   /* Text & Bild (Typ heißt aus historischen Gründen nis2): Bild links oder rechts, mehrfach pro Seite, Sprungmarke aus „anchor“ */
@@ -158,7 +171,7 @@ const R = {
     <div class="ab-media">
       <div class="ab-bg" aria-hidden="true"><video disablepictureinpicture disableremoteplayback src="/img/verlauf.mp4" data-poster="/img/verlauf.jpg" muted loop playsinline preload="none"></video></div>
       <ol class="ab-list" style="--n:${list(b.steps).length || 3}">
-        ${list(b.steps).map((s, i) => `<li class="ab-card" style="--i:${i}"><span class="ab-ic">${S.ablauf[s.icon] || S.ablauf[['suche', 'liste', 'schutz', 'ueberwachen'][i % 4]]}</span><h3>${esc(s.title)}</h3><p>${inl(s.text)}</p></li>`).join('\n        ')}
+        ${list(b.steps).map((s, i) => `<li class="ab-card" style="--i:${i}"><div class="ab-ci"><span class="ab-ic">${S.ablauf[s.icon] || S.ablauf[['suche', 'liste', 'schutz', 'ueberwachen'][i % 4]]}</span><h3>${esc(s.title)}</h3><p>${inl(s.text)}</p></div></li>`).join('\n        ')}
       </ol>
     </div>
   </section>`,

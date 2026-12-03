@@ -463,6 +463,92 @@ collections:
             name: imageAlt
             i18n: true
             widget: string
+          - label: Bild oben (als Seitenkopf)
+            name: bildOben
+            widget: boolean
+            default: false
+            required: false
+            hint: Foto direkt unter der Navigation, Headline und Text darunter.
+        - label: Team-Raster zum Ziehen
+          name: menschen
+          widget: object
+          description: Porträts als Raster bis an die Seitenlinien, lässt sich wie eine Weltkugel ziehen. Beim Darüberfahren erscheint eine Infobox neben der Person.
+          summary: '{{fields.heading}}'
+          fields:
+          - label: So sieht der Block aus
+            name: ansicht
+            widget: image
+            default: /uploads/bloecke/start-menschen.jpg
+            readonly: true
+            required: false
+            choose_url: false
+          - label: Hintergrund
+            name: theme
+            widget: select
+            default: dunkel
+            options:
+            - label: Dunkel
+              value: dunkel
+            - label: Hell
+              value: hell
+            hint: Beim Scrollen blendet die Seite in diese Farbe über.
+          - label: Überschrift
+            name: heading
+            i18n: true
+            widget: string
+          - label: Überschrift – farbiger Teil
+            name: headingAccent
+            i18n: true
+            widget: string
+            required: false
+          - label: Text
+            name: text
+            i18n: true
+            widget: text
+            required: false
+          - label: Hinweis im Raster
+            name: hint
+            i18n: true
+            widget: string
+            required: false
+            hint: z. B. „Ziehen zum Erkunden“
+          - label: Sprungmarke
+            name: anchor
+            widget: string
+            required: false
+          - label: Personen
+            name: people
+            i18n: duplicate
+            widget: list
+            label_singular: Person
+            summary: '{{fields.name}} – {{fields.role}}'
+            fields:
+            - label: Porträt
+              name: image
+              widget: image
+              hint: Quadratisch, mindestens 320 × 320 px.
+            - label: Name
+              name: name
+              widget: string
+            - label: Rolle
+              name: role
+              i18n: true
+              widget: string
+            - label: Team
+              name: team
+              i18n: true
+              widget: string
+              required: false
+            - label: Bei Ostgrat seit (Jahr)
+              name: since
+              widget: number
+              value_type: int
+              required: false
+            - label: Kurz über sich
+              name: text
+              i18n: true
+              widget: text
+              required: false
         - label: Text & Bild
           name: nis2
           widget: object

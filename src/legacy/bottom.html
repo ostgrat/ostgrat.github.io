@@ -984,6 +984,89 @@ if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
   else { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); set(e.target); } }), {rootMargin: '100% 0px'}); vs.forEach(v => io.observe(v)); }
 }
 
+/* ---------- Menschen: Porträt-Raster, das man wie eine Weltkugel zieht; Infobox neben dem Porträt unter dem Zeiger ---------- */
+{
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.mg').forEach(sec => {
+    const view = sec.querySelector('.mg-view'), stage = sec.querySelector('.mg-stage'), info = sec.querySelector('.mg-info');
+    const P = [...sec.querySelectorAll('.mg-src > li')].map(li => ({img: li.dataset.img, html: li.innerHTML}));
+    if (!view || !stage || !info || !P.length) return;
+    view.tabIndex = 0;
+    let W = 0, H = 0, S = 120, pitch = 124, n = 0, R = 1, tiles = [], built = false;
+    let px = 0, py = 0, vx = 0, vy = 0, drag = null, hov = -1, vis = false, raf = 0, last = 0, still = 0;
+    const sm = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+    const build = () => {
+      const r = view.getBoundingClientRect(); W = r.width; H = r.height; if (!W || !H) return;
+      S = W < 700 ? 84 : Math.max(104, Math.min(148, W / 11)); pitch = S + (W < 700 ? 3 : 4);
+      R = .5 * Math.hypot(W, H);   /* Kugel so groß wie die halbe Diagonale: Mitte flach, Ränder und Ecken laufen um die Kugel weg */
+      const ext = Math.asin(Math.min(.999, Math.hypot(W / 2, H / 2) / R)) * R + pitch;   /* so weit muss das flache Raster reichen, damit die Kugel die Ecken füllt */
+      n = Math.ceil(2 * ext / pitch) + 1;
+      stage.replaceChildren(); tiles = [];
+      for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
+        const el = document.createElement('div'), k = ((i * 7 + j * 13) % P.length + P.length) % P.length;
+        el.className = 'mg-t'; el.style.width = el.style.height = S + 'px'; el.style.backgroundImage = `url("${P[k].img}")`; el.dataset.t = tiles.length;
+        stage.appendChild(el); tiles.push({el, i, j, k, x: 0, y: 0, s: 0, on: true});
+      }
+      built = true; hov = -1; info.classList.remove('on');
+    };
+    const place = () => {
+      const T = n * pitch, half = T / 2;
+      for (const t of tiles) {
+        let u = ((t.i * pitch + px) % T + T) % T - half + pitch / 2, v = ((t.j * pitch + py) % T + T) % T - half + pitch / 2;
+        const r = Math.hypot(u, v), th = r / R;
+        if (th > 1.5) { if (t.on) { t.on = false; t.el.style.visibility = 'hidden'; } continue; }
+        if (!t.on) { t.on = true; t.el.style.visibility = ''; }
+        const k = r > .01 ? R * Math.sin(th) / r : 1, s = Math.pow(Math.cos(th), .8);   /* nie größer als der Platz: keine Überlappung */
+        t.x = W / 2 + u * k; t.y = H / 2 + v * k; t.s = s;
+        t.el.style.transform = `translate3d(${(t.x - S / 2).toFixed(1)}px,${(t.y - S / 2).toFixed(1)}px,0) scale(${s.toFixed(3)})`;
+        t.el.style.opacity = (1 - sm(1.05, 1.45, th)).toFixed(3);
+      }
+      if (hov >= 0) { const t = tiles[hov], iw = info.offsetWidth, ih = info.offsetHeight, hs = t.s * S / 2, gap = 10;
+        if (!t.on || t.s < .45) { hov = -1; view.classList.remove('hov'); info.classList.remove('on'); return; }
+        let x = t.x + hs + gap; if (x + iw > W - 16) x = t.x - hs - gap - iw; x = Math.max(12, Math.min(W - iw - 12, x));
+        const y = Math.max(16, Math.min(H - ih - 16, t.y - hs));
+        info.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`; }
+    };
+    const setHov = i => {
+      if (i === hov) return;
+      if (hov >= 0) tiles[hov].el.classList.remove('on');
+      hov = i; view.classList.toggle('hov', i >= 0);
+      if (i >= 0) { tiles[i].el.classList.add('on'); info.innerHTML = P[tiles[i].k].html; info.classList.add('on'); } else info.classList.remove('on');
+      place();
+    };
+    const loop = now => {
+      raf = vis ? requestAnimationFrame(loop) : 0;
+      const dt = Math.min(.05, last ? (now - last) / 1000 : .016); last = now;
+      if (!built) return;
+      if (!drag) {
+        px += vx * dt; py += vy * dt; const f = Math.exp(-dt * 3.2); vx *= f; vy *= f;
+        if (!RM && hov < 0 && now > still) { px += 16 * dt; py += 6 * dt; }   /* dreht sich langsam von selbst */
+      }
+      place();
+    };
+    view.addEventListener('pointerdown', e => { if (e.button > 0) return; drag = {x: e.clientX, y: e.clientY, px, py, lx: e.clientX, ly: e.clientY, lt: performance.now(), moved: false}; vx = vy = 0; });
+    addEventListener('pointermove', e => {
+      if (!drag) return;
+      const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      if (!drag.moved && Math.abs(dx) + Math.abs(dy) > 5) { drag.moved = true; view.classList.add('drag'); if (e.pointerType === 'mouse') setHov(-1); }
+      if (!drag.moved) return;
+      const now = performance.now(), ddt = Math.max(1, now - drag.lt) / 1000;
+      vx = (e.clientX - drag.lx) / ddt; vy = (e.clientY - drag.ly) / ddt; drag.lx = e.clientX; drag.ly = e.clientY; drag.lt = now;
+      px = drag.px + dx; py = drag.py + (e.pointerType === 'mouse' ? dy : 0);   /* Touch: senkrecht scrollt die Seite */
+      if (e.pointerType !== 'mouse') vy = 0;
+    }, {passive: true});
+    const up = e => { if (!drag) return; const d = drag; drag = null; view.classList.remove('drag'); still = performance.now() + 2500;
+      if (performance.now() - d.lt > 80) vx = vy = 0;
+      if (!d.moved && e && e.type === 'pointerup') { const t = e.target.closest && e.target.closest('.mg-t'); if (t && e.pointerType !== 'mouse') setHov(+t.dataset.t === hov ? -1 : +t.dataset.t); } };
+    addEventListener('pointerup', up); addEventListener('pointercancel', () => { drag = null; view.classList.remove('drag'); });
+    stage.addEventListener('pointerover', e => { if (e.pointerType !== 'mouse' || drag) return; const t = e.target.closest('.mg-t'); if (t) setHov(+t.dataset.t); });
+    view.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && !drag) setHov(-1); });
+    view.addEventListener('keydown', e => { const m = {ArrowLeft: [1, 0], ArrowRight: [-1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1]}[e.key]; if (!m) return; e.preventDefault(); vx += m[0] * 420; vy += m[1] * 420; still = performance.now() + 2500; });
+    new IntersectionObserver(es => es.forEach(en => { vis = en.isIntersecting; if (vis && !built) build(); if (vis && !raf) { last = 0; raf = requestAnimationFrame(loop); } }), {rootMargin: '300px'}).observe(view);
+    let rt = 0; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (built) { build(); place(); } }, 200); });
+  });
+}
+
 /* ---------- Ablauf mit Glas-Karten: Text und Karten blenden beim Reinscrollen gestaffelt ein, Video läuft nur im Bild ---------- */
 {
   const abs = document.querySelectorAll('.ab');
