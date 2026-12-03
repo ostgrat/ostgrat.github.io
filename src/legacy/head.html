@@ -121,7 +121,8 @@ nav a.on span{-webkit-text-stroke:.3px currentColor}
 .mm.open{clip-path:inset(0);pointer-events:auto}
 .mm::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:var(--grain);background-size:var(--grain-s,256px);background-attachment:fixed;opacity:calc(.035 + .045 * var(--t,0));image-rendering:pixelated}   /* dieselbe Papier-Textur wie die Seite */
 .mm-in{position:relative;z-index:1}
-.mm-in{display:grid;grid-template-columns:repeat(4,minmax(0,1.6fr)) minmax(0,2.4fr);align-items:start;gap:0 clamp(24px,2.6vw,48px);padding:clamp(36px,5vh,56px) calc(var(--frame) + var(--col)) clamp(40px,6vh,64px)}
+.mm-in{display:grid;grid-template-columns:repeat(4,calc(2 * var(--col))) minmax(0,1fr);align-items:stretch;gap:0;padding:0 0 0 calc(var(--frame) + var(--col))}
+.mm-c{padding:clamp(36px,5vh,56px) clamp(20px,1.8vw,32px) clamp(40px,6vh,64px);border-left:var(--sw) solid var(--line)}   /* Mega-Menü als Raster: Spalten auf je zwei Rasterspalten, Linien dazwischen */
 .mm-in > *{opacity:0;translate:0 -8px;transition:opacity .3s,translate .45s cubic-bezier(.2,.7,.2,1)}
 .mm.open .mm-in > *{opacity:1;translate:0 0}
 .mm.open .mm-in > :nth-child(1){transition-delay:.1s}.mm.open .mm-in > :nth-child(2){transition-delay:.14s}.mm.open .mm-in > :nth-child(3){transition-delay:.18s}.mm.open .mm-in > :nth-child(4){transition-delay:.22s}.mm.open .mm-in > :nth-child(5){transition-delay:.26s}
@@ -324,7 +325,8 @@ h2{font-size:calc(clamp(32px,3.4vw,46px) * var(--fk));line-height:calc(1.12 * va
 @media(max-width:900px){
   nav{position:absolute;top:56px;right:0;left:0;flex-direction:column;background:color-mix(in srgb,var(--bg) 96%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:var(--sw) solid var(--line);display:none}
   nav.open{display:flex}
-  nav a{height:56px;border-left:0;border-top:var(--sw) solid var(--line);padding:0 18px}
+  nav a{height:56px;flex:none;border-left:0;border-top:var(--sw) solid var(--line);padding:0 32px}
+  nav > *{flex-shrink:0}
   .menu{display:grid;place-items:center}
   /* Handy/Tablet: keine klebende Box, Bilder einfach untereinander, kein Fortschrittsbalken */
   .s2{height:auto!important}
@@ -1578,7 +1580,7 @@ video{pointer-events:none}   /* dekorative Videos: keine Browser-Bedienelemente 
   nav .nav-sub{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.7,.2,1);border-top:0}
   nav .nav-sub > div{overflow:hidden}
   nav .nav-sub.open{grid-template-rows:1fr}
-  nav .nav-sub .ns-g{padding:6px 18px 14px}
+  nav .nav-sub .ns-g{padding:6px 32px 14px}
   nav .nav-sub .ns-g p{margin:10px 0 6px;color:var(--mut)}
   nav .nav-sub a{display:block;height:auto!important;padding:9px 0!important;border:0!important;color:var(--ink);font-size:calc(15px * var(--fk))}
   nav a.has-sub{justify-content:space-between}
@@ -1613,6 +1615,7 @@ video{pointer-events:none}   /* dekorative Videos: keine Browser-Bedienelemente 
   .rv-h.rv-on{opacity:1}
   .rev-h{opacity:0;transition:opacity .5s ease}
   .rev.in .rev-h{opacity:1}
+  .pp .rv-h{opacity:1}   /* Popup ist eine Kopie: Headline sofort sichtbar */
 }
 
 /* Handy: Teamfoto im inneren Seitenraster, ganzes Bild ohne Anschnitt */
@@ -1858,9 +1861,20 @@ nav a.lang span.off{opacity:.28}
 .ab .ab-text > :nth-child(2){transition-delay:.1s}
 .ab .ab-text > :nth-child(3){transition-delay:.2s}
 .ab .ab-text > :nth-child(4){transition-delay:.3s}
-.ab .ab-card{transition-delay:calc(.25s + var(--i,0) * .18s)}
-.ab.ab-wait :is(.ab-text.in > *,.ab-list.in > .ab-card){opacity:1;filter:none;translate:0 0}
-@media(prefers-reduced-motion:reduce){.ab.ab-wait :is(.ab-text > *,.ab-card){opacity:1;filter:none;translate:none;transition:none}}
+.ab{--top:56px}
+.ab .ab-card{transition-delay:.05s}
+.ab-card > *{transition:opacity .7s,filter .8s,translate 1s cubic-bezier(.2,.7,.2,1)}
+.ab.ab-wait .ab-card:not(.in) > *{opacity:0;filter:blur(6px);translate:0 14px}
+.ab .ab-card > :nth-child(2){transition-delay:.15s}.ab .ab-card > :nth-child(3){transition-delay:.25s}   /* in der Karte nochmal gestaffelt */
+.ab.ab-wait :is(.ab-text.in > *,.ab-card.in){opacity:1;filter:none;translate:0 0}
+/* Desktop: Text links klebt, rechts scrollen die Karten über den klebenden Verlauf und blenden einzeln ein */
+@media(min-width:901px){
+  .ab-text{height:calc(100svh - var(--top));box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding-top:48px;padding-bottom:48px;top:var(--top);translate:0 var(--abd,0px)}
+  .ab-media{display:block;overflow:clip;min-height:0;padding:0}
+  .ab-bg{position:sticky;inset:auto;top:var(--top);height:calc(100svh - var(--top));margin-bottom:calc(-1 * (100svh - var(--top)))}
+  .ab-list{gap:clamp(96px,18vh,200px);max-width:none;padding:calc(50svh - 60px) max(clamp(28px,4vw,72px),calc((100% - 440px) / 2)) calc(50svh - 60px)}
+}
+@media(prefers-reduced-motion:reduce){.ab.ab-wait :is(.ab-text > *,.ab-card,.ab-card > *){opacity:1;filter:none;translate:none;transition:none}.ab-text{translate:none}}
 @media(max-width:900px){.ab{grid-template-columns:minmax(0,1fr)}
   .ab-text{position:static;padding:72px var(--pad) 48px}
   .ab-media{min-height:0;border-left:0;border-top:var(--sw) solid var(--ln);padding:56px var(--pad)}
@@ -1875,6 +1889,23 @@ nav a.lang span.off{opacity:.28}
 .rev-flat .rev-ln{background:var(--ln)}
 .rev-flat .rev-in{height:auto;min-height:0;padding:clamp(96px,14vh,160px) 0}   /* ohne Video keine volle Bildschirmhöhe nötig */
 .rev-flat .why-card{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:inset 0 0 0 var(--sw) var(--ln)}
+/* Einfarbig auf Hell: deutlich Abstand nach oben, keine Rahmenlinien außen, Karten-Zustände getauscht (Standard hell umrandet, Hover mit Linie) */
+.rev-flat[data-theme=hell] .rev-ln{display:none}
+.rev-flat[data-theme=hell] .rev-in{padding-top:clamp(144px,20vh,216px)}
+.rev-flat[data-theme=hell] .why-card{box-shadow:none;transition:transform .9s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.rev-flat[data-theme=hell] .why-card::after{opacity:1}
+@media(hover:hover) and (min-width:901px){
+  .rev-flat[data-theme=hell] .why-card:hover,.rev-flat[data-theme=hell] .why-card:focus-visible{box-shadow:inset 0 0 0 var(--sw) var(--ln)}
+  .rev-flat[data-theme=hell] .why-card:hover::after,.rev-flat[data-theme=hell] .why-card:focus-visible::after{opacity:0}
+}
+@media(max-width:900px){.rev-flat[data-theme=hell] .rev-in{padding-top:128px!important}}
+
+/* Nach dem Blog-Block mehr Luft bis zur nächsten Section */
+.bl{padding-bottom:clamp(120px,16vh,184px)}
+@media(max-width:700px){.bl{padding-bottom:96px}}
+
+/* Text & Bild: Headline etwas kleiner als die übrigen Section-Headlines */
+.ti h2{font-size:calc(clamp(28px,2.9vw,40px) * var(--fk))}
 
 /* Text & Bild: Sprungmarken unter der Navbar, Variante Bild rechts (ti-r) */
 .ti{scroll-margin-top:56px}
@@ -1884,9 +1915,16 @@ nav a.lang span.off{opacity:.28}
   .ti-r .ti-grid.gb .ti-c{border-right-color:transparent;background-position:100% 0}
 }
 
-/* Mega-Menü: rechte Spalte NIS2 als schwebender Glasblock */
-.mm-glass{position:relative;margin:calc(-1 * clamp(14px,1.6vw,24px)) 0;padding:clamp(18px,1.8vw,28px);background:color-mix(in srgb,var(--acc-hi) 9%,transparent);-webkit-backdrop-filter:blur(16px) saturate(1.1);backdrop-filter:blur(16px) saturate(1.1);box-shadow:inset 0 0 0 var(--sw) color-mix(in srgb,var(--acc-hi) 45%,transparent),0 18px 40px -24px color-mix(in srgb,var(--ink) 45%,transparent);translate:0 -2px}
-.mm-glass .mm-t{margin:0 0 16px}
-.mm-glass ul{margin-bottom:22px}
+/* Mega-Menü: rechte Spalte NIS2 orange, bis an den Rand (oben, unten, rechts) */
+.mm-glass{border-left:0;background:var(--acc-hi);color:var(--p-dk,#0f0e12);padding-right:calc(var(--frame) + var(--col))}
+.mm-glass .mm-k,.mm .mm-glass a.mm-k:hover{color:inherit}
+.mm-glass .mm-t{margin:0 0 18px;color:inherit;opacity:.78}
+.mm-glass ul{gap:6px;margin-bottom:28px}
+.mm-glass ul a{display:inline-flex;align-items:center;gap:8px}
+.mm-glass ul svg{width:14px;height:14px;fill:currentColor;transition:translate .25s cubic-bezier(.2,.7,.2,1)}
+.mm-glass ul a:hover svg,.mm-glass ul a:focus-visible svg{translate:3px 0}
 .mm-glass .mm-cta{margin-top:0}
+.mm-glass .mm-cta b{background:var(--p-dk,#0f0e12);color:var(--p-inkd,#f1eee8);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.mm-glass .mm-cta b span.lq{--lqc:var(--p-inkd,#f1eee8);}
+.mm-glass .mm-cta > i:not(.lamp){background:var(--p-inkd,#f1eee8);color:var(--p-dk,#0f0e12)}
 </style>
