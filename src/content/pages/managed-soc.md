@@ -64,11 +64,14 @@ blocks:
   ctaLabel: Beratung vereinbaren
   ctaLink: '#kontakt'
   steps:
-  - title: Anbinden
+  - icon: anbinden
+    title: Anbinden
     text: Wir verbinden Firewalls, Server, Arbeitsplätze und Cloud-Dienste mit unserem SOC – meist ohne neue Hardware.
-  - title: Einregeln
+  - icon: einstellen
+    title: Einregeln
     text: Zwei Wochen lang stimmen wir die Erkennung auf Ihren Betrieb ab, damit nur echte Alarme bei Ihnen landen.
-  - title: Überwachen
+  - icon: ueberwachen
+    title: Überwachen
     text: Ab dann wachen wir rund um die Uhr und melden uns, wenn es wirklich zählt.
 - type: faq
   ansicht: /uploads/bloecke/start-faq.jpg

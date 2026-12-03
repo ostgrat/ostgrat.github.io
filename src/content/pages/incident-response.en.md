@@ -65,11 +65,14 @@ blocks:
   ctaLabel: Book a consultation
   ctaLink: '#kontakt'
   steps:
-  - title: Contain
+  - icon: alarm
+    title: Contain
     text: Within 15 minutes we isolate affected systems and stop the spread.
-  - title: Investigate
+  - icon: forensik
+    title: Investigate
     text: We secure evidence, find the entry point and close it.
-  - title: Recover
+  - icon: wiederherstellen
+    title: Recover
     text: We bring operations back in a controlled way and deliver the report for authorities and insurers.
 - type: faq
   ansicht: /uploads/bloecke/start-faq.jpg

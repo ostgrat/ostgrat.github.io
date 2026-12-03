@@ -72,11 +72,14 @@ blocks:
     alt: ISA/IEC 62443 Cybersecurity Expert
     height: 38
   steps:
-  - title: Bestandsaufnahme
+  - icon: suche
+    title: Bestandsaufnahme
     text: Einen halben Tag schauen wir uns Systeme, Lieferanten und bestehende Richtlinien an.
-  - title: Einordnen
+  - icon: gemeinsam
+    title: Einordnen
     text: Am Nachmittag erarbeiten wir gemeinsam, welche Anforderungen für Sie gelten und wo die größten Lücken liegen.
-  - title: Maßnahmenplan
+  - icon: dokument
+    title: Maßnahmenplan
     text: Sie bekommen einen Plan mit Prioritäten, Aufwand und Reihenfolge – umsetzbar mit Ihrer IT oder mit uns.
 - type: warum
   ansicht: /uploads/bloecke/start-warum.jpg

@@ -64,11 +64,14 @@ blocks:
   ctaLabel: Beratung vereinbaren
   ctaLink: '#kontakt'
   steps:
-  - title: Inventarisieren
+  - icon: liste
+    title: Inventarisieren
     text: Ein passiver Sensor zeigt, welche Geräte im Netz sind und wer mit wem spricht – ohne in die Steuerung einzugreifen.
-  - title: Segmentieren
+  - icon: zugang
+    title: Segmentieren
     text: Wir teilen das Netz in Zonen, regeln die Übergänge und setzen alles in Ihren Wartungsfenstern um.
-  - title: Überwachen
+  - icon: ueberwachen
+    title: Überwachen
     text: Auf Wunsch übernimmt unser SOC die laufende Überwachung und meldet ungewöhnliche Verbindungen sofort.
 - type: kacheln
   ansicht: /uploads/bloecke/start-kacheln.jpg

@@ -64,11 +64,14 @@ blocks:
   ctaLabel: Book a consultation
   ctaLink: '#kontakt'
   steps:
-  - title: Connect
+  - icon: anbinden
+    title: Connect
     text: We connect firewalls, servers, workstations and cloud services to our SOC – usually without new hardware.
-  - title: Tune
+  - icon: einstellen
+    title: Tune
     text: For two weeks we tune detection to your operations so only real alerts reach you.
-  - title: Monitor
+  - icon: ueberwachen
+    title: Monitor
     text: From then on we watch around the clock and get in touch when it really matters.
 - type: faq
   ansicht: /uploads/bloecke/start-faq.jpg

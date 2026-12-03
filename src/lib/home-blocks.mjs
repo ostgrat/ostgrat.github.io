@@ -158,7 +158,7 @@ const R = {
     <div class="ab-media">
       <div class="ab-bg" aria-hidden="true"><video disablepictureinpicture disableremoteplayback src="/img/verlauf.mp4" data-poster="/img/verlauf.jpg" muted loop playsinline preload="none"></video></div>
       <ol class="ab-list">
-        ${list(b.steps).map((s, i) => `<li class="ab-card" style="--i:${i}"><span class="lab">${n2(i)}</span><h3>${esc(s.title)}</h3><p>${inl(s.text)}</p></li>`).join('\n        ')}
+        ${list(b.steps).map((s, i) => `<li class="ab-card" style="--i:${i}"><span class="ab-ic">${S.ablauf[s.icon] || S.ablauf[['suche', 'liste', 'schutz', 'ueberwachen'][i % 4]]}</span><h3>${esc(s.title)}</h3><p>${inl(s.text)}</p></li>`).join('\n        ')}
       </ol>
     </div>
   </section>`,

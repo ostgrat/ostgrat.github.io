@@ -121,8 +121,8 @@ nav a.on span{-webkit-text-stroke:.3px currentColor}
 .mm.open{clip-path:inset(0);pointer-events:auto}
 .mm::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:var(--grain);background-size:var(--grain-s,256px);background-attachment:fixed;opacity:calc(.035 + .045 * var(--t,0));image-rendering:pixelated}   /* dieselbe Papier-Textur wie die Seite */
 .mm-in{position:relative;z-index:1}
-.mm-in{display:grid;grid-template-columns:repeat(4,calc(2 * var(--col))) minmax(0,1fr);align-items:stretch;gap:0;padding:0 0 0 calc(var(--frame) + var(--col))}
-.mm-c{padding:clamp(36px,5vh,56px) clamp(20px,1.8vw,32px) clamp(40px,6vh,64px);border-left:var(--sw) solid var(--line)}   /* Mega-Menü als Raster: Spalten auf je zwei Rasterspalten, Linien dazwischen */
+.mm-in{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) calc(3 * var(--col) + var(--frame));align-items:stretch;gap:0;padding:0 0 0 var(--frame)}
+.mm-c{padding:clamp(36px,5vh,56px) clamp(24px,2.2vw,40px) clamp(40px,6vh,64px);border-left:var(--sw) solid var(--line)}   /* Mega-Menü als Raster: Linien von der Seitenlinie bis zur orangen Kachel */
 .mm-in > *{opacity:0;translate:0 -8px;transition:opacity .3s,translate .45s cubic-bezier(.2,.7,.2,1)}
 .mm.open .mm-in > *{opacity:1;translate:0 0}
 .mm.open .mm-in > :nth-child(1){transition-delay:.1s}.mm.open .mm-in > :nth-child(2){transition-delay:.14s}.mm.open .mm-in > :nth-child(3){transition-delay:.18s}.mm.open .mm-in > :nth-child(4){transition-delay:.22s}.mm.open .mm-in > :nth-child(5){transition-delay:.26s}
@@ -1851,28 +1851,31 @@ nav a.lang span.off{opacity:.28}
 .ab-bg{position:absolute;inset:0;background:var(--p-dk,#0f0e12)}
 .ab-bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:url(#ctGm)}
 .ab-list{position:relative;display:grid;gap:12px;width:100%;max-width:440px;margin:0;padding:0;list-style:none;counter-reset:none}
-.ab-card{padding:24px 26px 28px;color:var(--p-inkd,#f1eee8);background:color-mix(in srgb,var(--p-dk,#0f0e12) 38%,transparent);-webkit-backdrop-filter:blur(20px) saturate(1.1);backdrop-filter:blur(20px) saturate(1.1);box-shadow:inset 0 0 0 var(--sw) color-mix(in srgb,#fff 30%,transparent)}   /* dunkleres Glas: Text bleibt auch auf hellen Stellen des Verlaufs lesbar */
+.ab-card{padding:24px 26px 28px;color:var(--p-inkd,#f1eee8);background:color-mix(in srgb,var(--p-dk,#0f0e12) 58%,transparent);-webkit-backdrop-filter:blur(28px) saturate(1.05);backdrop-filter:blur(28px) saturate(1.05);box-shadow:inset 0 0 0 var(--sw) color-mix(in srgb,#fff 30%,transparent)}   /* dunkleres Glas: Text bleibt auch auf hellen Stellen des Verlaufs lesbar */
 .ab-card .lab{display:block;margin-bottom:14px;color:color-mix(in srgb,var(--p-inkd,#f1eee8) 72%,transparent)}
 .ab-card h3{margin:0 0 8px;color:var(--p-inkd,#f1eee8);font:400 calc(clamp(22px,1.8vw,28px) * var(--fk))/calc(1.15 * var(--fl)) var(--fh),serif;--fk:1.08;--fl:.8;--ft:0em;--lhb:1.15;letter-spacing:calc(-.02em + var(--ft));--lsb:-.02em;}
 .ab-card p{margin:0;color:color-mix(in srgb,var(--p-inkd,#f1eee8) 82%,transparent)}
 /* Einblenden: Unschärfe, leichter Versatz nach oben, gestaffelt (Klasse ab-wait setzt erst das Skript, ohne Skript ist alles sichtbar) */
-.ab.ab-wait :is(.ab-text > *,.ab-card){opacity:0;filter:blur(10px);translate:0 24px}
+.ab.ab-wait :is(.ab-text > *,.ab-card){opacity:0;filter:blur(20px);translate:0 32px}
 .ab :is(.ab-text > *,.ab-card){transition:opacity .8s,filter .9s,translate 1.1s cubic-bezier(.2,.7,.2,1)}
 .ab .ab-text > :nth-child(2){transition-delay:.1s}
 .ab .ab-text > :nth-child(3){transition-delay:.2s}
 .ab .ab-text > :nth-child(4){transition-delay:.3s}
 .ab{--top:56px}
-.ab .ab-card{transition-delay:.05s}
-.ab-card > *{transition:opacity .7s,filter .8s,translate 1s cubic-bezier(.2,.7,.2,1)}
-.ab.ab-wait .ab-card:not(.in) > *{opacity:0;filter:blur(6px);translate:0 14px}
-.ab .ab-card > :nth-child(2){transition-delay:.15s}.ab .ab-card > :nth-child(3){transition-delay:.25s}   /* in der Karte nochmal gestaffelt */
-.ab.ab-wait :is(.ab-text.in > *,.ab-card.in){opacity:1;filter:none;translate:0 0}
+.ab .ab-card{transition-delay:calc(var(--i,0) * .3s)}
+.ab-card > *{transition:opacity .8s,filter 1s,translate 1.1s cubic-bezier(.2,.7,.2,1)}
+.ab.ab-wait .ab-list:not(.in) .ab-card > *{opacity:0;filter:blur(14px);translate:0 20px}
+.ab .ab-card > :nth-child(1){transition-delay:calc(var(--i,0) * .3s + .12s)}.ab .ab-card > :nth-child(2){transition-delay:calc(var(--i,0) * .3s + .22s)}.ab .ab-card > :nth-child(3){transition-delay:calc(var(--i,0) * .3s + .32s)}   /* Karte für Karte, darin Icon, Titel, Text nacheinander */
+.ab-ic{display:block;margin-bottom:18px;line-height:0}
+.ab-ic svg{width:26px;height:26px;fill:var(--p-inkd,#f1eee8)}
+.ab-card p{line-height:calc(1.4 * var(--fl));--lhb:1.4;}
+.ab.ab-wait :is(.ab-text.in > *,.ab-list.in > .ab-card){opacity:1;filter:none;translate:0 0}
 /* Desktop: Text links klebt, rechts scrollen die Karten über den klebenden Verlauf und blenden einzeln ein */
 @media(min-width:901px){
   .ab-text{height:calc(100svh - var(--top));box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding-top:48px;padding-bottom:48px;top:var(--top);translate:0 var(--abd,0px)}
   .ab-media{display:block;overflow:clip;min-height:0;padding:0}
   .ab-bg{position:sticky;inset:auto;top:var(--top);height:calc(100svh - var(--top));margin-bottom:calc(-1 * (100svh - var(--top)))}
-  .ab-list{gap:clamp(96px,18vh,200px);max-width:none;padding:calc(50svh - 60px) max(clamp(28px,4vw,72px),calc((100% - 440px) / 2)) calc(50svh - 60px)}
+  .ab-list{gap:12px;max-width:none;padding:clamp(160px,32svh,320px) max(clamp(28px,4vw,72px),calc((100% - 440px) / 2))}
 }
 @media(prefers-reduced-motion:reduce){.ab.ab-wait :is(.ab-text > *,.ab-card,.ab-card > *){opacity:1;filter:none;translate:none;transition:none}.ab-text{translate:none}}
 @media(max-width:900px){.ab{grid-template-columns:minmax(0,1fr)}
@@ -1892,8 +1895,7 @@ nav a.lang span.off{opacity:.28}
 /* Einfarbig auf Hell: deutlich Abstand nach oben, keine Rahmenlinien außen, Karten-Zustände getauscht (Standard hell umrandet, Hover mit Linie) */
 .rev-flat[data-theme=hell] .rev-ln{display:none}
 .rev-flat[data-theme=hell] .rev-in{padding-top:clamp(144px,20vh,216px)}
-.rev-flat[data-theme=hell] .why-card{box-shadow:none;transition:transform .9s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
-.rev-flat[data-theme=hell] .why-card::after{opacity:1}
+@media(min-width:901px){.rev-flat[data-theme=hell] .why-card{box-shadow:none;transition:transform .9s cubic-bezier(.2,.7,.2,1),box-shadow .35s}.rev-flat[data-theme=hell] .why-card::after{opacity:1}}
 @media(hover:hover) and (min-width:901px){
   .rev-flat[data-theme=hell] .why-card:hover,.rev-flat[data-theme=hell] .why-card:focus-visible{box-shadow:inset 0 0 0 var(--sw) var(--ln)}
   .rev-flat[data-theme=hell] .why-card:hover::after,.rev-flat[data-theme=hell] .why-card:focus-visible::after{opacity:0}
@@ -1927,4 +1929,41 @@ nav a.lang span.off{opacity:.28}
 .mm-glass .mm-cta b{background:var(--p-dk,#0f0e12);color:var(--p-inkd,#f1eee8);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
 .mm-glass .mm-cta b span.lq{--lqc:var(--p-inkd,#f1eee8);}
 .mm-glass .mm-cta > i:not(.lamp){background:var(--p-inkd,#f1eee8);color:var(--p-dk,#0f0e12)}
+
+/* Handy und Tablet: Beratungs-Popup bildschirmfüllend und scrollbar, Felder untereinander */
+@media(max-width:900px){
+  .pp-box{left:0;top:0;translate:none;width:100vw;height:100svh}
+  .pp-in{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+  .pp-in .ct-grid{height:auto;min-height:100%}
+  .pp-in .ct-media{height:28svh}
+  .pp-in .ct-l{flex:none;overflow:visible;justify-content:flex-start;padding:40px 32px 56px}
+  .pp-in .ct-row{grid-template-columns:minmax(0,1fr)}
+  .pp-in .ct-sub{display:block}
+  .pp-in .ct-hd h2{font-size:calc(34px * var(--fk))}
+  .pp-in .ct-f input,.pp-in .ct-f select{height:48px}
+}
+@media(max-width:600px){.pp-in .ct-l{padding:32px 20px 48px}}
+
+/* Handy und Tablet: Mega-Menü-Kachel NIS2 auch im aufgeklappten Menü orange */
+@media(max-width:900px){
+  nav .nav-sub .ns-g.ns-hi{margin:8px 16px 16px;padding:18px 16px 16px;background:var(--acc-hi);color:var(--p-dk,#0f0e12)}
+  nav .nav-sub .ns-hi a,nav .nav-sub .ns-hi a.ns-h{color:inherit}
+  nav .nav-sub .ns-hi a.ns-h{margin-top:0}
+}
+
+/* Handy und Tablet: Glas-Karten im Ablauf randabfallend zwischen den Seitenlinien, gleich groß, einheitlicher Ton */
+@media(max-width:900px){
+  .ab-media{padding:56px 16px}
+  .ab-text{padding:72px 28px 48px}
+  .ab-list{gap:0;grid-auto-rows:1fr;max-width:none}
+  .ab-card{padding:28px 16px 30px;background:color-mix(in srgb,var(--p-dk,#0f0e12) 78%,transparent);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);box-shadow:none}
+  .ab-card + .ab-card{border-top:var(--sw) solid color-mix(in srgb,#fff 22%,transparent)}
+  /* Warum „Einfarbig“: Trennlinien in Linienfarbe und nur zwischen den Seitenlinien */
+  .rev-flat .why-card + .why-card::before,.rev-flat .why-grid > .why-card:first-child::before{background:var(--ln)!important;left:0!important;right:0!important}
+  .rev-flat .why-grid > a.why-card:last-of-type::after{inset:auto 0 0 0!important;background:var(--ln)!important}
+  /* FAQ: Kontaktkasten randabfallend zwischen den Seitenlinien */
+  .fq-box{max-width:none;align-self:stretch;margin-inline:calc(16px - var(--fqp,28px))}
+  /* Text & Bild: Headline auf kleinen Bildschirmen größer */
+  .ti h2{font-size:calc(34px * var(--fk));max-width:18ch}
+}
 </style>

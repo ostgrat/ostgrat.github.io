@@ -695,6 +695,40 @@ collections:
             label_singular: Schritt
             summary: '{{fields.title}}'
             fields:
+            - label: Icon
+              name: icon
+              widget: select
+              required: false
+              hint: Phosphor-Icon über dem Titel. Leer = automatisch nach Reihenfolge.
+              options:
+              - label: Lupe (Prüfen)
+                value: suche
+              - label: Stecker (Anbinden)
+                value: anbinden
+              - label: Regler (Einstellen)
+                value: einstellen
+              - label: Auge (Überwachen)
+                value: ueberwachen
+              - label: Schild (Schützen)
+                value: schutz
+              - label: Checkliste
+                value: liste
+              - label: Werkzeug
+                value: werkzeug
+              - label: Sirene (Alarm)
+                value: alarm
+              - label: Detektiv (Aufklären)
+                value: forensik
+              - label: Pfeil zurück (Wiederherstellen)
+                value: wiederherstellen
+              - label: Klemmbrett (Dokument)
+                value: dokument
+              - label: Handschlag (Gemeinsam)
+                value: gemeinsam
+              - label: Zielscheibe
+                value: ziel
+              - label: Schloss (Zugang)
+                value: zugang
             - label: Titel
               name: title
               i18n: true

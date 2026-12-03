@@ -72,11 +72,14 @@ blocks:
     alt: ISA/IEC 62443 Cybersecurity Expert
     height: 38
   steps:
-  - title: Taking stock
+  - icon: suche
+    title: Taking stock
     text: For half a day we look at systems, suppliers and existing policies.
-  - title: Assess
+  - icon: gemeinsam
+    title: Assess
     text: In the afternoon we work out together which requirements apply to you and where the biggest gaps are.
-  - title: Action plan
+  - icon: dokument
+    title: Action plan
     text: You receive a plan with priorities, effort and order – ready to implement with your IT or with us.
 - type: warum
   ansicht: /uploads/bloecke/start-warum.jpg

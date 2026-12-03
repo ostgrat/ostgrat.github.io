@@ -64,11 +64,14 @@ blocks:
   ctaLabel: Book a consultation
   ctaLink: '#kontakt'
   steps:
-  - title: Inventory
+  - icon: liste
+    title: Inventory
     text: A passive sensor shows which devices are on the network and who talks to whom – without touching the controllers.
-  - title: Segment
+  - icon: zugang
+    title: Segment
     text: We divide the network into zones, control the transitions and carry everything out in your maintenance windows.
-  - title: Monitor
+  - icon: ueberwachen
+    title: Monitor
     text: If you wish, our SOC takes over ongoing monitoring and reports unusual connections immediately.
 - type: kacheln
   ansicht: /uploads/bloecke/start-kacheln.jpg

@@ -64,11 +64,14 @@ blocks:
   ctaLabel: Beratung vereinbaren
   ctaLink: '#kontakt'
   steps:
-  - title: Eindämmen
+  - icon: alarm
+    title: Eindämmen
     text: In unter 15 Minuten isolieren wir betroffene Systeme und stoppen die Ausbreitung.
-  - title: Aufklären
+  - icon: forensik
+    title: Aufklären
     text: Wir sichern Spuren, finden den Einstiegspunkt und schließen ihn.
-  - title: Wiederherstellen
+  - icon: wiederherstellen
+    title: Wiederherstellen
     text: Wir bringen den Betrieb kontrolliert zurück und liefern den Bericht für Behörde und Versicherung.
 - type: faq
   ansicht: /uploads/bloecke/start-faq.jpg
