@@ -52,7 +52,7 @@ blocks:
     subtitle: Patient data, medical devices
     text: Patient data needs special protection, and many medical devices run on systems that cannot be patched.
     linkLabel: Incident Response
-    link: /managed-soc/#incident-response
+    link: /incident-response/
   - image: /img/kontakt-rechner.jpg
     imageAlt: Old computer with a glowing screen in the dark
     title: Finance

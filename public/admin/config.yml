@@ -463,10 +463,10 @@ collections:
             name: imageAlt
             i18n: true
             widget: string
-        - label: Bild, Text & Schritte
+        - label: Text & Bild
           name: nis2
           widget: object
-          description: Bild links, rechts Headline, Text, nummerierte Schritte und Button.
+          description: Bild links oder rechts, daneben Headline, Text, optional nummerierte Punkte und Button. Mehrere hintereinander abwechselnd links/rechts.
           summary: '{{fields.heading}}'
           fields:
           - label: So sieht der Block aus
@@ -486,10 +486,30 @@ collections:
             - label: Hell
               value: hell
             hint: Beim Scrollen blendet die Seite in diese Farbe über.
+          - label: Bild-Seite
+            name: bildSeite
+            widget: select
+            default: links
+            required: false
+            options:
+            - label: Bild links
+              value: links
+            - label: Bild rechts
+              value: rechts
+          - label: Sprungmarke
+            name: anchor
+            widget: string
+            required: false
+            hint: 'Kleinbuchstaben ohne Leerzeichen, z. B. cloud-security. Ziel für Links wie /managed-soc/#cloud-security (Mega-Menü).'
           - label: Überschrift
             name: heading
             i18n: true
             widget: string
+          - label: Überschrift – farbiger Teil
+            name: headingAccent
+            i18n: true
+            widget: string
+            required: false
           - label: Text
             name: text
             i18n: true
@@ -499,6 +519,7 @@ collections:
             name: steps
             i18n: duplicate
             widget: list
+            required: false
             label_singular: Schritt
             summary: '{{fields.title}}'
             fields:

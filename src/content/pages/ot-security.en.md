@@ -1,5 +1,5 @@
 ---
-title: OT security
+title: OT-Security
 seo:
   description: Protection for production networks according to IEC 62443 – segmented and secured, without downtime.
 blocks:
@@ -21,25 +21,62 @@ blocks:
   - Secure remote maintenance
   - Monitoring via passive sensors
   - Work in maintenance windows
+- type: nis2
+  ansicht: /uploads/bloecke/start-nis2.jpg
+  theme: hell
+  bildSeite: rechts
+  anchor: ot-check
+  heading: OT-Check
+  headingAccent: in two weeks.
+  text: A passive sensor shows which devices talk in your production network and where the biggest risks are – without touching the running plant.
+  steps:
+  - title: Inventory
+    text: every device and connection.
+  - title: Risks
+    text: ranked by impact on production.
+  - title: Plan
+    text: measures for your maintenance windows.
+  image: /img/industrie.jpg
+  imageAlt: Production line in a factory hall
+- type: nis2
+  ansicht: /uploads/bloecke/start-nis2.jpg
+  theme: hell
+  bildSeite: links
+  anchor: produktionssicherheit
+  heading: Production security
+  headingAccent: to IEC 62443.
+  text: We protect controllers, HMIs and engineering stations, even when they cannot simply be updated – and monitor the production network via passive sensors.
+  steps:
+  - title: Hardening
+    text: even for legacy systems without updates.
+  - title: Monitoring
+    text: passive, no impact on the plant.
+  - title: IEC 62443
+    text: as the common yardstick.
+  image: /uploads/start/sv-ot.jpg
+  imageAlt: Control unit of an industrial plant
+- type: ablauf
+  ansicht: /uploads/bloecke/start-ablauf.jpg
+  theme: hell
+  heading: Understand first,
+  headingAccent: then secure.
+  text: We only intervene where we understand what runs behind it. That is why every OT project starts with an inventory.
+  ctaLabel: Book a consultation
+  ctaLink: '#kontakt'
+  steps:
+  - title: Inventory
+    text: A passive sensor shows which devices are on the network and who talks to whom – without touching the controllers.
+  - title: Segment
+    text: We divide the network into zones, control the transitions and carry everything out in your maintenance windows.
+  - title: Monitor
+    text: If you wish, our SOC takes over ongoing monitoring and reports unusual connections immediately.
 - type: kacheln
   ansicht: /uploads/bloecke/start-kacheln.jpg
   theme: hell
-  line1: Four building blocks
-  line2: for plants that keep running.
+  line1: Two building blocks
+  line2: that are almost always missing.
   intro: 'We start with knowledge, not rebuilds: first we see what talks in your network, then we secure it step by step.'
   items:
-  - anchor: ot-check
-    image: /img/verlauf.jpg
-    imageAlt: Soft grey gradient
-    title: OT check
-    subtitle: Inventory in two weeks
-    text: A passive sensor shows which devices talk in your production network and where the biggest risks are – without touching the controllers.
-  - anchor: produktionssicherheit
-    image: /img/industrie.jpg
-    imageAlt: Yellow industrial robot in a production hall
-    title: Production security
-    subtitle: According to IEC 62443
-    text: We protect controllers, operator panels and engineering stations, even when they cannot be patched – aligned with your maintenance windows.
   - anchor: netzwerksegmentierung
     image: /uploads/start/aufbauen.jpg
     imageAlt: Server racks with cabling in the half-light
@@ -52,27 +89,6 @@ blocks:
     title: Secure remote maintenance
     subtitle: Manufacturers and integrators
     text: Remote access for manufacturers runs through one central, logged access point with approval – instead of open routers in the plant.
-- type: redteam
-  ansicht: /uploads/bloecke/start-redteam.jpg
-  theme: hell
-  heading: Understand first,
-  headingAccent: then secure.
-  text: We only intervene where we understand what runs behind it. That is why every OT project starts with an inventory.
-  ctaLabel: Book a consultation
-  ctaLink: '#kontakt'
-  steps:
-  - title: Inventory
-    text: A passive sensor shows which devices are on the network and who talks to whom – without touching the controllers.
-    image: /uploads/start/aufbauen.jpg
-    imageAlt: Server racks with cabling in the half-light
-  - title: Segment
-    text: We divide the network into zones, control the transitions and carry everything out in your maintenance windows.
-    image: /uploads/start/angreifen.jpg
-    imageAlt: Falling code characters on a screen
-  - title: Monitor
-    text: If you wish, our SOC takes over ongoing monitoring and reports unusual connections immediately.
-    image: /uploads/start/ueberwachen.jpg
-    imageAlt: Glowing fibre-optic ends against a dark background
 - type: faq
   ansicht: /uploads/bloecke/start-faq.jpg
   theme: dunkel

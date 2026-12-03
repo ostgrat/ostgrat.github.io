@@ -113,15 +113,16 @@ const R = {
     </div>
   </section>`,
 
-  nis2: (b, c) => `<section class="ti" id="nis2-umsetzen" aria-labelledby="h-ti">
+  /* Text & Bild (Typ heißt aus historischen Gründen nis2): Bild links oder rechts, mehrfach pro Seite, Sprungmarke aus „anchor“ */
+  nis2: (b, c, bi = 0) => `<section class="ti${b.bildSeite === 'rechts' ? ' ti-r' : ''}" id="${esc(b.anchor || 'nis2-umsetzen')}" aria-labelledby="h-ti-${bi}">
     <div class="ti-grid">
       <figure class="ti-img"><div class="ti-card"><img src="${img(b.image, c.asset)}" alt="${esc(b.imageAlt)}" loading="lazy"></div></figure>
       <div class="ti-c">
-        <h2 id="h-ti">${esc(b.heading)}</h2>
-        <p class="ti-p">${inl(b.text)}</p>
-        <ol class="ti-steps">
+        <h2 id="h-ti-${bi}">${esc(b.heading)}${b.headingAccent ? ` <em class="red">${esc(b.headingAccent)}</em>` : ''}</h2>
+        ${b.text ? `<p class="ti-p">${inl(b.text)}</p>` : ''}
+        ${list(b.steps).length ? `<ol class="ti-steps">
           ${list(b.steps).map((s, i) => (s.link ? `<li class="lk"><a href="${esc(s.link)}"><span class="n">${n2(i)}</span><span><b>${esc(s.title)}<i class="ar">${arrow}</i></b> ${esc(s.text)}</span></a></li>` : `<li><span class="n">${n2(i)}</span><span><b>${esc(s.title)}</b> ${esc(s.text)}</span></li>`)).join('\n          ')}
-        </ol>
+        </ol>` : ''}
         ${cta('ti-cta', b.ctaLink, b.ctaLabel)}
       </div>
     </div>
@@ -278,6 +279,6 @@ export function renderHome(blocks = [], ctx = {}) {
     if (b.type === 'globus') { if (globe) return ''; globe = true; }   // Globus nur einmal pro Seite
     const theme = b.theme === 'hell' || b.theme === 'dunkel' ? b.theme : defaultTheme[b.type];
     // erstes Tag des Blocks mit Position, Typ und Farbe markieren
-    return r(b, c).replace(/^<(section|div)\b/, `<$1 data-bi="${i}" data-block="${b.type}" data-theme="${theme}"`);
+    return r(b, c, i).replace(/^<(section|div)\b/, `<$1 data-bi="${i}" data-block="${b.type}" data-theme="${theme}"`);
   }).join('\n');
 }

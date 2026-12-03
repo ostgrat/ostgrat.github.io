@@ -179,5 +179,10 @@
  "Produktionssicherheit": "Production security",
  "Sichere Fernwartung": "Secure remote maintenance",
  "OT-Security": "OT security",
- "Kategorie filtern": "Filter by category"
+ "Kategorie filtern": "Filter by category",
+ "Notfall-Eingriff": "Emergency response",
+ "Forensik & Recovery": "Forensics & recovery",
+ "Phishing & Awareness": "Phishing & awareness",
+ "Gilt NIS2 für Ihr Unternehmen? Klarheit an einem Tag.": "Does NIS2 apply to your company? Clarity in one day.",
+ "Zum NIS2-Check": "Go to the NIS2 check"
 }

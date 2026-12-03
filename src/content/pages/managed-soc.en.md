@@ -1,90 +1,75 @@
 ---
-title: Managed SOC & Incident Response
+title: Managed SOC
 seo:
-  description: Round-the-clock monitoring and hands-on response in an emergency – managed SOC and incident response from one team in Linz.
+  description: Round-the-clock monitoring from Linz – IT, OT and cloud in one view.
 blocks:
 - type: intro
   ansicht: /uploads/bloecke/start-intro.jpg
   theme: dunkel
-  heading: We keep watch. And we step in.
-  subheading: Managed SOC and incident response from Linz, around the clock.
+  heading: We keep watch. Around the clock.
+  subheading: Managed SOC from Linz for IT, OT and cloud.
   ctaLabel: Book a consultation
   ctaLink: '#kontakt'
   video: /uploads/start/sv-soc.mp4
   poster: /uploads/start/sv-soc.jpg
   sideHeading: A team that knows your systems.
-  sideText: Our analysts review alerts from IT, OT and cloud. If an attack is confirmed, the same team takes over the emergency – in under 15 minutes, with no hand-over to strangers.
+  sideText: Our analysts review alerts from IT, OT and cloud around the clock. If an attack is confirmed, our incident response team takes over – no hand-off to strangers.
   pointsLabel: Included
   points:
   - 24/7 monitoring from Linz
-  - Response in under 15 minutes
   - IT, OT and cloud in one view
-  - Forensics and evidence
-  - One emergency exercise per year
-- type: kacheln
-  ansicht: /uploads/bloecke/start-kacheln.jpg
+  - Detection tuned to your operations
+  - Monthly report for management
+  - Direct hand-off to incident response
+- type: nis2
+  ansicht: /uploads/bloecke/start-nis2.jpg
   theme: hell
-  line1: What is included.
-  line2: One team for every day and emergencies.
-  intro: Whoever sees your systems every day reacts faster in an emergency. That is why monitoring and response belong together with us.
-  items:
-  - anchor: ueberwachung
-    image: /uploads/start/ueberwachen.jpg
-    imageAlt: Glowing fibre-optic ends against a dark background
-    title: 24/7 monitoring
-    subtitle: Managed SOC
-    text: Our SOC in Linz reviews alerts from firewalls, servers, workstations and OT around the clock – weekends included.
-  - anchor: cloud-security
-    image: /uploads/start/sv-soc.jpg
-    imageAlt: Screen showing an analysis of security alerts
-    title: Cloud security
-    subtitle: Microsoft 365, AWS, Azure
-    text: We connect your cloud services, review permissions and configurations and report risky changes before anyone can exploit them.
-  - anchor: incident-response
-    image: /uploads/start/sv-ir.jpg
-    imageAlt: Technician in a server room
-    title: Incident response
-    subtitle: Response in under 15 minutes
-    text: In an emergency we isolate affected systems, stop the spread and agree every step with your management.
-  - anchor: forensik
-    image: /img/kontakt-rechner.jpg
-    imageAlt: Old computer with a glowing screen in the dark
-    title: Forensics
-    subtitle: Evidence
-    text: We secure court-proof evidence, reconstruct the attack path and provide the details for insurers, authorities and the NIS2 notification.
-  - anchor: backup-recovery
-    image: /uploads/start/aufbauen.jpg
-    imageAlt: Server racks with cabling in the half-light
-    title: Backup & recovery
-    subtitle: Restoration
-    text: We check whether your backups survive an attack and bring operations back in a controlled way after an incident.
-  - anchor: notfalluebungen
-    image: /img/kontakt.jpg
-    imageAlt: Old telephone on a table
-    title: Emergency drills
-    subtitle: Once a year
-    text: Together with management and IT we play through a realistic incident – so plan, roles and phone list hold up when it counts.
-- type: redteam
-  ansicht: /uploads/bloecke/start-redteam.jpg
+  bildSeite: rechts
+  anchor: ueberwachung
+  heading: 24/7 monitoring
+  headingAccent: from Linz.
+  text: Our SOC reviews alerts from firewalls, servers, workstations and OT around the clock – nights and weekends included. We separate real attacks from false alarms before anyone at your company has to pick up the phone.
+  steps:
+  - title: 24/7
+    text: nights and weekends included.
+  - title: < 15 min
+    text: until an analyst steps in.
+  - title: 1 view
+    text: of IT, OT and cloud.
+  image: /uploads/start/ueberwachen.jpg
+  imageAlt: Glowing fibre-optic ends against a dark background
+- type: nis2
+  ansicht: /uploads/bloecke/start-nis2.jpg
   theme: hell
-  heading: In four weeks
-  headingAccent: protected around the clock.
+  bildSeite: links
+  anchor: cloud-security
+  heading: Cloud Security
+  headingAccent: for Microsoft 365, AWS and Azure.
+  text: We connect your cloud services, review permissions and configurations and flag risky changes before anyone can exploit them.
+  steps:
+  - title: Permissions
+    text: who can do what – and is it still needed?
+  - title: Configuration
+    text: continuously checked against proven baselines.
+  - title: Changes
+    text: we flag risky settings immediately.
+  image: /uploads/start/sv-soc.jpg
+  imageAlt: Screen showing analysed security alerts
+- type: ablauf
+  ansicht: /uploads/bloecke/start-ablauf.jpg
+  theme: hell
+  heading: Fully protected
+  headingAccent: within four weeks.
   text: We connect your systems, tune detection to your operations and then take over monitoring.
   ctaLabel: Book a consultation
   ctaLink: '#kontakt'
   steps:
   - title: Connect
-    text: We connect firewalls, servers, workstations and cloud services to our SOC – in most cases without new hardware.
-    image: /uploads/start/aufbauen.jpg
-    imageAlt: Server racks with cabling in the half-light
+    text: We connect firewalls, servers, workstations and cloud services to our SOC – usually without new hardware.
   - title: Tune
-    text: For two weeks we learn your normal operations and filter out false alarms so real incidents stand out.
-    image: /uploads/start/angreifen.jpg
-    imageAlt: Falling code characters on a screen
-  - title: Monitor and respond
-    text: From then on our team keeps watch around the clock. In an emergency we isolate affected systems, secure evidence and call you.
-    image: /uploads/start/ueberwachen.jpg
-    imageAlt: Glowing fibre-optic ends against a dark background
+    text: For two weeks we tune detection to your operations so only real alerts reach you.
+  - title: Monitor
+    text: From then on we watch around the clock and get in touch when it really matters.
 - type: faq
   ansicht: /uploads/bloecke/start-faq.jpg
   theme: dunkel
@@ -93,13 +78,11 @@ blocks:
   email: kontakt@ostgrat.at
   items:
   - question: Which systems can you connect?
-    answer: Common firewalls, Windows and Linux servers, Microsoft 365, AWS and Azure, plus OT networks via passive sensors. Anything we cannot connect directly we clarify in the first call.
+    answer: Firewalls, servers, workstations, Microsoft 365, AWS, Azure and OT networks via passive sensors. In most cases no new hardware is needed.
   - question: What happens if an alert comes in at night?
-    answer: An analyst checks the alert immediately. If the suspicion is confirmed, we isolate the system according to your emergency plan and reach your contact person by phone.
-  - question: Do you help without a running contract?
-    answer: Yes, if capacity is available. Retainer clients have priority and a guaranteed response time.
-  - question: Do you support NIS2 reporting?
-    answer: Yes. We provide the technical details for the early warning within 24 hours and the notification after 72 hours.
+    answer: Our SOC in Linz is staffed around the clock. If an attack is confirmed, our incident response team steps in within 15 minutes and calls your emergency contacts.
+  - question: How quickly can you start?
+    answer: 'After about four weeks: two weeks to connect, two weeks to tune. From then on we monitor everything.'
 - type: insights
   ansicht: /uploads/bloecke/start-insights.jpg
   theme: dunkel

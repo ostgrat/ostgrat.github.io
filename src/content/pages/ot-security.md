@@ -21,25 +21,62 @@ blocks:
   - Sichere Fernwartung
   - Überwachung über passive Sensoren
   - Umsetzung in Wartungsfenstern
+- type: nis2
+  ansicht: /uploads/bloecke/start-nis2.jpg
+  theme: hell
+  bildSeite: rechts
+  anchor: ot-check
+  heading: OT-Check
+  headingAccent: in zwei Wochen.
+  text: Ein passiver Sensor zeigt, welche Geräte in Ihrem Produktionsnetz sprechen und wo die größten Risiken liegen – ohne Eingriff in die laufende Anlage.
+  steps:
+  - title: Inventur
+    text: alle Geräte und Verbindungen.
+  - title: Risiken
+    text: nach Auswirkung auf die Produktion.
+  - title: Plan
+    text: Maßnahmen für Ihre Wartungsfenster.
+  image: /img/industrie.jpg
+  imageAlt: Produktionsanlage in einer Fabrikhalle
+- type: nis2
+  ansicht: /uploads/bloecke/start-nis2.jpg
+  theme: hell
+  bildSeite: links
+  anchor: produktionssicherheit
+  heading: Produktionssicherheit
+  headingAccent: nach IEC 62443.
+  text: Wir schützen Steuerungen, Bedienpanels und Engineering-Stationen, auch wenn sie sich nicht einfach updaten lassen – und überwachen das Produktionsnetz über passive Sensoren.
+  steps:
+  - title: Härtung
+    text: auch für Altsysteme ohne Updates.
+  - title: Überwachung
+    text: passiv, ohne Einfluss auf die Anlage.
+  - title: IEC 62443
+    text: als gemeinsamer Maßstab.
+  image: /uploads/start/sv-ot.jpg
+  imageAlt: Steuerung einer Industrieanlage
+- type: ablauf
+  ansicht: /uploads/bloecke/start-ablauf.jpg
+  theme: hell
+  heading: Erst verstehen,
+  headingAccent: dann absichern.
+  text: Wir greifen nur ein, wo wir verstehen, was dahinter läuft. Deshalb beginnt jedes OT-Projekt mit einer Bestandsaufnahme.
+  ctaLabel: Beratung vereinbaren
+  ctaLink: '#kontakt'
+  steps:
+  - title: Inventarisieren
+    text: Ein passiver Sensor zeigt, welche Geräte im Netz sind und wer mit wem spricht – ohne in die Steuerung einzugreifen.
+  - title: Segmentieren
+    text: Wir teilen das Netz in Zonen, regeln die Übergänge und setzen alles in Ihren Wartungsfenstern um.
+  - title: Überwachen
+    text: Auf Wunsch übernimmt unser SOC die laufende Überwachung und meldet ungewöhnliche Verbindungen sofort.
 - type: kacheln
   ansicht: /uploads/bloecke/start-kacheln.jpg
   theme: hell
-  line1: Vier Bausteine
-  line2: für Anlagen, die laufen.
+  line1: Zwei Bausteine,
+  line2: die fast immer fehlen.
   intro: 'Wir fangen mit Wissen an, nicht mit Umbauten: Erst sehen wir, was in Ihrem Netz spricht, dann sichern wir es Schritt für Schritt ab.'
   items:
-  - anchor: ot-check
-    image: /img/verlauf.jpg
-    imageAlt: Weicher grauer Farbverlauf
-    title: OT-Check
-    subtitle: Bestandsaufnahme in zwei Wochen
-    text: Ein passiver Sensor zeigt, welche Geräte in Ihrem Produktionsnetz sprechen und wo die größten Risiken liegen – ohne Eingriff in die Steuerung.
-  - anchor: produktionssicherheit
-    image: /img/industrie.jpg
-    imageAlt: Gelber Industrieroboter in einer Fertigungshalle
-    title: Produktionssicherheit
-    subtitle: Nach IEC 62443
-    text: Wir schützen Steuerungen, Bedienpanels und Engineering-Stationen, auch wenn sie sich nicht patchen lassen – abgestimmt auf Ihre Wartungsfenster.
   - anchor: netzwerksegmentierung
     image: /uploads/start/aufbauen.jpg
     imageAlt: Serverschränke mit Verkabelung im Halbdunkel
@@ -52,27 +89,6 @@ blocks:
     title: Sichere Fernwartung
     subtitle: Hersteller und Integratoren
     text: Fernzugänge von Herstellern laufen über einen zentralen, protokollierten Zugang mit Freigabe – statt über offene Router in der Anlage.
-- type: redteam
-  ansicht: /uploads/bloecke/start-redteam.jpg
-  theme: hell
-  heading: Erst verstehen,
-  headingAccent: dann absichern.
-  text: Wir greifen nur ein, wo wir verstehen, was dahinter läuft. Deshalb beginnt jedes OT-Projekt mit einer Bestandsaufnahme.
-  ctaLabel: Beratung vereinbaren
-  ctaLink: '#kontakt'
-  steps:
-  - title: Inventarisieren
-    text: Ein passiver Sensor zeigt, welche Geräte im Netz sind und wer mit wem spricht – ohne in die Steuerung einzugreifen.
-    image: /uploads/start/aufbauen.jpg
-    imageAlt: Serverschränke mit Verkabelung im Halbdunkel
-  - title: Segmentieren
-    text: Wir teilen das Netz in Zonen, regeln die Übergänge und setzen alles in Ihren Wartungsfenstern um.
-    image: /uploads/start/angreifen.jpg
-    imageAlt: Fallende Code-Zeichen auf einem Bildschirm
-  - title: Überwachen
-    text: Auf Wunsch übernimmt unser SOC die laufende Überwachung und meldet ungewöhnliche Verbindungen sofort.
-    image: /uploads/start/ueberwachen.jpg
-    imageAlt: Leuchtende Glasfaserenden vor dunklem Hintergrund
 - type: faq
   ansicht: /uploads/bloecke/start-faq.jpg
   theme: dunkel

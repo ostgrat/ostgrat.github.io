@@ -1,5 +1,5 @@
 ---
-title: NIS2 check
+title: NIS2 & ISO 27001
 seo:
   description: Know within one day whether NIS2 applies to your company – and what to do next.
 blocks:
@@ -24,6 +24,8 @@ blocks:
 - type: nis2
   ansicht: /uploads/bloecke/start-nis2.jpg
   theme: hell
+  bildSeite: rechts
+  anchor: nis2-check
   heading: Affected or not? Clarity in one day.
   text: Sector, size, supply chain – together with you, we check whether [NIS2](#faq) applies to your company, where you stand today and which steps are still missing before registration.
   steps:
@@ -37,6 +39,23 @@ blocks:
   imageAlt: Workshop with notes and a laptop at a meeting table
   ctaLabel: Book an appointment
   ctaLink: '#kontakt'
+- type: nis2
+  ansicht: /uploads/bloecke/start-nis2.jpg
+  theme: hell
+  bildSeite: links
+  anchor: iso-27001
+  heading: ISO 27001
+  headingAccent: without the paper mountain.
+  text: We close the gaps against ISO 27001, keep your management system as lean as possible and support you through the certification audit.
+  steps:
+  - title: Gap analysis
+    text: where you stand today.
+  - title: Build-up
+    text: policies and processes people actually follow.
+  - title: Audit
+    text: support through to the certificate.
+  image: /uploads/start/aufbauen.jpg
+  imageAlt: Server racks with cabling in half-light
 - type: ablauf
   ansicht: /uploads/bloecke/start-ablauf.jpg
   theme: hell
