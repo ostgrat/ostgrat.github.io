@@ -61,7 +61,8 @@ blocks:
     text: You receive a plan with priorities, effort and order – ready to implement with your IT or with us.
 - type: warum
   ansicht: /uploads/bloecke/start-warum.jpg
-  theme: dunkel
+  theme: hell
+  variante: einfarbig
   heading: Made for mid-sized companies.
   cards:
   - label: Manufacturers and suppliers

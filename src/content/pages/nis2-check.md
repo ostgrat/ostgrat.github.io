@@ -61,7 +61,8 @@ blocks:
     text: Sie bekommen einen Plan mit Prioritäten, Aufwand und Reihenfolge – umsetzbar mit Ihrer IT oder mit uns.
 - type: warum
   ansicht: /uploads/bloecke/start-warum.jpg
-  theme: dunkel
+  theme: hell
+  variante: einfarbig
   heading: Gemacht für den Mittelstand.
   cards:
   - label: Hersteller und Zulieferer

@@ -706,6 +706,17 @@ collections:
             - label: Hell
               value: hell
             hint: Beim Scrollen blendet die Seite in diese Farbe über.
+          - label: Variante
+            name: variante
+            widget: select
+            default: video
+            required: false
+            options:
+            - label: Mit Video
+              value: video
+            - label: Einfarbig
+              value: einfarbig
+            hint: Einfarbig, wenn der Block davor schon ein Video oder einen Verlauf hat. Die Farbe kommt aus „Hintergrund“.
           - label: Überschrift
             name: heading
             i18n: true

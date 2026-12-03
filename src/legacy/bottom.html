@@ -2138,11 +2138,11 @@ if (document.getElementById('tick')) {   /* Block „Hero“ kann im CMS fehlen 
 /* ---------- Reveal-Section: Hero schiebt sich weg, darunter liegt „Für Angreifer …“ ---------- */
 {
   const hero = document.querySelector('.hero'), rev = document.querySelector('.rev'), ri = rev && rev.querySelector('.rev-in'), grid = rev && rev.querySelector('.why-grid'), v = rev && rev.querySelector('video');
-  if (hero && rev && ri) {
+  if (rev && ri) {   /* läuft auch auf Unterseiten ohne Startseiten-Hero (sonst bleibt nur das Vorschaubild stehen) */
     const desk = () => innerWidth > 900, RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const hh = rev.querySelector('.rev-h'); let w = 0, prev = ' ';
     for (const i of hh.querySelectorAll('i')) { const ch = i.textContent; if (/\s/.test(prev) && !/\s/.test(ch)) w++; prev = ch; i.style.setProperty('--d', (.1 + (w - 1) * .07).toFixed(2) + 's'); }
-    const size = () => { return; if (!desk()) { rev.style.removeProperty('--rh'); rev.style.removeProperty('--rt'); return; }
+    const size = () => { return; if (!hero || !desk()) { rev.style.removeProperty('--rh'); rev.style.removeProperty('--rt'); return; }
       rev.style.setProperty('--rh', hero.offsetHeight + 'px'); rev.style.setProperty('--rt', (hero.getBoundingClientRect().top + scrollY) + 'px'); };
     let playing = false;
     const upd = () => {

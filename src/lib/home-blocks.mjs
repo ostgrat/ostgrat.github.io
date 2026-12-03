@@ -162,9 +162,9 @@ const R = {
     </div>
   </section>`,
 
-  warum: (b, c) => `<section class="rev" id="warum" aria-labelledby="h-warum">
+  warum: (b, c) => `<section class="rev${b.variante === 'einfarbig' ? ' rev-flat' : ''}" id="warum" aria-labelledby="h-warum">
     <div class="rev-in">
-      <div class="rev-bg" aria-hidden="true"><video disablepictureinpicture disableremoteplayback src="/img/verlauf.mp4" data-poster="/img/verlauf.jpg" muted loop playsinline preload="none"></video></div>
+      ${b.variante === 'einfarbig' ? '' : `<div class="rev-bg" aria-hidden="true"><video disablepictureinpicture disableremoteplayback src="/img/verlauf.mp4" data-poster="/img/verlauf.jpg" muted loop playsinline preload="none"></video></div>`}
       <i class="rev-ln h t" aria-hidden="true"></i><i class="rev-ln h b" aria-hidden="true"></i><i class="rev-ln v l" aria-hidden="true"></i><i class="rev-ln v r" aria-hidden="true"></i>
       <div class="rev-c">
         <h2 id="h-warum" class="rev-h">${esc(b.heading)}</h2>
