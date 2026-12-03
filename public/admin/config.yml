@@ -597,6 +597,92 @@ collections:
               name: imageAlt
               i18n: true
               widget: string
+        - label: Ablauf mit Glas-Karten
+          name: ablauf
+          widget: object
+          description: Links Headline, Text und Gütesiegel, rechts Verlaufsvideo mit Schritten als Glas-Karten. Ruhige Alternative zur Progress Section.
+          summary: '{{fields.heading}}'
+          fields:
+          - label: So sieht der Block aus
+            name: ansicht
+            widget: image
+            default: /uploads/bloecke/start-ablauf.jpg
+            readonly: true
+            required: false
+            choose_url: false
+          - label: Hintergrund
+            name: theme
+            widget: select
+            default: hell
+            options:
+            - label: Dunkel
+              value: dunkel
+            - label: Hell
+              value: hell
+            hint: Beim Scrollen blendet die Seite in diese Farbe über.
+          - label: Überschrift
+            name: heading
+            i18n: true
+            widget: string
+          - label: Überschrift – farbiger Teil
+            name: headingAccent
+            i18n: true
+            widget: string
+            required: false
+          - label: Text
+            name: text
+            i18n: true
+            widget: text
+            required: false
+            hint: 'Links: `[Text](#ziel)` · Fett: `**Text**`'
+          - label: Button-Text
+            name: ctaLabel
+            i18n: true
+            widget: string
+            required: false
+          - label: Button-Link
+            name: ctaLink
+            widget: string
+            required: false
+            hint: 'z. B. #kontakt oder /nis2-check/'
+          - label: Gütesiegel
+            name: logos
+            i18n: duplicate
+            widget: list
+            required: false
+            label_singular: Logo
+            summary: '{{fields.alt}}'
+            fields:
+            - label: Logo
+              name: image
+              widget: image
+            - label: Beschreibung (Alt-Text)
+              name: alt
+              i18n: true
+              widget: string
+            - label: Höhe in Pixel
+              name: height
+              widget: number
+              value_type: int
+              default: 32
+              min: 12
+              max: 80
+          - label: Schritte
+            name: steps
+            i18n: duplicate
+            widget: list
+            label_singular: Schritt
+            summary: '{{fields.title}}'
+            fields:
+            - label: Titel
+              name: title
+              i18n: true
+              widget: string
+            - label: Text
+              name: text
+              i18n: true
+              widget: text
+              hint: 'Links: `[Text](#ziel)` · Fett: `**Text**`'
         - label: Video mit drei Karten
           name: warum
           widget: object

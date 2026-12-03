@@ -37,27 +37,28 @@ blocks:
   imageAlt: Workshop with notes and a laptop at a meeting table
   ctaLabel: Book an appointment
   ctaLink: '#kontakt'
-- type: redteam
-  ansicht: /uploads/bloecke/start-redteam.jpg
+- type: ablauf
+  ansicht: /uploads/bloecke/start-ablauf.jpg
   theme: hell
   heading: From workshop
   headingAccent: to action plan.
   text: Not a 200-page report, but a plan with priorities, effort and a clear order.
   ctaLabel: Book a consultation
   ctaLink: '#kontakt'
+  logos:
+  - image: /uploads/start/cert-iso.png
+    alt: ISO/IEC 27001 certified
+    height: 36
+  - image: /uploads/start/cert-isa.png
+    alt: ISA/IEC 62443 Cybersecurity Expert
+    height: 38
   steps:
   - title: Taking stock
     text: For half a day we look at systems, suppliers and existing policies.
-    image: /uploads/start/aufbauen.jpg
-    imageAlt: Server racks with cabling in half-light
   - title: Assess
     text: In the afternoon we work out together which requirements apply to you and where the biggest gaps are.
-    image: /uploads/start/angreifen.jpg
-    imageAlt: Falling code characters on a screen
   - title: Action plan
     text: You receive a plan with priorities, effort and order – ready to implement with your IT or with us.
-    image: /uploads/start/ueberwachen.jpg
-    imageAlt: Glowing fibre-optic ends against a dark background
 - type: warum
   ansicht: /uploads/bloecke/start-warum.jpg
   theme: dunkel

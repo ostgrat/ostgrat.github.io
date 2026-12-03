@@ -37,27 +37,28 @@ blocks:
   imageAlt: Workshop mit Notizen und Laptop am Besprechungstisch
   ctaLabel: Termin vereinbaren
   ctaLink: '#kontakt'
-- type: redteam
-  ansicht: /uploads/bloecke/start-redteam.jpg
+- type: ablauf
+  ansicht: /uploads/bloecke/start-ablauf.jpg
   theme: hell
   heading: Vom Workshop
   headingAccent: zum Maßnahmenplan.
   text: Kein 200-Seiten-Bericht, sondern ein Plan mit Prioritäten, Aufwand und klarer Reihenfolge.
   ctaLabel: Beratung vereinbaren
   ctaLink: '#kontakt'
+  logos:
+  - image: /uploads/start/cert-iso.png
+    alt: ISO/IEC 27001 zertifiziert
+    height: 36
+  - image: /uploads/start/cert-isa.png
+    alt: ISA/IEC 62443 Cybersecurity Expert
+    height: 38
   steps:
   - title: Bestandsaufnahme
     text: Einen halben Tag schauen wir uns Systeme, Lieferanten und bestehende Richtlinien an.
-    image: /uploads/start/aufbauen.jpg
-    imageAlt: Serverschränke mit Verkabelung im Halbdunkel
   - title: Einordnen
     text: Am Nachmittag erarbeiten wir gemeinsam, welche Anforderungen für Sie gelten und wo die größten Lücken liegen.
-    image: /uploads/start/angreifen.jpg
-    imageAlt: Fallende Code-Zeichen auf einem Bildschirm
   - title: Maßnahmenplan
     text: Sie bekommen einen Plan mit Prioritäten, Aufwand und Reihenfolge – umsetzbar mit Ihrer IT oder mit uns.
-    image: /uploads/start/ueberwachen.jpg
-    imageAlt: Leuchtende Glasfaserenden vor dunklem Hintergrund
 - type: warum
   ansicht: /uploads/bloecke/start-warum.jpg
   theme: dunkel

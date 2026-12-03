@@ -34,7 +34,7 @@ const CERT_COLORS = [
 
 /** Standard-Farbe je Block, wenn im CMS nichts gewählt ist (entspricht dem Entwurf). */
 export const defaultTheme = {
-  hero: 'dunkel', intro: 'dunkel', kacheln: 'hell', fakten: 'hell', team: 'hell', nis2: 'hell', redteam: 'hell', warum: 'dunkel',
+  hero: 'dunkel', intro: 'dunkel', kacheln: 'hell', fakten: 'hell', team: 'hell', nis2: 'hell', redteam: 'hell', ablauf: 'hell', warum: 'dunkel',
   services: 'dunkel', globus: 'dunkel', insights: 'dunkel', faq: 'dunkel', kontakt: 'dunkel',
 };
 
@@ -143,6 +143,22 @@ const R = {
           <figure class="rcard" style="margin:0;opacity:1"><div class="rimg"><canvas class="pxs" role="img" aria-label="Bild zum aktiven Punkt"></canvas></div><div class="rglass"><span>Keep scrolling</span></div></figure>
         </div>
       </div>
+    </div>
+  </section>`,
+
+  /* Ablauf ruhig: links fester Text, rechts Verlaufsvideo mit Glas-Karten, die beim Reinscrollen gestaffelt einblenden */
+  ablauf: (b, c) => `<section class="ab" id="ablauf" aria-labelledby="h-ablauf">
+    <div class="ab-text">
+      <h2 id="h-ablauf" class="ab-h">${esc(b.heading)}${b.headingAccent ? ` <em class="red">${esc(b.headingAccent)}</em>` : ''}</h2>
+      ${b.text ? `<p>${inl(b.text)}</p>` : ''}
+      ${cta('ab-cta', b.ctaLink, b.ctaLabel)}
+      ${list(b.logos).length ? `<ul class="why-logos ab-logos" aria-label="Zertifizierungen">${list(b.logos).map((l) => `<li><img src="${img(l.image, c.asset)}" alt="${esc(l.alt)}" style="height:${Number(l.height) || 32}px" loading="lazy"></li>`).join('')}</ul>` : ''}
+    </div>
+    <div class="ab-media">
+      <div class="ab-bg" aria-hidden="true"><video disablepictureinpicture disableremoteplayback src="/img/verlauf.mp4" data-poster="/img/verlauf.jpg" muted loop playsinline preload="none"></video></div>
+      <ol class="ab-list">
+        ${list(b.steps).map((s, i) => `<li class="ab-card" style="--i:${i}"><span class="lab">${n2(i)}</span><h3>${esc(s.title)}</h3><p>${inl(s.text)}</p></li>`).join('\n        ')}
+      </ol>
     </div>
   </section>`,
 

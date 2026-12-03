@@ -984,6 +984,21 @@ if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
   else { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); set(e.target); } }), {rootMargin: '100% 0px'}); vs.forEach(v => io.observe(v)); }
 }
 
+/* ---------- Ablauf mit Glas-Karten: Text und Karten blenden beim Reinscrollen gestaffelt ein, Video läuft nur im Bild ---------- */
+{
+  const abs = document.querySelectorAll('.ab');
+  if (abs.length && window.IntersectionObserver) {
+    const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    abs.forEach(ab => {
+      ab.classList.add('ab-wait');
+      const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {rootMargin: '0px 0px -15% 0px'});
+      ab.querySelectorAll('.ab-text, .ab-list').forEach(el => io.observe(el));
+      const v = ab.querySelector('.ab-bg video');
+      if (v && !RM) new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause(); }), {rootMargin: '200px'}).observe(v);
+    });
+  }
+}
+
 /* ---------- Schriftwerte ----------
    Stehen fest im CSS (head.html: --fk/--fl/--ft an jeder Regel, die eine Schriftfamilie setzt). Hier nur neu layouten, sobald die Schriften da sind. */
 {

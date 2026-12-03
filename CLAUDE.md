@@ -8,7 +8,7 @@ Die Startseite besteht aus Blöcken, die im CMS sortiert, entfernt und hinzugef�
 
 | Was | Datei |
 | --- | --- |
-| HTML der Sections (13 Blöcke, inkl. Leistungs-Hero `intro` und `kacheln`) | `src/lib/home-blocks.mjs` |
+| HTML der Sections (14 Blöcke, inkl. Leistungs-Hero `intro`, `kacheln` und `ablauf`) | `src/lib/home-blocks.mjs` |
 | SVGs der Sections | `src/lib/home-svgs.mjs` |
 | Navbar, Seitenrahmen vor den Blöcken | `src/legacy/top.html` |
 | Footer, Popups, alle Seitenskripte | `src/legacy/bottom.html` |
@@ -55,6 +55,7 @@ Deutsch ist Standard (ohne Präfix), Englisch liegt unter `/en/`.
 - **Seiten aus dem CMS** (`src/content/pages/*.md`, Sammlung „Seiten“) nutzen genau dieselben Blöcke wie die Startseite (`types: *homeblocks` in `config.yml`). Es gibt keinen eigenen Seitenbaukasten mehr; keine neuen Blocktypen nur für Unterseiten anlegen.
 - **Navigation führt auf Seiten, nicht auf Sprungmarken.** Navbar, Mega-Menü und Footer verlinken `/ueber-uns/`, `/leistungen/`, `/branchen/`, `/blog/` und die drei Leistungsseiten (`/managed-soc/` = Managed SOC & Incident Response, `/pentest-red-teaming/`, `/ot-security/`) plus die NIS2-Landingpage `/nis2-check/`. Alle NIS2-Links zeigen auf `/nis2-check/`. Nur `#kontakt` und `#faq` bleiben Sprungmarken.
 - **Mega-Menü:** links „Alle Leistungen“ und „NIS2-Check“, dann je Leistungsseite eine Spalte mit verlinkter Überschrift. Die Punkte darunter springen auf Kacheln der Seite (`/ot-security/#produktionssicherheit`). Die Sprungmarke steht im Feld `anchor` der Kachel – Menüpunkt und Kachel immer gemeinsam ändern. Ausnahme: „Red Teaming“ führt auf die eigene Seite `/red-teaming/` (Startseiten-Hero statt `intro`).
+- **Block `ablauf`** („Ablauf mit Glas-Karten“): ruhige Alternative zur Progress Section `redteam`, gleiche Felder plus Gütesiegel. Links fester Text, rechts Verlaufsvideo (`/img/verlauf.mp4`, Farbfilter `#ctGm` aus dem Kontakt-Block) mit Glas-Karten, die gestaffelt mit Unschärfe und Versatz einblenden. Bisher nur auf `/nis2-check/`.
 - **Leistungsseiten** beginnen mit dem Block `intro` (Titel zweitonig, Video aus `public/uploads/start/sv-*.mp4`, Text und Liste rechts).
 - **Englische Links**: Die Middleware ersetzt deutsche Seitenadressen durch die englische Adresse aus `urlSlug` (z. B. `/leistungen/` → `/en/services/`). Links immer auf die deutsche Adresse setzen.
 - **Blog-Übersicht** (`src/pages/blog/index.astro`) ist der Insights-Block mit `all: true`.
