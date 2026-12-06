@@ -123,10 +123,12 @@ nav a.on span{-webkit-text-stroke:.3px currentColor}
 .mm-in{position:relative;z-index:1}
 .mm-in{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) calc(3 * var(--col) + var(--frame));grid-template-rows:auto 1fr;align-items:stretch;gap:0;padding:0 0 0 var(--frame)}
 .mm-c{grid-row:span 2;display:grid;grid-template-rows:subgrid;row-gap:0;align-content:start}   /* Überschriften teilen sich eine Zeile: erste Punkte stehen immer auf gleicher Höhe, auch bei Umbruch */
-.mm .mm-k{margin-bottom:28px;font-weight:900;align-self:start}
+.mm .mm-k{margin-bottom:32px;font-weight:900;align-self:start}
 .mm-c > ul,.mm-b{align-self:start}
-.mm-in::after{content:"";position:absolute;left:var(--frame);right:calc(3 * var(--col) + var(--frame));bottom:28px;height:var(--sw);background:var(--line);pointer-events:none}   /* Rasterlinie unten eingezogen */
-.mm-c{padding:clamp(36px,5vh,56px) clamp(24px,2.2vw,40px) clamp(64px,9vh,96px);border-left:var(--sw) solid var(--line)}   /* Mega-Menü als Raster: Linien von der Seitenlinie bis zur orangen Kachel */
+.mm-c > .mm-k{grid-row:1;grid-column:1}.mm-c > ul,.mm-c > .mm-b{grid-row:2;grid-column:1}   /* feste Zeilen, damit die Trennlinie keinen Platz wegnimmt */
+.mm-c{--mmx:clamp(24px,2.2vw,40px);padding:clamp(36px,5vh,56px) var(--mmx) clamp(64px,9vh,96px);border-left:var(--sw) solid var(--line)}
+.mm-c::after{content:"";grid-row:1;grid-column:1;align-self:end;height:var(--sw);margin:0 calc(-1 * var(--mmx)) 16px;background:var(--line);pointer-events:none}   /* Trennlinie zwischen Überschrift und Punkten, von Spaltenlinie zu Spaltenlinie */
+.mm-glass::after{margin-right:calc(-1 * (var(--frame) + var(--col)));background:currentColor;opacity:.22}   /* Mega-Menü als Raster: Linien von der Seitenlinie bis zur orangen Kachel */
 .mm-in > *{opacity:0;translate:0 -8px;transition:opacity .3s,translate .45s cubic-bezier(.2,.7,.2,1)}
 .mm.open .mm-in > *{opacity:1;translate:0 0}
 .mm.open .mm-in > :nth-child(1){transition-delay:.1s}.mm.open .mm-in > :nth-child(2){transition-delay:.14s}.mm.open .mm-in > :nth-child(3){transition-delay:.18s}.mm.open .mm-in > :nth-child(4){transition-delay:.22s}.mm.open .mm-in > :nth-child(5){transition-delay:.26s}

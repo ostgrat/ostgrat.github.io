@@ -6,8 +6,8 @@ blocks:
 - type: intro
   ansicht: /uploads/bloecke/start-intro.jpg
   theme: dunkel
-  heading: Sicherheit für Anlagen, die laufen müssen.
-  subheading: OT-Security nach IEC 62443, ohne Stillstand.
+  heading: Sicherheit für Anlagen ohne Stillstand.
+  subheading: OT-Security nach IEC 62443.
   ctaLabel: Beratung vereinbaren
   ctaLink: '#kontakt'
   video: /uploads/start/sv-ot.mp4
@@ -21,21 +21,53 @@ blocks:
   - Sichere Fernwartung
   - Überwachung über passive Sensoren
   - Umsetzung in Wartungsfenstern
+- type: warum
+  ansicht: /uploads/bloecke/start-warum.jpg
+  theme: hell
+  variante: einfarbig
+  anchor: befunde
+  heading: Was wir in fast jeder Halle finden.
+  cards:
+  - icon: zugang
+    label: Offene Fernwartung
+    text: Router von Herstellern, rund um die Uhr erreichbar, oft noch mit dem Standardpasswort.
+    link: '#fernwartung'
+  - icon: netzwerk
+    label: Büro und Produktion in einem Netz
+    text: Ein Klick auf eine Phishing-Mail im Büro reicht bis an die Steuerung.
+    link: '#netzwerksegmentierung'
+  - icon: einstellen
+    label: Altsysteme ohne Updates
+    text: Leitstände und Bedienrechner mit Windows XP oder 7, die niemand anfassen darf.
+    link: '#produktionssicherheit'
+  - icon: suche
+    label: Unbekannte Geräte
+    text: Niemand weiß genau, was im Produktionsnetz hängt und mit wem es spricht.
+    link: '#ot-check'
+  - icon: anbinden
+    label: Fremde Laptops und USB-Sticks
+    text: Techniker von Dienstleistern stecken eigene Geräte direkt an die Anlage.
+    link: '#produktionssicherheit'
+  - icon: ueberwachen
+    label: Keine Überwachung
+    text: Ungewöhnliche Verbindungen fallen erst auf, wenn die Linie steht.
+    link: /managed-soc/
+  note: 'Kommt Ihnen etwas bekannt vor? Der [OT-Check](#ot-check) zeigt in zwei Wochen, was davon in Ihrer Anlage steckt.'
 - type: nis2
   ansicht: /uploads/bloecke/start-nis2.jpg
   theme: hell
   bildSeite: rechts
   anchor: ot-check
-  heading: OT-Check
-  headingAccent: in zwei Wochen.
-  text: Ein passiver Sensor zeigt, welche Geräte in Ihrem Produktionsnetz sprechen und wo die größten Risiken liegen – ohne Eingriff in die laufende Anlage.
+  heading: Wo Anlagen angreifbar sind
+  headingAccent: und wie wir es prüfen.
+  text: 'Angreifer kommen selten direkt an die Steuerung. Sie kommen über das Büronetz, die Fernwartung oder den Laptop eines Technikers und bewegen sich von dort weiter. Unsere OT-Ingenieure kennen Steuerungen und Leitstände von innen: Im OT-Check zeigt ein passiver Sensor in zwei Wochen, welche Wege es in Ihrer Anlage gibt, ohne Eingriff in die Produktion.'
   steps:
-  - title: Inventur
-    text: alle Geräte und Verbindungen.
+  - title: Einfallstore
+    text: Büronetz, Fernwartung, Dienstleister.
+  - title: Wege
+    text: wer mit wem spricht, bis zur Steuerung.
   - title: Risiken
     text: nach Auswirkung auf die Produktion.
-  - title: Plan
-    text: Maßnahmen für Ihre Wartungsfenster.
   image: /img/industrie.jpg
   imageAlt: Produktionsanlage in einer Fabrikhalle
 - type: nis2
@@ -58,9 +90,9 @@ blocks:
 - type: ablauf
   ansicht: /uploads/bloecke/start-ablauf.jpg
   theme: hell
-  heading: Erst verstehen,
-  headingAccent: dann absichern.
-  text: Wir greifen nur ein, wo wir verstehen, was dahinter läuft. Deshalb beginnt jedes OT-Projekt mit einer Bestandsaufnahme. Jede Maßnahme planen wir mit Ihrer Instandhaltung und setzen sie in Ihren Wartungsfenstern um.
+  heading: Vom Rundgang
+  headingAccent: zur Umsetzung.
+  text: Jedes OT-Projekt beginnt in Ihrer Halle. Entschieden wird gemeinsam mit Geschäftsführung, Produktion und IT, umgesetzt in Ihren Wartungsfenstern.
   ctaLabel: Beratung vereinbaren
   ctaLink: '#kontakt'
   logos:
@@ -68,15 +100,18 @@ blocks:
     alt: ISA/IEC 62443 Cybersecurity Expert
     height: 38
   steps:
-  - icon: liste
-    title: Inventarisieren
-    text: Ein passiver Sensor zeigt, welche Geräte im Netz sind und wer mit wem spricht – ohne in die Steuerung einzugreifen.
-  - icon: zugang
-    title: Segmentieren
-    text: Wir teilen das Netz in Zonen, regeln die Übergänge und setzen alles in Ihren Wartungsfenstern um.
-  - icon: ueberwachen
-    title: Überwachen
-    text: Auf Wunsch übernimmt unser SOC die laufende Überwachung und meldet ungewöhnliche Verbindungen sofort.
+  - icon: suche
+    title: Bestandsaufnahme
+    text: Wir gehen durch Ihre Produktion, sprechen mit Instandhaltung und IT und erfassen mit einem passiven Sensor alle Geräte und Verbindungen.
+  - icon: dokument
+    title: Masterplan
+    text: 'Aus den Befunden entsteht ein Plan nach IEC 62443: Zonen, Übergänge und Fernwartung, jede Maßnahme mit Aufwand und Auswirkung auf die Produktion.'
+  - icon: gemeinsam
+    title: Entscheidung
+    text: Wir besprechen den Plan mit Geschäftsführung, Produktion und IT. Sie entscheiden, was in welcher Reihenfolge umgesetzt wird.
+  - icon: werkzeug
+    title: Umsetzung
+    text: Wir setzen die Maßnahmen in Ihren Wartungsfenstern um, abgestimmt mit Herstellern und Integratoren. Die Produktion läuft weiter.
 - type: kacheln
   ansicht: /uploads/bloecke/start-kacheln.jpg
   theme: hell

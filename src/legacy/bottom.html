@@ -2207,7 +2207,7 @@ if (document.getElementById('tick')) {   /* Block „Hero“ kann im CMS fehlen 
 
 /* ---------- Cursor: über dunklen Flächen (offene Leistung, Bilder, Werkzeug-Panels) immer hell ---------- */
 {
-  const DARK = '.svc-p.on, .svc-p:hover, .li-pic, .ft-p, .ft-b, .pp, .ct-media, .mm', pxs = document.querySelector('.pxs');
+  const DARK = '.svc-p.on, .svc-p:hover, .li-pic, .ft-p, .ft-b, .pp, .ct-media', pxs = document.querySelector('.pxs');
   let mx = -1, my = -1;
   const overPx = () => { if (!pxs || +(pxs.style.opacity || 0) < .5) return false; const r = pxs.getBoundingClientRect(); return mx > r.left && mx < r.right && my > r.top && my < r.bottom; };   /* Bild-Leinwand reagiert nicht auf Zeiger, daher über die Fläche prüfen */
   const check = () => { if (mx < 0) return; const el = document.elementFromPoint(mx, my); window.curDark = !!(el && el.closest(DARK)); };   /* Würfel hat keinen dunklen Grund mehr: dort normaler Cursor */

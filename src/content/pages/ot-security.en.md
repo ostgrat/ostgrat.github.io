@@ -6,8 +6,8 @@ blocks:
 - type: intro
   ansicht: /uploads/bloecke/start-intro.jpg
   theme: dunkel
-  heading: Security for plants that have to keep running.
-  subheading: OT security according to IEC 62443, without downtime.
+  heading: Security for plants without downtime.
+  subheading: OT security according to IEC 62443.
   ctaLabel: Book a consultation
   ctaLink: '#kontakt'
   video: /uploads/start/sv-ot.mp4
@@ -21,21 +21,53 @@ blocks:
   - Secure remote maintenance
   - Monitoring via passive sensors
   - Work in maintenance windows
+- type: warum
+  ansicht: /uploads/bloecke/start-warum.jpg
+  theme: hell
+  variante: einfarbig
+  anchor: befunde
+  heading: What we find in almost every plant.
+  cards:
+  - icon: zugang
+    label: Open remote maintenance
+    text: Vendor routers reachable around the clock, often still with the default password.
+    link: '#fernwartung'
+  - icon: netzwerk
+    label: Office and production in one network
+    text: One click on a phishing mail in the office reaches all the way to the controller.
+    link: '#netzwerksegmentierung'
+  - icon: einstellen
+    label: Legacy systems without updates
+    text: Control rooms and HMIs on Windows XP or 7 that nobody is allowed to touch.
+    link: '#produktionssicherheit'
+  - icon: suche
+    label: Unknown devices
+    text: Nobody knows exactly what is connected to the production network and who it talks to.
+    link: '#ot-check'
+  - icon: anbinden
+    label: Third-party laptops and USB sticks
+    text: Service technicians plug their own devices straight into the plant.
+    link: '#produktionssicherheit'
+  - icon: ueberwachen
+    label: No monitoring
+    text: Unusual connections only get noticed once the line has stopped.
+    link: /managed-soc/
+  note: 'Sound familiar? The [OT-Check](#ot-check) shows in two weeks which of these are in your plant.'
 - type: nis2
   ansicht: /uploads/bloecke/start-nis2.jpg
   theme: hell
   bildSeite: rechts
   anchor: ot-check
-  heading: OT-Check
-  headingAccent: in two weeks.
-  text: A passive sensor shows which devices talk in your production network and where the biggest risks are – without touching the running plant.
+  heading: Where plants are vulnerable
+  headingAccent: and how we check.
+  text: 'Attackers rarely go straight for the controller. They come in through the office network, remote maintenance or a technician''s laptop and move on from there. Our OT engineers know controllers and control rooms from the inside: in the OT-Check, a passive sensor shows within two weeks which paths exist in your plant, without touching production.'
   steps:
-  - title: Inventory
-    text: every device and connection.
+  - title: Entry points
+    text: office network, remote maintenance, service providers.
+  - title: Paths
+    text: who talks to whom, all the way to the controller.
   - title: Risks
     text: ranked by impact on production.
-  - title: Plan
-    text: measures for your maintenance windows.
   image: /img/industrie.jpg
   imageAlt: Production line in a factory hall
 - type: nis2
@@ -58,9 +90,9 @@ blocks:
 - type: ablauf
   ansicht: /uploads/bloecke/start-ablauf.jpg
   theme: hell
-  heading: Understand first,
-  headingAccent: then secure.
-  text: We only intervene where we understand what runs behind it. That is why every OT project starts with an inventory. We plan every measure with your maintenance team and carry it out in your maintenance windows.
+  heading: From walkthrough
+  headingAccent: to implementation.
+  text: Every OT project starts in your plant. Decisions are made together with management, production and IT, and implemented in your maintenance windows.
   ctaLabel: Book a consultation
   ctaLink: '#kontakt'
   logos:
@@ -68,15 +100,18 @@ blocks:
     alt: ISA/IEC 62443 Cybersecurity Expert
     height: 38
   steps:
-  - icon: liste
-    title: Inventory
-    text: A passive sensor shows which devices are on the network and who talks to whom – without touching the controllers.
-  - icon: zugang
-    title: Segment
-    text: We divide the network into zones, control the transitions and carry everything out in your maintenance windows.
-  - icon: ueberwachen
-    title: Monitor
-    text: If you wish, our SOC takes over ongoing monitoring and reports unusual connections immediately.
+  - icon: suche
+    title: Assessment
+    text: We walk through your production, talk to maintenance and IT, and record every device and connection with a passive sensor.
+  - icon: dokument
+    title: Master plan
+    text: 'The findings become a plan according to IEC 62443: zones, conduits and remote maintenance, each measure with its effort and impact on production.'
+  - icon: gemeinsam
+    title: Decision
+    text: We go through the plan with management, production and IT. You decide what is implemented and in which order.
+  - icon: werkzeug
+    title: Implementation
+    text: We carry out the measures in your maintenance windows, coordinated with vendors and integrators. Production keeps running.
 - type: kacheln
   ansicht: /uploads/bloecke/start-kacheln.jpg
   theme: hell
