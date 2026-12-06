@@ -252,12 +252,13 @@ const R = {
 
   /* Vergleichstabelle: zwei Spalten, gleiche Zeilen, letzte Zeile hervorgehoben (z. B. Preis), Empfehlung darunter */
   vergleich: (b, c, bi = 0) => `<section class="vg" id="${esc(b.anchor || 'vergleich')}" aria-labelledby="h-vg-${bi}">
-    <div class="vg-hd"><h2 id="h-vg-${bi}">${esc(b.heading)}${b.headingAccent ? ` <em class="red">${esc(b.headingAccent)}</em>` : ''}</h2></div>
+    <div class="vg-hd"><h2 id="h-vg-${bi}">${esc(b.heading)}${b.headingAccent ? ` <em class="red">${esc(b.headingAccent)}</em>` : ''}</h2>
+      <div class="vg-side">${b.note ? `<p class="vg-note">${inl(b.note)}</p>` : ''}${cta('vg-cta', b.ctaLink, b.ctaLabel)}${b.small ? `<p class="vg-small">${inl(b.small)}</p>` : ''}</div></div>
     <table class="vg-t">
-      <thead><tr><th scope="col"><span class="sr">${esc(b.labelHead || 'Merkmal')}</span></th><th scope="col">${esc(b.colA)}</th><th scope="col">${esc(b.colB)}</th></tr></thead>
-      <tbody>${list(b.rows).map((r, i, a) => `<tr${b.lastStrong !== false && i === a.length - 1 ? ' class="vg-hi"' : ''}><th scope="row"><span class="lab">${esc(r.label)}</span></th><td data-col="${esc(b.colA)}">${inl(r.a)}</td><td data-col="${esc(b.colB)}">${inl(r.b)}</td></tr>`).join('')}</tbody>
+      <colgroup><col class="vg-cs"><col class="vg-cl"><col><col><col class="vg-cs"></colgroup>
+      <thead><tr><td class="vg-sp" aria-hidden="true"></td><th scope="col"><span class="sr">${esc(b.labelHead || 'Merkmal')}</span></th><th scope="col">${esc(b.colA)}</th><th scope="col">${esc(b.colB)}</th><td class="vg-sp" aria-hidden="true"></td></tr></thead>
+      <tbody>${list(b.rows).map((r, i, a) => `<tr${b.lastStrong !== false && i === a.length - 1 ? ' class="vg-hi"' : ''}><td class="vg-sp" aria-hidden="true"></td><th scope="row"><span class="lab">${esc(r.label)}</span></th><td>${inl(r.a)}</td><td>${inl(r.b)}</td><td class="vg-sp" aria-hidden="true"></td></tr>`).join('')}</tbody>
     </table>
-    <div class="vg-foot">${b.note ? `<p class="vg-note">${inl(b.note)}</p>` : ''}${cta('vg-cta', b.ctaLink, b.ctaLabel)}${b.small ? `<p class="vg-small">${inl(b.small)}</p>` : ''}</div>
   </section>`,
 
   faq: (b, c) => `<section class="fq" id="faq" aria-labelledby="h-fq">
@@ -265,7 +266,7 @@ const R = {
     <div class="fq-list">${list(b.items).map((it, i) => `<details name="faq"${i === 0 ? ' open' : ''}><summary><h3>${esc(it.question)}</h3><i>${S.faq[1]}</i></summary><p>${inl(it.answer)}</p></details>`).join('')}</div>
   </section>`,
 
-  kontakt: (b, c) => b.variante === 'person' ? kontaktPerson(b, c) : `<section class="ct" id="kontakt" aria-labelledby="h-kontakt">
+  kontakt: (b, c) => `<section class="ct" id="kontakt" aria-labelledby="h-kontakt">
     <div class="ct-grid">
       <div class="ct-l">
         <div class="ct-hd"><h2 id="h-kontakt">${esc(b.heading)}</h2><p class="ct-sub">${esc(b.sub)}</p></div>
@@ -294,37 +295,6 @@ const R = {
     </div>
   </section>`,
 };
-
-/* Kontakt, Variante „Ansprechperson“: links Kopf und Kurzformular, rechts Foto, Name, Telefon und E-Mail über dem Verlauf */
-function kontaktPerson(b, c) {
-  const m = b.person || {};
-  return `<section class="ct ct-p" id="kontakt" aria-labelledby="h-kontakt">
-    <div class="ct-grid">
-      <div class="ct-l">
-        <div class="ct-hd"><h2 id="h-kontakt">${esc(b.heading)}</h2><p class="ct-sub">${esc(b.sub)}</p></div>
-        <form class="ct-form ct-short" aria-live="polite" data-v="A">
-          <div class="ct-row">
-            <label class="ct-f"><span class="lab">Name</span><input name="name" autocomplete="name" placeholder="Maria Huber" required></label>
-            <label class="ct-f"><span class="lab">Firma</span><input name="company" autocomplete="organization" placeholder="Muster GmbH" required></label>
-          </div>
-          <label class="ct-f"><span class="lab">Geschäftliche E-Mail</span><input type="email" name="email" autocomplete="email" placeholder="m.huber@firma.at" required></label>
-          <label class="ct-f"><span class="lab">${esc(b.messageLabel || 'Was soll getestet werden?')}</span><textarea name="message" rows="4" placeholder="${esc(b.messageHint || 'z. B. Kundenportal, Microsoft 365, internes Netzwerk')}"></textarea></label>
-          <button class="cta ct-send" type="submit"><b><span>${esc(b.sendLabel || 'Anfrage absenden')}</span></b><i>${arrow}</i></button>
-          <p class="ct-legal">${inl(b.legal).replace(/<a class="tlink" /g, '<a ')}</p>
-        </form>
-      </div>
-      <div class="ct-r">
-        <div class="ct-bgv" aria-hidden="true"><video disablepictureinpicture disableremoteplayback src="/img/verlauf.mp4" data-poster="/img/verlauf.jpg" muted loop playsinline preload="none"></video>
-          ${S.kontakt[0]}</div>
-        <div class="ct-pc">
-          ${m.image ? `<figure class="ct-pimg"><img src="${img(m.image, c.asset)}" alt="${esc(m.name)}" loading="lazy" width="320" height="320"></figure>` : ''}
-          <div class="ct-pt"><p class="lab">${esc(m.label || 'Ihre Ansprechperson')}</p><h3>${esc(m.name)}</h3><p class="ct-prole">${esc(m.role)}</p>
-            <ul class="ct-pl">${m.phone ? `<li><span class="lab">Telefon</span><a href="${esc(m.phoneLink || '#')}">${esc(m.phone)}</a></li>` : ''}${m.email ? `<li><span class="lab">E-Mail</span><a href="${esc(m.emailLink || '#')}">${esc(m.email)}</a></li>` : ''}</ul></div>
-        </div>
-      </div>
-    </div>
-  </section>`;
-}
 
 export const homeBlockTypes = Object.keys(R);
 

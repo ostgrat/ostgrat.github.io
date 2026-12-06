@@ -407,8 +407,8 @@ function parallax() {
   const rvv = window.ostRevVis ?? 1;
   let minK = 1;
   whyCards.forEach((el, i) => {
-    const k = innerWidth <= 900 ? (r => Math.max(0, Math.min(1, (innerHeight - r.top) / (innerHeight * .55))))(el.getBoundingClientRect()) : Math.max(0, Math.min(1, (rvv - .12 - i * .08) / .55));   /* Handy: Karten stehen untereinander – jede schwebt nach ihrer eigenen Lage ein */   /* alle drei erreichen ihre Endlage */   /* alle stehen bei t ≈ .72, bevor die Headline mittig ist (≈ .77) */ minK = Math.min(minK, k);
-    const ty = Math.round((1 - k * k * (3 - 2 * k)) * (150 + i * 130) * 10) / 10;
+    const k = innerWidth <= 900 ? (r => Math.max(0, Math.min(1, (innerHeight - r.top) / (innerHeight * .55))))(el.getBoundingClientRect()) : Math.max(0, Math.min(1, (rvv - .12 - (i % 3) * .08) / .55));   /* Handy: Karten stehen untereinander – jede schwebt nach ihrer eigenen Lage ein */   /* alle drei erreichen ihre Endlage */   /* alle stehen bei t ≈ .72, bevor die Headline mittig ist (≈ .77) */ minK = Math.min(minK, k);
+    const ty = Math.round((1 - k * k * (3 - 2 * k)) * (150 + (i % 3) * 130) * 10) / 10;   /* nach Spalte gestaffelt: auch die zweite Reihe kommt ganz an */
     if (el._py !== ty) {
       el._py = ty; el.style.transform = innerWidth <= 900 ? '' : `translateY(${ty}px)`;   /* Handy: Kachel (mit Linie) bleibt stehen, nur der Inhalt schwebt */
       /* Inhalt der Kachel leicht gestaffelt: Icon zuerst, dann Label, dann Text */

@@ -1285,7 +1285,7 @@ collections:
         - label: Kontakt mit Formular
           name: kontakt
           widget: object
-          description: Kontaktwege links, Formular rechts. Variante „Ansprechperson“ – Kurzformular links, Foto und Kontaktdaten rechts.
+          description: Kontaktwege links, Formular rechts.
           summary: '{{fields.heading}}'
           fields:
           - label: So sieht der Block aus
@@ -1337,41 +1337,6 @@ collections:
               widget: boolean
               required: false
               default: false
-          - label: Variante
-            name: variante
-            widget: select
-            default: standard
-            required: false
-            options:
-            - label: Kontaktwege und Formular
-              value: standard
-            - label: Kurzformular und Ansprechperson
-              value: person
-          - label: Ansprechperson (nur Variante „Ansprechperson“)
-            name: person
-            widget: object
-            required: false
-            collapsed: true
-            fields:
-            - { label: Foto, name: image, widget: image, required: false }
-            - { label: Überschrift über dem Namen, name: label, widget: string, i18n: true, required: false, default: Ihre Ansprechperson }
-            - { label: Name, name: name, widget: string }
-            - { label: Rolle, name: role, widget: string, i18n: true }
-            - { label: Telefon, name: phone, widget: string, required: false }
-            - { label: Telefon-Link, name: phoneLink, widget: string, required: false, hint: 'tel:… – vor dem Launch leer lassen (blind)' }
-            - { label: E-Mail, name: email, widget: string, required: false }
-            - { label: E-Mail-Link, name: emailLink, widget: string, required: false, hint: 'mailto:… – vor dem Launch leer lassen (blind)' }
-          - label: Frage im Kurzformular
-            name: messageLabel
-            i18n: true
-            widget: string
-            required: false
-            default: Was soll getestet werden?
-          - label: Beispiel im Kurzformular
-            name: messageHint
-            i18n: true
-            widget: string
-            required: false
           - label: Themen im Formular
             name: topics
             i18n: true
