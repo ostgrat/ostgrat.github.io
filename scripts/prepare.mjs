@@ -5,7 +5,7 @@ import { readFileSync, writeFileSync, mkdirSync, copyFileSync } from 'node:fs';
 import { buildSync } from 'esbuild';
 
 const fonts = [
-  ['jetbrains-mono', [500]],   // Ziffern in Listen (.sv-n, .ti-steps .n); übrige Schriften liegen in public/schriften/
+  ['jetbrains-mono', [500]],   // nur für die Zeichen im ASCII-Raster (Canvas), nie für Text; übrige Schriften liegen in public/schriften/
 ];
 const subsets = ['latin', 'latin-ext'];
 

@@ -1169,7 +1169,7 @@ video{pointer-events:none}   /* dekorative Videos: keine Browser-Bedienelemente 
 .sv-ill svg *{vector-effect:non-scaling-stroke}
 .sv-ill .g{stroke:var(--acc-hi);opacity:.35}   /* Hilfslinien wie auf dem Zeichenblatt */
 .sv-ill .d{fill:var(--acc-hi);stroke:none}
-.sv-n{margin:0 0 14px;font:500 calc(12px * var(--fk))/calc(1 * var(--fl)) "JetBrains Mono",ui-monospace,monospace;--fk:1;--fl:1;--ft:0em;--lhb:1;color:var(--mut)}
+.sv-n{margin:0 0 14px;color:var(--mut)}   /* Schrift: Label-Stil (PP Model Sans), siehe weiter unten */
 .sv-c h3{margin:0;font:400 calc(clamp(32px,3.2vw,52px) * var(--fk))/calc(1.02 * var(--fl)) var(--fh),serif;--fk:1.08;--fl:.8;--ft:0em;--lhb:1.02;letter-spacing:calc(-.03em + var(--ft));--lsb:-.03em;}
 .sv-tag{margin:16px 0 0;font-size:calc(20px * var(--fk));color:var(--ink)}
 .sv-txt{margin:18px 0 0;max-width:56ch;color:var(--mut);font-size:calc(15px * var(--fk))}
@@ -1768,7 +1768,7 @@ nav a.lang span.off{opacity:.28}
 .pst-facts div{padding:20px 20px 20px 0}.pst-facts div+div{padding-left:20px;border-left:var(--sw) solid var(--line)}
 .pst dt{margin:0 0 8px;color:var(--mut);font-size:calc(13px * var(--fk));letter-spacing:calc(.1em + var(--ft));--lsb:.1em;text-transform:uppercase}
 .pst dd{margin:0;color:var(--ink)}.pst dd ul{margin:0;padding:0;list-style:none}.pst dd li+li{margin-top:4px}
-.pst .mono{font-family:var(--fm,monospace);--fk:1;--fl:1;--ft:0em;}
+.pst .mono{font-family:var(--fb),system-ui,sans-serif;--fk:.88;--fl:1.17;--ft:.01em;}   /* früher Mono: alles außer Erode ist PP Model Sans */
 .pst .sev::before{content:"";display:inline-block;width:8px;height:8px;margin-right:8px;background:var(--mut)}
 .pst .sev.kritisch::before,.pst .sev.hoch::before{background:var(--red)}
 .pst-fig{margin:56px 0 0;aspect-ratio:16/9;overflow:hidden;border:var(--sw) solid var(--line)}
