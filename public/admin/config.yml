@@ -727,6 +727,16 @@ collections:
             - label: Hell
               value: hell
             hint: Beim Scrollen blendet die Seite in diese Farbe über.
+          - label: Karten kennzeichnen mit
+            name: zaehlung
+            widget: select
+            default: icons
+            required: false
+            options:
+            - label: Icons
+              value: icons
+            - label: Nummern (1, 2, 3 …)
+              value: nummern
           - label: Überschrift
             name: heading
             i18n: true
@@ -815,6 +825,22 @@ collections:
                 value: ziel
               - label: Schloss (Zugang)
                 value: zugang
+              - label: Browser (Web-Anwendung)
+                value: web
+              - label: Globus (Internet)
+                value: internet
+              - label: Netzwerk
+                value: netzwerk
+              - label: Wolke (Cloud)
+                value: cloud
+              - label: Fisch (Phishing)
+                value: phishing
+              - label: Tür (Zutritt)
+                value: zutritt
+              - label: Dokument (Bericht)
+                value: bericht
+              - label: Zertifikat
+                value: zertifikat
             - label: Titel
               name: title
               i18n: true
@@ -827,7 +853,7 @@ collections:
         - label: Video mit drei Karten
           name: warum
           widget: object
-          description: Headline über Video-Hintergrund, darunter Karten mit Icon. Ideal für genau drei Karten.
+          description: Headline über Video-Hintergrund (oder einfarbig), darunter Karten mit Icon. Drei Karten pro Reihe, auch sechs möglich.
           summary: '{{fields.heading}}'
           fields:
           - label: So sieht der Block aus
@@ -869,6 +895,56 @@ collections:
             label_singular: Karte
             summary: '{{fields.label}}'
             fields:
+            - label: Icon
+              name: icon
+              widget: select
+              required: false
+              hint: Phosphor-Icon der Karte. Leer = automatisch nach Reihenfolge.
+              options:
+              - label: Lupe (Prüfen)
+                value: suche
+              - label: Stecker (Anbinden)
+                value: anbinden
+              - label: Regler (Einstellen)
+                value: einstellen
+              - label: Auge (Überwachen)
+                value: ueberwachen
+              - label: Schild (Schützen)
+                value: schutz
+              - label: Checkliste
+                value: liste
+              - label: Werkzeug
+                value: werkzeug
+              - label: Sirene (Alarm)
+                value: alarm
+              - label: Detektiv (Aufklären)
+                value: forensik
+              - label: Pfeil zurück (Wiederherstellen)
+                value: wiederherstellen
+              - label: Klemmbrett (Dokument)
+                value: dokument
+              - label: Handschlag (Gemeinsam)
+                value: gemeinsam
+              - label: Zielscheibe
+                value: ziel
+              - label: Schloss (Zugang)
+                value: zugang
+              - label: Browser (Web-Anwendung)
+                value: web
+              - label: Globus (Internet)
+                value: internet
+              - label: Netzwerk
+                value: netzwerk
+              - label: Wolke (Cloud)
+                value: cloud
+              - label: Fisch (Phishing)
+                value: phishing
+              - label: Tür (Zutritt)
+                value: zutritt
+              - label: Dokument (Bericht)
+                value: bericht
+              - label: Zertifikat
+                value: zertifikat
             - label: Titel
               name: label
               i18n: true
@@ -883,6 +959,17 @@ collections:
               widget: string
               required: false
               default: '#kontakt'
+          - label: Zeile unter den Karten
+            name: note
+            i18n: true
+            widget: string
+            required: false
+            hint: 'Optional. Links: `[Text](/ot-security/)`'
+          - label: Sprungmarke
+            name: anchor
+            widget: string
+            required: false
+            hint: 'z. B. testrahmen → /pentest-red-teaming/#testrahmen'
         - label: Leistungen
           name: services
           widget: object
@@ -1078,6 +1165,72 @@ collections:
             default: 6
             min: 1
             max: 12
+        - label: Wer testet (Team mit Zertifikaten)
+          name: tester
+          widget: object
+          description: Drei bis vier Personen mit Foto, Rolle und eigenen Zertifikaten, darunter eine Leiste mit Zertifikaten und Kennzahlen.
+          summary: '{{fields.heading}}'
+          fields:
+          - { label: So sieht der Block aus, name: ansicht, widget: image, default: /uploads/bloecke/start-tester.jpg, readonly: true, required: false, choose_url: false }
+          - label: Hintergrund
+            name: theme
+            widget: select
+            default: dunkel
+            options:
+            - { label: Dunkel, value: dunkel }
+            - { label: Hell, value: hell }
+            hint: Beim Scrollen blendet die Seite in diese Farbe über.
+          - { label: Überschrift, name: heading, widget: string, i18n: true }
+          - { label: Überschrift – farbiger Teil, name: headingAccent, widget: string, i18n: true, required: false }
+          - { label: Text, name: text, widget: text, i18n: true, required: false }
+          - { label: Sprungmarke, name: anchor, widget: string, required: false }
+          - label: Personen
+            name: people
+            widget: list
+            i18n: duplicate
+            label_singular: Person
+            summary: '{{fields.name}} – {{fields.role}}'
+            fields:
+            - { label: Foto, name: image, widget: image, hint: 'Quadratisch, mindestens 320 × 320 px.' }
+            - { label: Name, name: name, widget: string }
+            - { label: Rolle, name: role, widget: string, i18n: true }
+            - { label: Zertifikate, name: certs, widget: list, required: false, hint: 'z. B. OSCP, OSCE³, CRTO' }
+          - { label: Leiste darunter, name: bar, widget: list, i18n: true, required: false, hint: 'Zertifikate und Kennzahlen, z. B. CREST, OSCP, 400+ Pentests pro Jahr. Der letzte Eintrag ist farbig.' }
+        - label: Vergleichstabelle
+          name: vergleich
+          widget: object
+          description: Zwei Angebote nebeneinander mit gleichen Zeilen, letzte Zeile hervorgehoben (z. B. Preis), Empfehlung und Button darunter.
+          summary: '{{fields.heading}}'
+          fields:
+          - { label: So sieht der Block aus, name: ansicht, widget: image, default: /uploads/bloecke/start-vergleich.jpg, readonly: true, required: false, choose_url: false }
+          - label: Hintergrund
+            name: theme
+            widget: select
+            default: hell
+            options:
+            - { label: Dunkel, value: dunkel }
+            - { label: Hell, value: hell }
+            hint: Beim Scrollen blendet die Seite in diese Farbe über.
+          - { label: Überschrift, name: heading, widget: string, i18n: true }
+          - { label: Überschrift – farbiger Teil, name: headingAccent, widget: string, i18n: true, required: false }
+          - { label: Sprungmarke, name: anchor, widget: string, required: false }
+          - { label: Spalte links, name: colA, widget: string, i18n: true }
+          - { label: Spalte rechts, name: colB, widget: string, i18n: true }
+          - label: Zeilen
+            name: rows
+            widget: list
+            i18n: duplicate
+            label_singular: Zeile
+            summary: '{{fields.label}}'
+            fields:
+            - { label: Merkmal, name: label, widget: string, i18n: true }
+            - { label: Links, name: a, widget: string, i18n: true }
+            - { label: Rechts, name: b, widget: string, i18n: true }
+          - { label: Letzte Zeile hervorheben, name: lastStrong, widget: boolean, default: true, required: false }
+          - { label: Empfehlung darunter, name: note, widget: text, i18n: true, required: false, hint: 'Fett: `**Text**`' }
+          - { label: Button-Text, name: ctaLabel, widget: string, i18n: true, required: false }
+          - { label: Button-Link, name: ctaLink, widget: string, required: false }
+          - { label: Kleingedrucktes, name: small, widget: string, i18n: true, required: false }
         - label: FAQ mit Kontaktkasten
           name: faq
           widget: object
@@ -1132,7 +1285,7 @@ collections:
         - label: Kontakt mit Formular
           name: kontakt
           widget: object
-          description: Kontaktwege links, Formular rechts.
+          description: Kontaktwege links, Formular rechts. Variante „Ansprechperson“ – Kurzformular links, Foto und Kontaktdaten rechts.
           summary: '{{fields.heading}}'
           fields:
           - label: So sieht der Block aus
@@ -1184,6 +1337,41 @@ collections:
               widget: boolean
               required: false
               default: false
+          - label: Variante
+            name: variante
+            widget: select
+            default: standard
+            required: false
+            options:
+            - label: Kontaktwege und Formular
+              value: standard
+            - label: Kurzformular und Ansprechperson
+              value: person
+          - label: Ansprechperson (nur Variante „Ansprechperson“)
+            name: person
+            widget: object
+            required: false
+            collapsed: true
+            fields:
+            - { label: Foto, name: image, widget: image, required: false }
+            - { label: Überschrift über dem Namen, name: label, widget: string, i18n: true, required: false, default: Ihre Ansprechperson }
+            - { label: Name, name: name, widget: string }
+            - { label: Rolle, name: role, widget: string, i18n: true }
+            - { label: Telefon, name: phone, widget: string, required: false }
+            - { label: Telefon-Link, name: phoneLink, widget: string, required: false, hint: 'tel:… – vor dem Launch leer lassen (blind)' }
+            - { label: E-Mail, name: email, widget: string, required: false }
+            - { label: E-Mail-Link, name: emailLink, widget: string, required: false, hint: 'mailto:… – vor dem Launch leer lassen (blind)' }
+          - label: Frage im Kurzformular
+            name: messageLabel
+            i18n: true
+            widget: string
+            required: false
+            default: Was soll getestet werden?
+          - label: Beispiel im Kurzformular
+            name: messageHint
+            i18n: true
+            widget: string
+            required: false
           - label: Themen im Formular
             name: topics
             i18n: true

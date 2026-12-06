@@ -1082,7 +1082,8 @@ if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
       cards.forEach(c => ioM.observe(c));
       if (media && cards.length) { let rq = 0;
         const step = () => { rq = 0; if (innerWidth <= 900) return; const r = media.getBoundingClientRect(), V = innerHeight - 56, span = Math.max(1, r.height - V), p = Math.min(1, Math.max(0, (56 - r.top) / span)), n = cards.length;
-          cards.forEach((c, i) => c.classList.toggle('in', RM || r.top < innerHeight * .55 && p >= i / n * .78)); };
+          let k = 0; cards.forEach((c, i) => { if (RM || r.top < innerHeight * .55 && p >= i / n * .78) k = i + 1; });
+          cards.forEach((c, i) => { const old = i < k - 3; c.classList.toggle('in', i < k && !old); c.classList.toggle('out', old); }); };   /* höchstens drei Karten: kommt die vierte, geht die oberste */
         addEventListener('scroll', () => { if (!rq) rq = requestAnimationFrame(step); }, {passive: true}); addEventListener('resize', step); step(); }
       const v = ab.querySelector('.ab-bg video');
       if (v && !RM) new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause(); }), {rootMargin: '200px'}).observe(v);

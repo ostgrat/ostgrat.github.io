@@ -34,7 +34,7 @@ const CERT_COLORS = [
 
 /** Standard-Farbe je Block, wenn im CMS nichts gewählt ist (entspricht dem Entwurf). */
 export const defaultTheme = {
-  hero: 'dunkel', intro: 'dunkel', kacheln: 'hell', fakten: 'hell', team: 'hell', nis2: 'hell', redteam: 'hell', ablauf: 'hell', menschen: 'dunkel', warum: 'dunkel',
+  hero: 'dunkel', intro: 'dunkel', kacheln: 'hell', fakten: 'hell', team: 'hell', nis2: 'hell', redteam: 'hell', ablauf: 'hell', menschen: 'dunkel', tester: 'dunkel', vergleich: 'hell', warum: 'dunkel',
   services: 'dunkel', globus: 'dunkel', insights: 'dunkel', faq: 'dunkel', kontakt: 'dunkel',
 };
 
@@ -171,21 +171,22 @@ const R = {
     <div class="ab-media">
       <div class="ab-bg" aria-hidden="true"><video disablepictureinpicture disableremoteplayback src="/img/verlauf.mp4" data-poster="/img/verlauf.jpg" muted loop playsinline preload="none"></video></div>
       <ol class="ab-list" style="--n:${list(b.steps).length || 3}">
-        ${list(b.steps).map((s, i) => `<li class="ab-card" style="--i:${i}"><div class="ab-ci"><span class="ab-ic">${S.ablauf[s.icon] || S.ablauf[['suche', 'liste', 'schutz', 'ueberwachen'][i % 4]]}</span><h3>${esc(s.title)}</h3><p>${inl(s.text)}</p></div></li>`).join('\n        ')}
+        ${list(b.steps).map((s, i) => `<li class="ab-card" style="--i:${i}"><div class="ab-ci">${b.zaehlung === 'nummern' ? `<span class="ab-no">${i + 1}</span>` : `<span class="ab-ic">${S.ablauf[s.icon] || S.ablauf[['suche', 'liste', 'schutz', 'ueberwachen'][i % 4]]}</span>`}<h3>${esc(s.title)}</h3><p>${inl(s.text)}</p></div></li>`).join('\n        ')}
       </ol>
     </div>
   </section>`,
 
-  warum: (b, c) => `<section class="rev${b.variante === 'einfarbig' ? ' rev-flat' : ''}" id="warum" aria-labelledby="h-warum">
+  warum: (b, c) => `<section class="rev${b.variante === 'einfarbig' ? ' rev-flat' : ''}${list(b.cards).length > 3 ? ' rev-many' : ''}" id="${esc(b.anchor || 'warum')}" aria-labelledby="h-warum">
     <div class="rev-in">
       ${b.variante === 'einfarbig' ? '' : `<div class="rev-bg" aria-hidden="true"><video disablepictureinpicture disableremoteplayback src="/img/verlauf.mp4" data-poster="/img/verlauf.jpg" muted loop playsinline preload="none"></video></div>`}
       <i class="rev-ln h t" aria-hidden="true"></i><i class="rev-ln h b" aria-hidden="true"></i><i class="rev-ln v l" aria-hidden="true"></i><i class="rev-ln v r" aria-hidden="true"></i>
       <div class="rev-c">
         <h2 id="h-warum" class="rev-h">${esc(b.heading)}</h2>
         <div class="why-grid">
-      ${list(b.cards).map((k, i) => `<a class="why-card" href="${esc(k.link || '#kontakt')}">${pick(S.warum, i)}<p class="lab">${esc(k.label)}</p><p>${inl(k.text, { inLink: true })}</p></a>`).join('\n      ')}
+      ${list(b.cards).map((k, i) => `<a class="why-card" href="${esc(k.link || '#kontakt')}">${(k.icon && S.ablauf[k.icon] ? S.ablauf[k.icon].replace('<svg ', '<svg class="why-ic" ') : '') || pick(S.warum, i)}<p class="lab">${esc(k.label)}</p><p>${inl(k.text, { inLink: true })}</p></a>`).join('\n      ')}
       <b hidden class="v" style="left:0"></b><b hidden class="v" style="left:33.333%"></b><b hidden class="v" style="left:66.666%"></b><b class="v" style="right:0"></b>
     </div>
+        ${b.note ? `<p class="rev-note">${inl(b.note)}</p>` : ''}
       </div>
     </div>
   </section>`,
@@ -242,12 +243,29 @@ const R = {
   </section>`;
   },
 
+  /* Wer testet: Personen mit eigenen Zertifikaten, darunter eine Leiste mit Zertifikaten und Kennzahlen */
+  tester: (b, c, bi = 0) => `<section class="ts" id="${esc(b.anchor || 'team-tester')}" aria-labelledby="h-ts-${bi}">
+    <div class="ts-hd"><h2 id="h-ts-${bi}">${esc(b.heading)}${b.headingAccent ? ` <em class="red">${esc(b.headingAccent)}</em>` : ''}</h2>${b.text ? `<p class="ts-lead">${inl(b.text)}</p>` : ''}</div>
+    <ul class="ts-grid">${list(b.people).map((m) => `<li class="ts-p"><figure class="ts-img"><img src="${img(m.image, c.asset)}" alt="${esc(m.name)}" loading="lazy" width="320" height="320"></figure><h3>${esc(m.name)}</h3><p class="ts-role">${esc(m.role)}</p>${list(m.certs).length ? `<p class="ts-certs">${list(m.certs).map((z) => `<span class="lab">${esc(z)}</span>`).join('')}</p>` : ''}</li>`).join('')}</ul>
+    ${list(b.bar).length ? `<ul class="ts-bar">${list(b.bar).map((z) => `<li>${esc(z)}</li>`).join('')}</ul>` : ''}
+  </section>`,
+
+  /* Vergleichstabelle: zwei Spalten, gleiche Zeilen, letzte Zeile hervorgehoben (z. B. Preis), Empfehlung darunter */
+  vergleich: (b, c, bi = 0) => `<section class="vg" id="${esc(b.anchor || 'vergleich')}" aria-labelledby="h-vg-${bi}">
+    <div class="vg-hd"><h2 id="h-vg-${bi}">${esc(b.heading)}${b.headingAccent ? ` <em class="red">${esc(b.headingAccent)}</em>` : ''}</h2></div>
+    <table class="vg-t">
+      <thead><tr><th scope="col"><span class="sr">${esc(b.labelHead || 'Merkmal')}</span></th><th scope="col">${esc(b.colA)}</th><th scope="col">${esc(b.colB)}</th></tr></thead>
+      <tbody>${list(b.rows).map((r, i, a) => `<tr${b.lastStrong !== false && i === a.length - 1 ? ' class="vg-hi"' : ''}><th scope="row"><span class="lab">${esc(r.label)}</span></th><td data-col="${esc(b.colA)}">${inl(r.a)}</td><td data-col="${esc(b.colB)}">${inl(r.b)}</td></tr>`).join('')}</tbody>
+    </table>
+    <div class="vg-foot">${b.note ? `<p class="vg-note">${inl(b.note)}</p>` : ''}${cta('vg-cta', b.ctaLink, b.ctaLabel)}${b.small ? `<p class="vg-small">${inl(b.small)}</p>` : ''}</div>
+  </section>`,
+
   faq: (b, c) => `<section class="fq" id="faq" aria-labelledby="h-fq">
     <div class="fq-l"><h2 id="h-fq">${esc(b.heading)}</h2><div class="fq-box"><p class="fq-bs">${inl(b.boxText)}</p>${b.email ? `<a class="cta fq-cta" href="mailto:${esc(b.email)}"><b><span>${esc(b.email)}</span></b><i>${arrow}</i></a>` : ''}</div></div>
     <div class="fq-list">${list(b.items).map((it, i) => `<details name="faq"${i === 0 ? ' open' : ''}><summary><h3>${esc(it.question)}</h3><i>${S.faq[1]}</i></summary><p>${inl(it.answer)}</p></details>`).join('')}</div>
   </section>`,
 
-  kontakt: (b, c) => `<section class="ct" id="kontakt" aria-labelledby="h-kontakt">
+  kontakt: (b, c) => b.variante === 'person' ? kontaktPerson(b, c) : `<section class="ct" id="kontakt" aria-labelledby="h-kontakt">
     <div class="ct-grid">
       <div class="ct-l">
         <div class="ct-hd"><h2 id="h-kontakt">${esc(b.heading)}</h2><p class="ct-sub">${esc(b.sub)}</p></div>
@@ -276,6 +294,37 @@ const R = {
     </div>
   </section>`,
 };
+
+/* Kontakt, Variante „Ansprechperson“: links Kopf und Kurzformular, rechts Foto, Name, Telefon und E-Mail über dem Verlauf */
+function kontaktPerson(b, c) {
+  const m = b.person || {};
+  return `<section class="ct ct-p" id="kontakt" aria-labelledby="h-kontakt">
+    <div class="ct-grid">
+      <div class="ct-l">
+        <div class="ct-hd"><h2 id="h-kontakt">${esc(b.heading)}</h2><p class="ct-sub">${esc(b.sub)}</p></div>
+        <form class="ct-form ct-short" aria-live="polite" data-v="A">
+          <div class="ct-row">
+            <label class="ct-f"><span class="lab">Name</span><input name="name" autocomplete="name" placeholder="Maria Huber" required></label>
+            <label class="ct-f"><span class="lab">Firma</span><input name="company" autocomplete="organization" placeholder="Muster GmbH" required></label>
+          </div>
+          <label class="ct-f"><span class="lab">Geschäftliche E-Mail</span><input type="email" name="email" autocomplete="email" placeholder="m.huber@firma.at" required></label>
+          <label class="ct-f"><span class="lab">${esc(b.messageLabel || 'Was soll getestet werden?')}</span><textarea name="message" rows="4" placeholder="${esc(b.messageHint || 'z. B. Kundenportal, Microsoft 365, internes Netzwerk')}"></textarea></label>
+          <button class="cta ct-send" type="submit"><b><span>${esc(b.sendLabel || 'Anfrage absenden')}</span></b><i>${arrow}</i></button>
+          <p class="ct-legal">${inl(b.legal).replace(/<a class="tlink" /g, '<a ')}</p>
+        </form>
+      </div>
+      <div class="ct-r">
+        <div class="ct-bgv" aria-hidden="true"><video disablepictureinpicture disableremoteplayback src="/img/verlauf.mp4" data-poster="/img/verlauf.jpg" muted loop playsinline preload="none"></video>
+          ${S.kontakt[0]}</div>
+        <div class="ct-pc">
+          ${m.image ? `<figure class="ct-pimg"><img src="${img(m.image, c.asset)}" alt="${esc(m.name)}" loading="lazy" width="320" height="320"></figure>` : ''}
+          <div class="ct-pt"><p class="lab">${esc(m.label || 'Ihre Ansprechperson')}</p><h3>${esc(m.name)}</h3><p class="ct-prole">${esc(m.role)}</p>
+            <ul class="ct-pl">${m.phone ? `<li><span class="lab">Telefon</span><a href="${esc(m.phoneLink || '#')}">${esc(m.phone)}</a></li>` : ''}${m.email ? `<li><span class="lab">E-Mail</span><a href="${esc(m.emailLink || '#')}">${esc(m.email)}</a></li>` : ''}</ul></div>
+        </div>
+      </div>
+    </div>
+  </section>`;
+}
 
 export const homeBlockTypes = Object.keys(R);
 

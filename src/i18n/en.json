@@ -187,5 +187,10 @@
  "Zum NIS2-Check": "Go to the NIS2 check",
  "Pentest & Red Team": "Pentest & Red Team",
  "Seit": "Since",
- "Ziehen, um das Team zu erkunden": "Drag to explore the team"
+ "Ziehen, um das Team zu erkunden": "Drag to explore the team",
+ "Testrahmen": "Test scope",
+ "Was soll getestet werden?": "What should be tested?",
+ "z. B. Kundenportal, Microsoft 365, internes Netzwerk": "e.g. customer portal, Microsoft 365, internal network",
+ "Ihre Ansprechperson": "Your contact",
+ "Merkmal": "Feature"
 }

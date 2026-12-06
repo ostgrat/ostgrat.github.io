@@ -103,7 +103,7 @@ blocks:
   - question: What is the difference between red teaming and a pentest?
     answer: A pentest looks for as many vulnerabilities as possible within a fixed scope. Red teaming pursues a single objective along any path an attacker would take, and above all tests whether your detection and response work.
   - question: Who is red teaming worth it for?
-    answer: For companies that have the basics under control – regular pentests, monitoring or a SOC. If that is still missing, we recommend a [pentest](/pentest-red-teaming/#penetrationstests) first. It costs less and gets you further, faster.
+    answer: For companies that have the basics under control – regular pentests, monitoring or a SOC. If that is still missing, we recommend a [pentest](/pentest-red-teaming/#testrahmen) first. It costs less and gets you further, faster.
   - question: Does our IT know about the test?
     answer: No, only the White Team, usually two or three people from management. It can pause the test at any time and, in case of doubt, clarifies whether an alert is real or comes from us.
   - question: What is off limits?
