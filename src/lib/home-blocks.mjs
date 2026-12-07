@@ -183,7 +183,7 @@ const R = {
       <div class="rev-c">
         <h2 id="h-warum" class="rev-h">${esc(b.heading)}</h2>
         <div class="why-grid">
-      ${list(b.cards).map((k, i) => `<a class="why-card" href="${esc(k.link || '#kontakt')}">${(k.icon && S.ablauf[k.icon] ? S.ablauf[k.icon].replace('<svg ', '<svg class="why-ic" ') : '') || pick(S.warum, i)}<p class="lab">${esc(k.label)}</p><p>${inl(k.text, { inLink: true })}</p></a>`).join('\n      ')}
+      ${list(b.cards).map((k, i) => `${b.ohneLinks ? '<div class="why-card why-nl">' : `<a class="why-card" href="${esc(k.link || '#kontakt')}">`}${(k.icon && S.ablauf[k.icon] ? S.ablauf[k.icon].replace('<svg ', '<svg class="why-ic" ') : '') || pick(S.warum, i)}<p class="lab">${esc(k.label)}</p><p>${inl(k.text, { inLink: !b.ohneLinks })}</p>${b.ohneLinks ? '</div>' : '</a>'}`).join('\n      ')}
       <b hidden class="v" style="left:0"></b><b hidden class="v" style="left:33.333%"></b><b hidden class="v" style="left:66.666%"></b><b class="v" style="right:0"></b>
     </div>
         ${b.note ? `<p class="rev-note">${inl(b.note)}</p>` : ''}

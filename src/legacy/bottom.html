@@ -21,7 +21,7 @@
         </div>
         <form class="fo-nl fq-box" novalidate><label class="lab fo-h" for="fonl">Newsletter</label><p>Das Lagebild für den Mittelstand – einmal im Monat.</p>
           <div class="fo-nf"><input id="fonl" type="email" required placeholder="name@firma.at" autocomplete="email"><button type="submit" aria-label="Anmelden"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></button></div>
-          <small class="fo-ok" hidden>Danke – bitte bestätigen Sie die E-Mail in Ihrem Postfach.</small></form>
+          <small class="fo-ok" hidden>Danke! Ostgrat Security ist ein Beispielprojekt für Webdesign, umgesetzt von Sascha Ulreich. <a href="https://saschaulreich.at" target="_blank" rel="noopener">saschaulreich.at</a></small></form>
       </div>
     </div>
     <div class="fo-mark"><canvas aria-hidden="true"></canvas><span class="sr">Ostgrat</span></div>
@@ -2448,7 +2448,8 @@ if (document.getElementById('tick')) {   /* Block „Hero“ kann im CMS fehlen 
 
 <!-- Bottom-Bar: Notfall-Hotline + Kontakt (öffnet das Pop-up) -->
 <!-- Schwebende Buttons: links Notfall (passt sich dem Grund an), rechts Beratung (immer Gegenfarbe). Klappen nach 5 s oder beim Scrollen ein, Hover klappt wieder auf. -->
-<a class="fab fab-sos open" href="tel:+43732908700" aria-label="Notfall Hotline 24/7, +43 732 908 700"><i class="ct-dot" aria-hidden="true"></i><span class="fab-t"><span class="fab-in"><span class="fab-p">Notfall Hotline 24/7<span class="fab-num"><span><span class="fab-np">+43 732 908 700</span></span></span></span></span></span></a>
+<a class="fab fab-sos open" href="tel:+436502158620" aria-label="Notfall Hotline 24/7, 0650 21 58 620" aria-controls="demo" aria-expanded="false"><i class="ct-dot" aria-hidden="true"></i><span class="fab-t"><span class="fab-in"><span class="fab-p">Notfall Hotline 24/7<span class="fab-num"><span><span class="fab-np">0650 21 58 620</span></span></span></span></span></span></a>
+<aside class="demo" id="demo" aria-label="Hinweis" aria-hidden="true"><p class="lab"><span>Beispielprojekt</span><button class="demo-x" type="button" aria-label="Schließen"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg></button></p><p>Ostgrat Security gibt es nicht. Diese Website ist ein Beispielprojekt für Webdesign – Konzept, Design und Umsetzung von Sascha Ulreich.</p><a class="demo-a" href="https://saschaulreich.at" target="_blank" rel="noopener">saschaulreich.at<svg viewBox="0 0 256 256" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></a></aside>
 <button class="fab fab-cta open" type="button" data-ct aria-haspopup="dialog" aria-label="Beratung vereinbaren"><span class="fab-t"><span class="fab-in"><span class="fab-p">Beratung vereinbaren</span></span></span><svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M120-160v-640l760 320-760 320Zm60-93 544-227-544-230v168l242 62-242 60v167Zm0 0v-457 457Z"/></svg></button>
 <template id="ppMedia"><figure class="ct-media"><video disablepictureinpicture disableremoteplayback src="/img/kontakt.mp4" poster="/img/kontakt.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><canvas class="ct-ascii" aria-hidden="true"></canvas></figure></template>
 <div class="pp" id="pp" role="dialog" aria-modal="true" aria-labelledby="pp-h-kontakt" hidden>
@@ -2480,11 +2481,11 @@ if (document.getElementById('tick')) {   /* Block „Hero“ kann im CMS fehlen 
     const f = e.target.closest('.ct-form'); if (!f || f.dataset.busy) return; e.preventDefault();
     const n = (f.elements.name.value || '').trim().split(/\s+/)[0], btn = f.querySelector('.ct-send');
     f.dataset.busy = 1; [...f.elements].forEach(el => el.disabled = true); btn.querySelector('b span').textContent = 'Wird gesendet …';
-    setTimeout(() => f.innerHTML = `<div class="ct-hd"><h2>Danke${n ? ', ' + esc(n) : ''}.</h2><p class="ct-sub">Wir melden uns innerhalb eines Werktags. Bei einem akuten Vorfall rufen Sie bitte direkt die Notfall-Hotline an.</p></div>`, 700);
+    setTimeout(() => f.innerHTML = `<div class="ct-hd"><h2>Danke${n ? ', ' + esc(n) : ''}.</h2><p class="ct-sub demo-note">Diese Nachricht wurde nicht verschickt: Ostgrat Security ist ein Beispielprojekt für Webdesign, umgesetzt von Sascha Ulreich. <a href="https://saschaulreich.at" target="_blank" rel="noopener">saschaulreich.at</a></p></div>`, 700); setTimeout(() => window.ostDemo && window.ostDemo(true), 900);
   });
 
   /* Pop-up */
-  const others = () => [...document.body.children].filter(el => el !== pp && el.id !== 'cur' && el.tagName !== 'SCRIPT' && el.tagName !== 'STYLE');
+  const others = () => [...document.body.children].filter(el => el !== pp && el.id !== 'cur' && el.id !== 'demo' && el.tagName !== 'SCRIPT' && el.tagName !== 'STYLE');
   let last = null, tm = 0;
   function open(e, from) {
     if (!pp.hidden && pp.classList.contains('open')) return;
@@ -2713,6 +2714,20 @@ if (document.getElementById('tick')) {   /* Block „Hero“ kann im CMS fehlen 
 </script>
 
 <script>
+/* Hinweis „Beispielprojekt“: Notfall-Button öffnet und schließt ihn, Absenden eines Formulars öffnet ihn; Esc, X oder Klick daneben schließen */
+{
+  const d = document.getElementById('demo'), sos = document.querySelector('.fab-sos');
+  if (d) {
+    const set = on => { d.classList.toggle('on', on); d.setAttribute('aria-hidden', on ? 'false' : 'true'); if (sos) sos.setAttribute('aria-expanded', on ? 'true' : 'false'); };
+    window.ostDemo = on => set(on === undefined ? !d.classList.contains('on') : on);
+    if (sos) sos.addEventListener('click', e => { e.preventDefault(); window.ostDemo(); });
+    d.querySelector('.demo-x').addEventListener('click', () => set(false));
+    addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
+    document.addEventListener('pointerdown', e => { if (d.classList.contains('on') && !d.contains(e.target) && !(sos && sos.contains(e.target)) && !e.target.closest('form')) set(false); });
+  }
+}
+</script>
+<script>
 /* Schwebende Buttons: 5 s offen, dann nur Punkt bzw. Papierflieger; Scrollen klappt sofort ein; Hover/Fokus öffnet, danach wieder 5 s */
 {
   const fabs = [...document.querySelectorAll('.fab')], tm = new Map();
@@ -2872,7 +2887,7 @@ document.querySelectorAll('.sv-row').forEach(r=>r.addEventListener('click',e=>{i
 </script>
 
 <script>
-(()=>{const f=document.querySelector('.fo-nl');if(!f)return;f.addEventListener('submit',e=>{e.preventDefault();const i=f.querySelector('input');if(!i.checkValidity()){i.focus();i.reportValidity();return;}f.querySelector('.fo-nf').hidden=true;f.querySelector('.fo-ok').hidden=false;});})();
+(()=>{const f=document.querySelector('.fo-nl');if(!f)return;f.addEventListener('submit',e=>{e.preventDefault();const i=f.querySelector('input');if(!i.checkValidity()){i.focus();i.reportValidity();return;}f.querySelector('.fo-nf').hidden=true;f.querySelector('.fo-ok').hidden=false;window.ostDemo&&window.ostDemo(true);});})();
 </script>
 
 <script>

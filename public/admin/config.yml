@@ -959,6 +959,12 @@ collections:
               widget: string
               required: false
               default: '#kontakt'
+          - label: Karten ohne Link
+            name: ohneLinks
+            widget: boolean
+            default: false
+            required: false
+            hint: Karten sind dann reine Information, ohne Klick und Hover.
           - label: Zeile unter den Karten
             name: note
             i18n: true

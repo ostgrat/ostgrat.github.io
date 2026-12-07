@@ -52,14 +52,14 @@ blocks:
     label: No monitoring
     text: Unusual connections only get noticed once the line has stopped.
     link: /managed-soc/
-  note: 'Sound familiar? The [OT-Check](#ot-check) shows in two weeks which of these are in your plant.'
+  note: Sound familiar? The [OT-Check](#ot-check) shows in two weeks which of these are in your plant.
+  ohneLinks: true
 - type: nis2
   ansicht: /uploads/bloecke/start-nis2.jpg
   theme: hell
   bildSeite: rechts
   anchor: ot-check
-  heading: Where plants are vulnerable
-  headingAccent: and how we check.
+  heading: Where plants are vulnerable.
   text: 'Attackers rarely go straight for the controller. They come in through the office network, remote maintenance or a technician''s laptop and move on from there. Our OT engineers know controllers and control rooms from the inside: in the OT-Check, a passive sensor shows within two weeks which paths exist in your plant, without touching production.'
   steps:
   - title: Entry points
@@ -75,8 +75,8 @@ blocks:
   theme: hell
   bildSeite: links
   anchor: produktionssicherheit
-  heading: Production security
-  headingAccent: to IEC 62443.
+  heading: Production security to
+  headingAccent: IEC 62443.
   text: We protect controllers, HMIs and engineering stations, even when they cannot simply be updated – and monitor the production network via passive sensors.
   steps:
   - title: Hardening
@@ -104,7 +104,7 @@ blocks:
     title: Assessment
     text: We walk through your production, talk to maintenance and IT, and record every device and connection with a passive sensor.
   - icon: dokument
-    title: Master plan
+    title: Implementation plan
     text: 'The findings become a plan according to IEC 62443: zones, conduits and remote maintenance, each measure with its effort and impact on production.'
   - icon: gemeinsam
     title: Decision
@@ -144,6 +144,10 @@ blocks:
     answer: Yes. We coordinate changes with manufacturers and integrators so warranty and support remain intact.
   - question: What does IEC 62443 actually bring?
     answer: A recognised structure for zones, transitions and security levels. That helps with NIS2, customer audits and insurers.
+  - question: How long does the OT check take?
+    answer: 'About two weeks: one day on site, then the passive sensor runs along in the network. We go through the report together a week later.'
+  - question: What happens to plants that cannot be updated?
+    answer: 'We protect them from the outside: their own network zone, controlled conduits and monitoring. The plant stays as it is and still does not become a way in.'
 - type: insights
   ansicht: /uploads/bloecke/start-insights.jpg
   theme: dunkel

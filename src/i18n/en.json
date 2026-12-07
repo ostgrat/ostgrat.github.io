@@ -192,5 +192,11 @@
  "Was soll getestet werden?": "What should be tested?",
  "z. B. Kundenportal, Microsoft 365, internes Netzwerk": "e.g. customer portal, Microsoft 365, internal network",
  "Ihre Ansprechperson": "Your contact",
- "Merkmal": "Feature"
+ "Merkmal": "Feature",
+ "Beispielprojekt": "Sample project",
+ "Hinweis": "Note",
+ "Ostgrat Security gibt es nicht. Diese Website ist ein Beispielprojekt für Webdesign – Konzept, Design und Umsetzung von Sascha Ulreich.": "Ostgrat Security does not exist. This website is a sample web design project – concept, design and build by Sascha Ulreich.",
+ "Diese Nachricht wurde nicht verschickt: Ostgrat Security ist ein Beispielprojekt für Webdesign, umgesetzt von Sascha Ulreich.": "This message was not sent: Ostgrat Security is a sample web design project, built by Sascha Ulreich.",
+ "Danke! Ostgrat Security ist ein Beispielprojekt für Webdesign, umgesetzt von Sascha Ulreich.": "Thank you! Ostgrat Security is a sample web design project, built by Sascha Ulreich.",
+ "Notfall Hotline 24/7, 0650 21 58 620": "Emergency hotline 24/7, 0650 21 58 620"
 }

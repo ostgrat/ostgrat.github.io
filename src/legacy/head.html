@@ -8,6 +8,7 @@
 :where(body, body *:not(svg, svg *, button, input, select, textarea)){line-height:calc(var(--lhb) * var(--fl));letter-spacing:calc(var(--lsb,0em) + var(--ft))}
 :where(button, input, select, textarea){--ft:0em;--lsb:0em;letter-spacing:calc(var(--lsb) + var(--ft))}   /* Formularfelder: Laufweite nur, wenn eine Regel ihre Schrift setzt */
 
+:root{--h2:clamp(32px,3.4vw,46px);--h2s:clamp(30px,3.1vw,42px);}   /* zwei H2-Größen: H2 und H2 klein (Text & Bild) */
 :root{--p-dk:#0f0e12;--p-lt:#ebe9e4;--p-acc:#f0704f;--p-army:#4b5320;--p-inkd:#f1eee8;--p-inkl:#16151a;--p-mutd:#c2bfc6;--p-mutl:#4c4a52;--p-army2:#a4b26c;--p-cardfg:#f1eee8;}   /* Palette „Ostgrat“ (früher vom Farb-Editor gesetzt) */
 
 /* Erode (Fontshare) zum Testen im Studio */
@@ -326,7 +327,7 @@ main#inhalt{display:contents}   /* Landmark für Screenreader, ohne das Layout z
 .rcard canvas{position:absolute;left:0;top:calc(-1 * var(--iy,0px));width:100%;height:calc(100% + 2 * var(--iy,0px));display:block;opacity:0;will-change:filter,opacity}
 .rimg::after{content:"";position:absolute;inset:0;border:var(--sw) solid var(--line);pointer-events:none}
 .rcard img{width:100%;height:100%;object-fit:cover;display:block;border:var(--sw) solid var(--line)}
-h2{font-size:calc(clamp(32px,3.4vw,46px) * var(--fk));line-height:calc(1.12 * var(--fl));--lhb:1.12;letter-spacing:calc(-.01em + var(--ft));--lsb:-.01em;max-width:560px}
+h2{font-size:calc(var(--h2) * var(--fk));line-height:calc(1.12 * var(--fl));--lhb:1.12;letter-spacing:calc(-.01em + var(--ft));--lsb:-.01em;max-width:560px}
 
 @media(max-width:900px){
   nav{position:absolute;top:56px;right:0;left:0;flex-direction:column;background:color-mix(in srgb,var(--bg) 96%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:var(--sw) solid var(--line);display:none}
@@ -1710,7 +1711,7 @@ video{pointer-events:none}   /* dekorative Videos: keine Browser-Bedienelemente 
   .ti{padding-bottom:56px!important}
   /* Für Angreifer: Linie auch über der ersten und unter der letzten Karte */
   .rev .why-grid > .why-card:first-child::before{content:"";display:block!important;position:absolute;left:-16px;right:-16px;top:0;height:var(--sw);background:var(--p-dk,#0f0e12);z-index:2;transform:none}
-  .rev .why-grid > a.why-card:last-of-type::after{inset:auto -16px 0 -16px;height:var(--sw);border:0;background:var(--p-dk,#0f0e12);opacity:1;z-index:2}
+  .rev .why-grid > .why-card:last-of-type::after{inset:auto -16px 0 -16px;height:var(--sw);border:0;background:var(--p-dk,#0f0e12);opacity:1;z-index:2}
 }
 @media(max-width:900px){.sv .sv-row{cursor:default}}   /* Handy: nur der Pfeil ist der Link */
 
@@ -1917,7 +1918,7 @@ nav a.lang span.off{opacity:.28}
 @media(max-width:700px){.bl{padding-bottom:96px}}
 
 /* Text & Bild: Headline etwas kleiner als die übrigen Section-Headlines */
-.ti h2{font-size:calc(clamp(28px,2.9vw,40px) * var(--fk))}
+.ti h2{font-size:calc(var(--h2s) * var(--fk))}   /* H2 klein: Text & Bild */
 
 /* Text & Bild: Sprungmarken unter der Navbar, Variante Bild rechts (ti-r) */
 .ti{scroll-margin-top:56px}
@@ -1970,11 +1971,11 @@ nav a.lang span.off{opacity:.28}
   .ab-card{background:color-mix(in srgb,var(--p-dk,#0f0e12) 78%,transparent);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);box-shadow:none}
   /* Warum „Einfarbig“: Trennlinien in Linienfarbe und nur zwischen den Seitenlinien */
   .rev-flat .why-card + .why-card::before,.rev-flat .why-grid > .why-card:first-child::before{background:var(--ln)!important;left:0!important;right:0!important}
-  .rev-flat .why-grid > a.why-card:last-of-type::after{inset:auto 0 0 0!important;background:var(--ln)!important}
+  .rev-flat .why-grid > .why-card:last-of-type::after{inset:auto 0 0 0!important;background:var(--ln)!important}
   /* FAQ: Kontaktkasten randabfallend zwischen den Seitenlinien */
   .fq-box{max-width:none;align-self:stretch;margin-inline:calc(16px - var(--fqp,28px))}
   /* Text & Bild: Headline auf kleinen Bildschirmen größer */
-  .ti h2{font-size:calc(34px * var(--fk));max-width:18ch}
+  .ti h2{max-width:18ch}
 }
 
 /* Team, Variante „Bild oben“: Foto direkt unter der Navigation, Headline und Text darunter; Bild sitzt etwas höher (oben mehr angeschnitten) */
@@ -2095,4 +2096,22 @@ nav a.lang span.off{opacity:.28}
   .vg-t tr{background:linear-gradient(var(--line),var(--line)) 50% 0 / var(--sw) 100% no-repeat}   /* Spaltenlinie durchgehend, trifft oben und unten auf die Zeilenlinien */
   .vg-t tbody tr:last-child{border-bottom:var(--sw) solid var(--line)}
 }
+
+/* Warum, Karten ohne Link: reine Information, kein Hover */
+.why-nl{pointer-events:none;cursor:default}
+@media(max-width:900px){:root{--h2s:31px;}}   /* mobil: H2 klein = H2 */
+
+/* Hinweis „Beispielprojekt“: über dem Notfall-Button, gleicher Randabstand, Abstand zum Button = Abstand des Buttons zum unteren Rand */
+.demo{--e:max(var(--frame),12px);position:fixed;z-index:9500;left:var(--e);bottom:calc(var(--e) * 2 + 40px);width:min(360px,calc(100vw - 2 * var(--e)));box-sizing:border-box;padding:18px 20px 20px;background:var(--bg);color:var(--ink);border:var(--sw) solid var(--line);
+  opacity:0;translate:0 12px;filter:blur(6px);pointer-events:none;transition:opacity .3s,translate .45s cubic-bezier(.2,.7,.2,1),filter .35s}
+.demo.on{opacity:1;translate:0 0;filter:none;pointer-events:auto}
+.demo .lab{display:flex;justify-content:space-between;align-items:center;margin:0 0 12px;color:var(--acc-hi)}
+.demo p{margin:0 0 14px;color:var(--ink)}
+.demo-x{display:grid;place-items:center;width:28px;height:28px;margin:-6px -8px 0 0;padding:0;border:0;background:none;color:var(--mut);cursor:pointer}
+.demo-x svg{width:16px;height:16px;fill:currentColor}
+.demo-a{display:inline-flex;align-items:center;gap:8px;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.demo-a svg{width:14px;height:14px;fill:currentColor}
+.ct-form .demo-note a,.fo-ok a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:900px){.demo{left:auto;right:var(--e);bottom:calc(var(--e) * 2 + 88px)}}   /* mobil steht der Notfall-Button über „Beratung“ */
+@media(prefers-reduced-motion:reduce){.demo{transition:none}}
 </style>

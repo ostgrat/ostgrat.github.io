@@ -52,14 +52,14 @@ blocks:
     label: Keine Überwachung
     text: Ungewöhnliche Verbindungen fallen erst auf, wenn die Linie steht.
     link: /managed-soc/
-  note: 'Kommt Ihnen etwas bekannt vor? Der [OT-Check](#ot-check) zeigt in zwei Wochen, was davon in Ihrer Anlage steckt.'
+  note: Kommt Ihnen etwas bekannt vor? Der [OT-Check](#ot-check) zeigt in zwei Wochen, was davon in Ihrer Anlage steckt.
+  ohneLinks: true
 - type: nis2
   ansicht: /uploads/bloecke/start-nis2.jpg
   theme: hell
   bildSeite: rechts
   anchor: ot-check
-  heading: Wo Anlagen angreifbar sind
-  headingAccent: und wie wir es prüfen.
+  heading: Wo Anlagen angreifbar sind.
   text: 'Angreifer kommen selten direkt an die Steuerung. Sie kommen über das Büronetz, die Fernwartung oder den Laptop eines Technikers und bewegen sich von dort weiter. Unsere OT-Ingenieure kennen Steuerungen und Leitstände von innen: Im OT-Check zeigt ein passiver Sensor in zwei Wochen, welche Wege es in Ihrer Anlage gibt, ohne Eingriff in die Produktion.'
   steps:
   - title: Einfallstore
@@ -75,8 +75,8 @@ blocks:
   theme: hell
   bildSeite: links
   anchor: produktionssicherheit
-  heading: Produktionssicherheit
-  headingAccent: nach IEC 62443.
+  heading: Produktionssicherheit nach
+  headingAccent: IEC 62443.
   text: Wir schützen Steuerungen, Bedienpanels und Engineering-Stationen, auch wenn sie sich nicht einfach updaten lassen – und überwachen das Produktionsnetz über passive Sensoren.
   steps:
   - title: Härtung
@@ -104,7 +104,7 @@ blocks:
     title: Bestandsaufnahme
     text: Wir gehen durch Ihre Produktion, sprechen mit Instandhaltung und IT und erfassen mit einem passiven Sensor alle Geräte und Verbindungen.
   - icon: dokument
-    title: Masterplan
+    title: Umsetzungsplan
     text: 'Aus den Befunden entsteht ein Plan nach IEC 62443: Zonen, Übergänge und Fernwartung, jede Maßnahme mit Aufwand und Auswirkung auf die Produktion.'
   - icon: gemeinsam
     title: Entscheidung
@@ -144,6 +144,10 @@ blocks:
     answer: Ja. Wir stimmen Änderungen mit Herstellern und Integratoren ab, damit Gewährleistung und Support erhalten bleiben.
   - question: Was bringt IEC 62443 konkret?
     answer: Eine anerkannte Struktur für Zonen, Übergänge und Sicherheitsstufen. Das hilft bei NIS2, bei Kundenaudits und bei Versicherungen.
+  - question: Wie lange dauert der OT-Check?
+    answer: 'Rund zwei Wochen: ein Tag Rundgang vor Ort, danach läuft der passive Sensor im Netz mit. Den Bericht besprechen wir eine Woche später gemeinsam.'
+  - question: Was passiert mit Anlagen, die sich nicht updaten lassen?
+    answer: 'Die schützen wir von außen: eigene Netzzone, kontrollierte Übergänge und Überwachung. So bleibt die Anlage, wie sie ist, und wird trotzdem nicht zum Einfallstor.'
 - type: insights
   ansicht: /uploads/bloecke/start-insights.jpg
   theme: dunkel
