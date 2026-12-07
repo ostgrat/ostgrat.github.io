@@ -828,7 +828,7 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:calc(-1 * var(-
 .ti-steps li.rv-i{transition-delay:calc(var(--d,0s) + .2s)}
 /* FAQ */
 .fq{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(40px,6vw,120px);align-items:start;padding:clamp(160px,26vh,300px) var(--col) 0}
-.fq-l{position:sticky;top:120px}
+.fq-l{position:static}   /* FAQ zu kurz zum Mitscrollen */
 .fq-l h2{margin-bottom:36px}
 .fq-list{border-top:var(--sw) solid var(--line);interpolate-size:allow-keywords}
 .fq details{border-bottom:var(--sw) solid var(--line)}
@@ -1898,8 +1898,8 @@ nav a.lang span.off{opacity:.28}
 @media(max-width:600px){.ab-text{padding:56px 20px 40px}.ab-media{padding:40px 20px}.ab-ci{padding:20px 20px 24px}}
 
 /* FAQ direkt nach der Progress Section (Unterseiten): der große Abstand oben ist für die Startseite gedacht */
-.s2 + .fq{padding-top:clamp(96px,14vh,160px)}
-@media(max-width:900px){.s2 + .fq{padding-top:96px}}
+.s2 + .fq,.kc + .fq{padding-top:clamp(96px,17vh,160px)}   /* nach Kacheln/Progress: Abstand wie FAQ → Insights */
+@media(max-width:900px){.s2 + .fq,.kc + .fq{padding-top:96px}}
 
 /* Warum, Variante „Einfarbig“: kein Video, Hintergrund aus dem Theme, Karten mit Linie statt Glas */
 .rev-flat .rev-ln{background:var(--ln)}
@@ -2073,6 +2073,7 @@ nav a.lang span.off{opacity:.28}
 
 /* Warum, Karten ohne Link: reine Information, kein Hover */
 .why-nl{pointer-events:none;cursor:default}
+@media(min-width:901px){.rev .why-nl,.rev-flat[data-theme=hell] .why-nl{box-shadow:none!important}.rev .why-nl::after{display:none!important}}   /* ohne Link: keine Umrandung, nur gestaffeltes Einschweben */
 @media(max-width:900px){:root{--h2s:31px;}}   /* mobil: H2 klein = H2 */
 
 /* Hinweis „Beispielprojekt“: über dem Notfall-Button, gleicher Randabstand, Abstand zum Button = Abstand des Buttons zum unteren Rand */
@@ -2094,12 +2095,15 @@ nav a.lang span.off{opacity:.28}
 .st-hd{display:flex;justify-content:space-between;align-items:flex-end;gap:48px;margin-bottom:clamp(56px,9vh,96px)}
 .st-hd h2{max-width:16ch;margin:0}
 .st-lead{max-width:400px;margin:0;color:var(--mut)}
-.st-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);border-top:var(--sw) solid var(--line);margin:0 calc(-1 * var(--col));padding:0 0 0 var(--col)}
+.st-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);border-top:var(--sw) solid var(--line);margin:0 calc(-1 * var(--col));padding:0}
 .st-list{list-style:none;margin:0;padding:0;border-right:var(--sw) solid var(--line)}
-.st-card{display:flex;flex-direction:column;justify-content:center;min-height:72svh;padding:48px clamp(28px,4vw,72px) 48px 0;border-bottom:var(--sw) solid var(--line);opacity:.32;transition:opacity .5s}
+.st-card{display:flex;flex-direction:column;justify-content:center;min-height:50svh;padding:40px clamp(28px,4vw,72px) 40px var(--col);border-bottom:var(--sw) solid var(--line);opacity:.32;transition:opacity .5s}   /* Linien randabfallend bis zum Rahmen */
+.st-card > *{transform-origin:0 50%;transition:scale .7s cubic-bezier(.2,.7,.2,1)}
+.st-card.on > *{scale:1.04}   /* aktive Karte wächst leicht, ohne das Layout zu verschieben */
 .st-card.on{opacity:1}
 .st-card:last-child{border-bottom:0}
-.st-card .lab{margin:0 0 18px;color:var(--acc-hi)}
+.st-y{margin:0 0 16px}
+.st-y span{display:inline-block;padding:0 .3em;background:var(--ink);color:var(--bg);font:400 calc(24px * var(--fk))/calc(1.15 * var(--fl)) var(--fh),serif;--fk:1.08;--fl:.8;--ft:0em;--lhb:1.15;letter-spacing:calc(-.01em + var(--ft));--lsb:-.01em;}   /* wie die hinterlegten Überschriften der Progress Section */
 .st-card h3{margin:0 0 14px;max-width:16ch;font:400 calc(clamp(26px,2.4vw,34px) * var(--fk))/calc(1.08 * var(--fl)) var(--fh),serif;--fk:1.08;--fl:.8;--ft:0em;--lhb:1.08;letter-spacing:calc(-.025em + var(--ft));--lsb:-.025em;color:var(--ink)}
 .st-p{max-width:420px;margin:0;color:var(--mut)}
 .st-mimg{display:none}
@@ -2114,6 +2118,7 @@ nav a.lang span.off{opacity:.28}
   .st-list{border-right:0}
   .st-media{display:none}
   .st-card{min-height:0;opacity:1;padding:0 12px 40px;border-bottom:0}
+  .st-card.on > *{scale:1}
   .st-mimg{display:block;margin:0 -12px 22px;aspect-ratio:16/10;overflow:hidden;border-top:var(--sw) solid var(--line);border-bottom:var(--sw) solid var(--line)}
   .st-mimg img{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(1)}
 }

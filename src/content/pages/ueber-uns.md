@@ -3,32 +3,60 @@ title: Über uns
 seo:
   description: 65 Menschen in Linz, die Ihre Systeme kennen.
 blocks:
-- type: team
-  ansicht: /uploads/bloecke/start-team.jpg
-  theme: hell
-  heading: 65 Menschen in Linz, die Ihre Systeme kennen.
-  lead: Pentester, SOC-Analystinnen, OT-Ingenieure und Beraterinnen – keine Callcenter, keine Subunternehmer.
-  hint: Wer hinter Ostgrat steht und wem Sie im Ernstfall vertrauen.
-  image: /uploads/start/team-gruppe.jpg
-  imageAlt: Das Ostgrat-Team vor dem Büro in Linz
-  bildOben: true
-- type: nis2
-  ansicht: /uploads/bloecke/start-nis2.jpg
-  theme: hell
-  bildSeite: links
+- type: intro
+  ansicht: /uploads/bloecke/start-intro.jpg
+  theme: dunkel
+  heading: 65 Menschen in Linz,
+  subheading: die Ihre Systeme kennen.
+  ctaLabel: Beratung vereinbaren
+  ctaLink: '#kontakt'
+  poster: /uploads/start/team-gruppe.jpg
+  sideHeading: Keine Callcenter, keine Subunternehmer.
+  sideText: Pentester, SOC-Analystinnen, OT-Ingenieure und Beraterinnen arbeiten bei uns am selben Tisch. Wer Ihr System testet, kennt auch die Menschen, die es überwachen.
+  pointsLabel: Ostgrat in Zahlen
+  points:
+  - Seit 2012 in Linz
+  - 65 Mitarbeitende
+  - Eigenes SOC rund um die Uhr
+  - ISO/IEC 27001 zertifiziert
+  - 400+ Pentests pro Jahr
+- type: warum
+  ansicht: /uploads/bloecke/start-warum.jpg
+  theme: dunkel
   anchor: kultur
-  heading: Unsere Kultur.
-  headingAccent: Ehrlich, neugierig, verlässlich.
-  text: Wir sind 65 Leute in Linz, keine anonyme Hotline. Bei uns arbeiten Angreifer und Verteidiger am selben Tisch, teilen, was sie finden, und sagen offen, wenn etwas nicht passt – auch dem Kunden.
+  ohneLinks: true
+  heading: 'Unsere Kultur: direkt, offen, verlässlich.'
+  cards:
+  - icon: gemeinsam
+    label: Direkt
+    text: Wer Ihr System testet, spricht auch mit Ihnen. Kurze Wege, keine Ticket-Kaskaden, keine Übergaben an Unbekannte.
+  - icon: suche
+    label: Offen
+    text: Wir sagen, was wir finden – auch wenn es unbequem ist. Und wir sprechen eigene Fehler genauso an wie Ihre.
+  - icon: schutz
+    label: Verlässlich
+    text: Zusagen halten wir, auch nachts. 10 % unserer Zeit gehören Forschung und Weiterbildung, damit das so bleibt.
+- type: redteam
+  ansicht: /uploads/bloecke/start-redteam.jpg
+  theme: hell
+  heading: Was wir aufbauen,
+  headingAccent: greifen wir selbst an.
+  text: 'So arbeiten wir: Jede Maßnahme durchläuft drei Schritte. Wir setzen sie um, unser eigenes Red Team versucht sie zu knacken, und erst dann geht sie live – rund um die Uhr überwacht von unserem SOC in Linz.'
+  ctaLabel: Fallstudien ansehen
+  ctaLink: /blog/
   steps:
-  - title: Offen
-    text: Fehler sprechen wir an, auch unsere eigenen.
-  - title: Lernen
-    text: 10 % der Arbeitszeit für Forschung und Weiterbildung.
-  - title: Nah
-    text: Ihr Team kennt Ihre Ansprechpersonen beim Namen.
-  image: /img/team.jpg
-  imageAlt: Das Ostgrat-Team im Büro in Linz
+  - title: Aufbauen
+    text: Wir sichern Netzwerk, Arbeitsplätze und Anlagen ab – ohne dass der Betrieb stillsteht. Segmentierung, Härtung und Backups setzen wir in Wartungsfenstern um, die zu Ihrer Produktion passen.
+    image: /uploads/start/aufbauen.jpg
+    imageAlt: Serverschränke mit Verkabelung im Halbdunkel
+  - title: Angreifen
+    text: Unser Red Team greift an wie echte Angreifer – über Netz, Cloud, Phishing oder direkt an der Anlage. Jede Lücke schließen wir sofort und testen nach.
+    image: /uploads/start/angreifen.jpg
+    imageAlt: Herabfallende Code-Zeichen auf einem Bildschirm
+  - title: Überwachen
+    text: Unser SOC in Linz erkennt Verdächtiges sofort und reagiert – auch nachts und am Wochenende. Im Ernstfall sind wir in unter 15 Minuten dran.
+    image: /uploads/start/ueberwachen.jpg
+    imageAlt: Leuchtende Glasfaserenden vor dunklem Hintergrund
 - type: story
   ansicht: /uploads/bloecke/start-story.jpg
   theme: hell
@@ -66,42 +94,21 @@ blocks:
   ansicht: /uploads/bloecke/start-nis2.jpg
   theme: hell
   bildSeite: rechts
-  anchor: loesungen
-  heading: Unsere Lösungen.
-  headingAccent: Aus einer Hand.
-  text: Wir bauen Schutz auf, greifen ihn selbst an und überwachen ihn rund um die Uhr. Weil alles aus einem Team kommt, gehen keine Informationen zwischen Dienstleistern verloren.
+  anchor: karriere
+  heading: Bei uns arbeiten.
+  headingAccent: Und daran wachsen.
+  text: Wir suchen Menschen, die verstehen wollen, wie Angriffe funktionieren – und die sie lieber verhindern als dokumentieren.
   steps:
-  - title: Managed SOC
-    text: Überwachung von IT, OT und Cloud.
-  - title: Pentest & Red Teaming
-    text: Angriffe, bevor es andere tun.
-  - title: NIS2 & ISO 27001
-    text: vom Check bis zum Audit.
-  image: /uploads/start/aufbauen.jpg
-  imageAlt: Serverschränke mit Verkabelung im Halbdunkel
-  ctaLabel: Alle Leistungen
-  ctaLink: /leistungen/
-- type: redteam
-  ansicht: /uploads/bloecke/start-redteam.jpg
-  theme: hell
-  heading: Was wir aufbauen,
-  headingAccent: greifen wir selbst an.
-  text: 'So arbeiten wir: Jede Maßnahme durchläuft drei Schritte. Wir setzen sie um, unser eigenes Red Team versucht sie zu knacken, und erst dann geht sie live – rund um die Uhr überwacht von unserem SOC in Linz.'
-  ctaLabel: Fallstudien ansehen
-  ctaLink: /blog/
-  steps:
-  - title: Aufbauen
-    text: Wir sichern Netzwerk, Arbeitsplätze und Anlagen ab – ohne dass der Betrieb stillsteht. Segmentierung, Härtung und Backups setzen wir in Wartungsfenstern um, die zu Ihrer Produktion passen.
-    image: /uploads/start/aufbauen.jpg
-    imageAlt: Serverschränke mit Verkabelung im Halbdunkel
-  - title: Angreifen
-    text: Unser Red Team greift an wie echte Angreifer – über Netz, Cloud, Phishing oder direkt an der Anlage. Jede Lücke schließen wir sofort und testen nach.
-    image: /uploads/start/angreifen.jpg
-    imageAlt: Herabfallende Code-Zeichen auf einem Bildschirm
-  - title: Überwachen
-    text: Unser SOC in Linz erkennt Verdächtiges sofort und reagiert – auch nachts und am Wochenende. Im Ernstfall sind wir in unter 15 Minuten dran.
-    image: /uploads/start/ueberwachen.jpg
-    imageAlt: Leuchtende Glasfaserenden vor dunklem Hintergrund
+  - title: Lernen
+    text: 10 % der Arbeitszeit für Forschung und Zertifizierungen.
+  - title: Verantwortung
+    text: eigene Kunden ab dem ersten Jahr.
+  - title: Team
+    text: Angriff und Verteidigung am selben Tisch.
+  image: /img/team.jpg
+  imageAlt: Das Ostgrat-Team im Büro in Linz
+  ctaLabel: Offene Stellen
+  ctaLink: /karriere/#stellen
 - type: kontakt
   ansicht: /uploads/bloecke/start-kontakt.jpg
   theme: dunkel
