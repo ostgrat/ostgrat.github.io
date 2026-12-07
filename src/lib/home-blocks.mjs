@@ -169,7 +169,7 @@ const R = {
       ${list(b.logos).length ? `<ul class="why-logos ab-logos" aria-label="Zertifizierungen">${list(b.logos).map((l) => `<li><img src="${img(l.image, c.asset)}" alt="${esc(l.alt)}" style="height:${Number(l.height) || 32}px" loading="lazy"></li>`).join('')}</ul>` : ''}
     </div>
     <div class="ab-media">
-      <div class="ab-bg" aria-hidden="true"><video disablepictureinpicture disableremoteplayback src="/img/verlauf.mp4" data-poster="/img/verlauf.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="ab-bg" aria-hidden="true"><video disablepictureinpicture disableremoteplayback src="/img/verlauf-farbe.mp4" data-poster="/img/verlauf-farbe.jpg" muted loop playsinline preload="none"></video></div>
       <ol class="ab-list" style="--n:${list(b.steps).length || 3}">
         ${list(b.steps).map((s, i) => `<li class="ab-card" style="--i:${i}"><div class="ab-ci">${b.zaehlung === 'nummern' ? `<span class="ab-no">${i + 1}</span>` : `<span class="ab-ic">${S.ablauf[s.icon] || S.ablauf[['suche', 'liste', 'schutz', 'ueberwachen'][i % 4]]}</span>`}<h3>${esc(s.title)}</h3><p>${inl(s.text)}</p></div></li>`).join('\n        ')}
       </ol>
@@ -178,7 +178,7 @@ const R = {
 
   warum: (b, c) => `<section class="rev${b.variante === 'einfarbig' ? ' rev-flat' : ''}${list(b.cards).length > 3 ? ' rev-many' : ''}" id="${esc(b.anchor || 'warum')}" aria-labelledby="h-warum">
     <div class="rev-in">
-      ${b.variante === 'einfarbig' ? '' : `<div class="rev-bg" aria-hidden="true"><video disablepictureinpicture disableremoteplayback src="/img/verlauf.mp4" data-poster="/img/verlauf.jpg" muted loop playsinline preload="none"></video></div>`}
+      ${b.variante === 'einfarbig' ? '' : `<div class="rev-bg" aria-hidden="true"><video disablepictureinpicture disableremoteplayback src="/img/verlauf-farbe.mp4" data-poster="/img/verlauf-farbe.jpg" muted loop playsinline preload="none"></video></div>`}
       <i class="rev-ln h t" aria-hidden="true"></i><i class="rev-ln h b" aria-hidden="true"></i><i class="rev-ln v l" aria-hidden="true"></i><i class="rev-ln v r" aria-hidden="true"></i>
       <div class="rev-c">
         <h2 id="h-warum" class="rev-h">${esc(b.heading)}</h2>
@@ -275,7 +275,7 @@ const R = {
         </ul>
       </div>
       <div class="ct-r">
-        <div class="ct-bgv" aria-hidden="true"><video disablepictureinpicture disableremoteplayback src="/img/verlauf.mp4" data-poster="/img/verlauf.jpg" muted loop playsinline preload="none"></video>
+        <div class="ct-bgv" aria-hidden="true"><video disablepictureinpicture disableremoteplayback src="/img/verlauf-farbe.mp4" data-poster="/img/verlauf-farbe.jpg" muted loop playsinline preload="none"></video>
           ${S.kontakt[0]}</div>
         <form class="ct-form" aria-live="polite" data-v="A">
           <div class="ct-row">

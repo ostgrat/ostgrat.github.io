@@ -2554,16 +2554,10 @@ if (document.getElementById('tick')) {   /* Block „Hero“ kann im CMS fehlen 
 </script>
 
 <script>
-/* Kontakt-Verlauf: Farben aus dem Studio (Dunkel → Zweitfarbe → Akzent → aufgehellter Akzent); Video läuft nur im Bild */
+/* Kontakt-Verlauf: Farben sind ins Video eingebacken (verlauf-farbe.mp4); Video läuft nur im Bild */
 {
-  const f = document.querySelector('#ctGm .gm'), v = document.querySelector('.ct-bgv video');
-  if (f && v) {
-    const hx = h => { h = h.trim(); return /^#[0-9a-f]{6}$/i.test(h) ? h.slice(1).match(/../g).map(x => parseInt(x, 16) / 255) : null; };
-    const paint = () => { const cs = getComputedStyle(document.documentElement), g = k => hx(cs.getPropertyValue('--p-' + k));
-      const dk = g('dk') || [15, 14, 18].map(x => x / 255), ar = g('army') || [75, 83, 32].map(x => x / 255), ac = g('acc') || [240, 112, 79].map(x => x / 255), lt = g('lt') || [235, 233, 228].map(x => x / 255);
-      const hi = ac.map((x, i) => x + (lt[i] - x) * .55), stops = [dk, ar, ac, hi];
-      ['feFuncR', 'feFuncG', 'feFuncB'].forEach((n, i) => f.querySelector(n).setAttribute('tableValues', stops.map(c => c[i].toFixed(3)).join(' '))); };
-    paint(); addEventListener('ostpal', () => requestAnimationFrame(paint));
+  const v = document.querySelector('.ct-bgv video');
+  if (v) {
     const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
     new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !RM) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause(); }), {rootMargin: '200px'}).observe(v);
   }
