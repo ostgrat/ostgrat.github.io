@@ -252,17 +252,16 @@ const R = {
   </section>`,
 
   /* Story: links Karten zum Durchscrollen, rechts kleben die Bilder und wechseln mit der aktiven Karte */
-  /* Story: Desktop klebt der ganze Bereich; die aktive Karte wächst in die Höhe, rechts wechselt das Bild per Pixel-Welle vor dem Verlauf */
-  story: (b, c, bi = 0) => { const st = list(b.steps); return `<section class="st" id="${esc(b.anchor || 'geschichte')}" aria-labelledby="h-st-${bi}" style="--n:${st.length}">
+  /* Story: Karten scrollen normal durch; die Karte auf mittlerer Höhe wächst etwas, rechts klebt das Bild und wechselt per Pixel-Welle */
+  story: (b, c, bi = 0) => { const st = list(b.steps); return `<section class="st" id="${esc(b.anchor || 'geschichte')}" aria-labelledby="h-st-${bi}">
     <div class="st-hd"><h2 id="h-st-${bi}">${esc(b.heading)}${b.headingAccent ? ` <em class="red">${esc(b.headingAccent)}</em>` : ''}</h2>${b.text ? `<p class="st-lead">${inl(b.text)}</p>` : ''}</div>
-    <div class="st-grid"><div class="st-pin">
-      <div class="st-col"><ol class="st-list">${st.map((m, i) => `<li class="st-card${i ? '' : ' on'}" data-n="${i}"><figure class="st-mimg"><img src="${img(m.image, c.asset)}" alt="${esc(m.imageAlt)}" loading="lazy"></figure><p class="st-y"><span>${esc(m.label)}</span></p><h3>${esc(m.title)}</h3><div class="st-x"><div><p class="st-p">${inl(m.text)}</p></div></div></li>`).join('')}</ol></div>
-      <div class="st-media" aria-hidden="true">
-        <div class="st-bg"><video disablepictureinpicture disableremoteplayback src="/img/verlauf-farbe.mp4" data-poster="/img/verlauf-farbe.jpg" muted loop playsinline preload="none"></video></div>
+    <div class="st-grid">
+      <ol class="st-list">${st.map((m, i) => `<li class="st-card${i ? '' : ' on'}" data-n="${i}"><figure class="st-mimg"><img src="${img(m.image, c.asset)}" alt="${esc(m.imageAlt)}" loading="lazy"></figure><p class="st-y"><span class="st-yb">${esc(m.label)}</span></p><h3>${esc(m.title)}</h3><p class="st-p">${inl(m.text)}</p></li>`).join('')}</ol>
+      <div class="st-media" aria-hidden="true"><div class="st-frame">
         <i class="st-ln h t"></i><i class="st-ln h b"></i><i class="st-ln v l"></i><i class="st-ln v r"></i>
         <canvas class="st-cv" data-srcs="${esc(JSON.stringify(st.map((m) => img(m.image, c.asset))))}"></canvas>
-      </div>
-    </div></div>
+      </div></div>
+    </div>
   </section>`; },
 
   /* Liste mit Filter (z. B. offene Stellen): zwei Spalten, Zeilenlinien bis zum Rahmen, Filter nach Kategorie */

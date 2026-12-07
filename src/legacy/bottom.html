@@ -21,7 +21,7 @@
         </div>
         <form class="fo-nl fq-box" novalidate><label class="lab fo-h" for="fonl">Newsletter</label><p>Das Lagebild für den Mittelstand – einmal im Monat.</p>
           <div class="fo-nf"><input id="fonl" type="email" required placeholder="name@firma.at" autocomplete="email"><button type="submit" aria-label="Anmelden"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></button></div>
-          <small class="fo-ok" hidden>Danke! Ostgrat Security ist ein Beispielprojekt für Webdesign, umgesetzt von Sascha Ulreich. <a href="https://saschaulreich.at" target="_blank" rel="noopener">saschaulreich.at</a></small></form>
+          <small class="fo-ok" hidden>Danke! Verschickt wurde nichts – Ostgrat ist ein fiktives Projekt, bei dem ich mich mit Logo & Webdesign ausgetobt habe. Unverkennbares Marken- & Webdesign gibt es bei mir: <a href="https://saschaulreich.at" target="_blank" rel="noopener">saschaulreich.at</a></small></form>
       </div>
     </div>
     <div class="fo-mark"><canvas aria-hidden="true"></canvas><span class="sr">Ostgrat</span></div>
@@ -1012,12 +1012,11 @@ document.querySelectorAll('.jb').forEach(sec => {
   }
 }
 
-/* ---------- Story: Bereich klebt; aktive Karte nach Scrollfortschritt, sie wächst, die Liste gleitet so, dass sie sichtbar bleibt; Bild wechselt per Pixel-Welle ---------- */
+/* ---------- Story: aktiv ist die Karte auf mittlerer Bildschirmhöhe (sie wächst etwas); rechts wechselt das Bild per Pixel-Welle ---------- */
 {
   document.querySelectorAll('.st').forEach(sec => {
-    const cards = [...sec.querySelectorAll('.st-card')], grid = sec.querySelector('.st-grid'), col = sec.querySelector('.st-col'), ol = sec.querySelector('.st-list'), cv = sec.querySelector('.st-cv');
-    if (!cards.length || !grid || !col || !ol) return;
-    const desk = () => innerWidth > 900, RMs = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const cards = [...sec.querySelectorAll('.st-card')], cv = sec.querySelector('.st-cv');
+    if (!cards.length) return;
     let srcs = []; try { srcs = JSON.parse(cv && cv.dataset.srcs || '[]'); } catch (_) {}
     const sw = cv && srcs.length ? pixSwap(cv, srcs) : null;
     if (sw) {
@@ -1025,22 +1024,9 @@ document.querySelectorAll('.jb').forEach(sec => {
       cv.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const r = cv.getBoundingClientRect(); sw.hover(e.clientX - r.left, e.clientY - r.top); });
       cv.addEventListener('pointerleave', () => sw.hover(null));
     }
-    let cur = -1, ty = 0, raf = 0, until = 0;
-    /* Ziel: aktive Karte mittig, aber die Liste nie über ihre Enden hinaus schieben */
-    const target = () => { const c = cards[cur]; if (!c || !desk()) return 0; const H = col.clientHeight, L = ol.offsetHeight;
-      return Math.max(Math.min(0, H - L), Math.min(Math.max(0, H - L), H / 2 - (c.offsetTop + c.offsetHeight / 2))); };   /* kurze Liste: wandert mit nach unten, lange: nach oben */
-    const glide = () => { raf = 0; const tg = target(); ty = RMs ? tg : ty + (tg - ty) * .12; if (Math.abs(tg - ty) < .3) ty = tg;
-      ol.style.transform = desk() ? `translate3d(0,${ty.toFixed(1)}px,0)` : '';
-      if (ty !== tg || performance.now() < until) raf = requestAnimationFrame(glide); };
-    const kick = ms => { until = Math.max(until, performance.now() + ms); if (!raf) raf = requestAnimationFrame(glide); };
-    const go = i => { if (i === cur) return; cur = i; cards.forEach((c, k) => c.classList.toggle('on', k === i)); if (sw) sw.go(i); kick(900); };
-    const pick = () => { if (!desk()) return; const r = grid.getBoundingClientRect(); if (r.bottom < -200 || r.top > innerHeight + 200) return;
-      const span = Math.max(1, r.height - (innerHeight - 56)), p = Math.min(.999, Math.max(0, (56 - r.top) / span)); go(Math.floor(p * cards.length)); };
-    (window.onScrollFrame || (f => addEventListener('scroll', f, {passive: true})))(pick);
-    addEventListener('resize', () => { pick(); kick(300); });
-    go(0); pick(); ty = target(); ol.style.transform = desk() ? `translate3d(0,${ty}px,0)` : '';
-    const v = sec.querySelector('.st-bg video');
-    if (v && !RMs) new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && desk()) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause(); }), {rootMargin: '200px'}).observe(v);
+    const go = i => { cards.forEach((c, k) => c.classList.toggle('on', k === i)); if (sw) sw.go(i); };
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) go(+e.target.dataset.n); }), {rootMargin: '-50% 0px -50% 0px'});
+    cards.forEach(c => io.observe(c));
   });
 }
 
@@ -2427,7 +2413,7 @@ if (document.getElementById('tick')) {   /* Block „Hero“ kann im CMS fehlen 
 <!-- Bottom-Bar: Notfall-Hotline + Kontakt (öffnet das Pop-up) -->
 <!-- Schwebende Buttons: links Notfall (passt sich dem Grund an), rechts Beratung (immer Gegenfarbe). Klappen nach 5 s oder beim Scrollen ein, Hover klappt wieder auf. -->
 <a class="fab fab-sos open" href="tel:+436502158620" aria-label="Notfall Hotline 24/7, 0650 21 58 620" aria-controls="demo" aria-expanded="false"><i class="ct-dot" aria-hidden="true"></i><span class="fab-t"><span class="fab-in"><span class="fab-p">Notfall Hotline 24/7<span class="fab-num"><span><span class="fab-np">0650 21 58 620</span></span></span></span></span></span></a>
-<aside class="demo" id="demo" aria-label="Hinweis" aria-hidden="true"><p class="lab"><span>Beispielprojekt</span><button class="demo-x" type="button" aria-label="Schließen"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg></button></p><p>Ostgrat Security gibt es nicht. Diese Website ist ein Beispielprojekt für Webdesign – Konzept, Design und Umsetzung von Sascha Ulreich.</p><a class="demo-a" href="https://saschaulreich.at" target="_blank" rel="noopener">saschaulreich.at<svg viewBox="0 0 256 256" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></a></aside>
+<aside class="demo" id="demo" aria-label="Hinweis" aria-hidden="true"><p class="lab"><span>Beispielprojekt</span><button class="demo-x" type="button" aria-label="Schließen"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg></button></p><p>Ostgrat ist ein fiktives Projekt, bei dem ich mich mit Logo & Webdesign ausgetobt habe. Danke fürs Ansehen! :)</p><p>Wenn du nach einem unverkennbaren Marken- & Webdesign suchst, schau mal bei mir vorbei:</p><a class="demo-a" href="https://saschaulreich.at" target="_blank" rel="noopener">saschaulreich.at<svg viewBox="0 0 256 256" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></a></aside>
 <button class="fab fab-cta open" type="button" data-ct aria-haspopup="dialog" aria-label="Beratung vereinbaren"><span class="fab-t"><span class="fab-in"><span class="fab-p">Beratung vereinbaren</span></span></span><svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M120-160v-640l760 320-760 320Zm60-93 544-227-544-230v168l242 62-242 60v167Zm0 0v-457 457Z"/></svg></button>
 <template id="ppMedia"><figure class="ct-media"><video disablepictureinpicture disableremoteplayback src="/img/kontakt.mp4" poster="/img/kontakt.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><canvas class="ct-ascii" aria-hidden="true"></canvas></figure></template>
 <div class="pp" id="pp" role="dialog" aria-modal="true" aria-labelledby="pp-h-kontakt" hidden>
@@ -2459,7 +2445,7 @@ if (document.getElementById('tick')) {   /* Block „Hero“ kann im CMS fehlen 
     const f = e.target.closest('.ct-form'); if (!f || f.dataset.busy) return; e.preventDefault();
     const n = (f.elements.name.value || '').trim().split(/\s+/)[0], btn = f.querySelector('.ct-send');
     f.dataset.busy = 1; [...f.elements].forEach(el => el.disabled = true); btn.querySelector('b span').textContent = 'Wird gesendet …';
-    setTimeout(() => f.innerHTML = `<div class="ct-hd"><h2>Danke${n ? ', ' + esc(n) : ''}.</h2><p class="ct-sub demo-note">Diese Nachricht wurde nicht verschickt: Ostgrat Security ist ein Beispielprojekt für Webdesign, umgesetzt von Sascha Ulreich. <a href="https://saschaulreich.at" target="_blank" rel="noopener">saschaulreich.at</a></p></div>`, 700); setTimeout(() => window.ostDemo && window.ostDemo(true), 900);
+    setTimeout(() => f.innerHTML = `<div class="ct-hd"><h2>Danke${n ? ', ' + esc(n) : ''}.</h2><p class="ct-sub demo-note">Diese Nachricht wurde nicht verschickt. Ostgrat ist ein fiktives Projekt, bei dem ich mich mit Logo & Webdesign ausgetobt habe. Danke fürs Ansehen! Unverkennbares Marken- & Webdesign gibt es bei mir: <a href="https://saschaulreich.at" target="_blank" rel="noopener">saschaulreich.at</a></p></div>`, 700); setTimeout(() => window.ostDemo && window.ostDemo(true), 900);
   });
 
   /* Pop-up */
