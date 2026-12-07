@@ -21,9 +21,11 @@ blocks:
   - Own SOC around the clock
   - ISO/IEC 27001 certified
   - 400+ pentests a year
+  teamEffekt: true
+  posterAlt: The Ostgrat team in front of the Linz office
 - type: warum
   ansicht: /uploads/bloecke/start-warum.jpg
-  theme: dunkel
+  theme: hell
   anchor: kultur
   ohneLinks: true
   heading: 'Our culture: direct, open, reliable.'
@@ -37,6 +39,7 @@ blocks:
   - icon: schutz
     label: Reliable
     text: We keep our promises, at night too. 10 % of our time goes to research and training so that it stays that way.
+  variante: einfarbig
 - type: redteam
   ansicht: /uploads/bloecke/start-redteam.jpg
   theme: hell

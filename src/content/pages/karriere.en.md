@@ -11,48 +11,107 @@ blocks:
   subheading: at the same table.
   ctaLabel: Open positions
   ctaLink: '#stellen'
-  poster: /img/team.jpg
   sideHeading: Here we learn from each other.
   sideText: Pentesters show the SOC how they attack. The SOC shows the pentesters what stands out. That way everyone gets better every year.
-  pointsLabel: What we offer
+  pointsLabel: At a glance
   points:
-  - 10 % of working time for research
-  - Certifications paid, including study time
-  - Training budget € 3,000 a year
-  - Hybrid, office in Linz
-  - On-call only with compensation
+  - 8 open positions
+  - 65 colleagues in Linz
+  - Salary in every job ad
+  - Reply within one week
+  - Linz, hybrid or on site with clients
+  video: /uploads/start/sv-pentest.mp4
+  poster: /uploads/start/sv-pentest.jpg
 - type: warum
   ansicht: /uploads/bloecke/start-warum.jpg
   theme: hell
   variante: einfarbig
+  anchor: vorteile
+  ohneLinks: true
+  heading: Why it is good to work here.
+  cards:
+  - icon: suche
+    label: 10 % research
+    text: Half a day every week for your own projects, tools and vulnerability research. Results may go to conferences.
+  - icon: zertifikat
+    label: Certifications paid
+    text: 'OSCP, GIAC, ISA/IEC 62443: we pay course, exam and study time. Plus € 3,000 for training every year.'
+  - icon: gemeinsam
+    label: Attack meets defence
+    text: Red team and SOC sit at the same table. Attackers learn what gets noticed – and vice versa.
+  - icon: alarm
+    label: Fair on-call
+    text: On-call only in rotation and always compensated in time or money. After a night-time incident the next day is off.
+  - icon: zugang
+    label: Hybrid and flexible
+    text: Office in Linz, work from home where it fits. Core hours 10 to 3, the rest is up to you.
+  - icon: werkzeug
+    label: Our own lab
+    text: Industrial controllers, network hardware and a test network to play with – no ticket needed.
+- type: liste
+  ansicht: /uploads/bloecke/start-liste.jpg
+  theme: hell
   anchor: stellen
   heading: Open positions.
-  cards:
-  - icon: ziel
-    label: Penetration tester
-    text: Linz or hybrid · full time · from € 4,200 gross/month
-    link: '#kontakt'
-  - icon: ueberwachen
-    label: SOC analyst
-    text: Linz · full time, shift model · from € 3,900 gross/month
-    link: '#kontakt'
-  - icon: netzwerk
-    label: OT security engineer
-    text: Linz and on site with clients · from € 4,400 gross/month
-    link: '#kontakt'
-  - icon: alarm
-    label: Incident responder
-    text: Linz or hybrid · full time · from € 4,600 gross/month
-    link: '#kontakt'
-  - icon: dokument
-    label: NIS2 & ISO 27001 consultant
-    text: Linz or Vienna · full or part time · from € 4,000 gross/month
-    link: '#kontakt'
-  - icon: gemeinsam
-    label: Open application
+  text: All salaries are minimums under the collective agreement; we pay more depending on experience.
+  alleLabel: All
+  items:
+  - kategorie: Offensive security
+    icon: ziel
+    title: Penetration tester
+    text: Web, network and Active Directory for clients in industry and mid-sized business. From € 4,200 gross per month.
+    ort: Linz or hybrid
+    art: Full time
+    link: ''
+  - kategorie: Offensive security
+    icon: phishing
+    title: Red team operator
+    text: Plan and run realistic attacks, from phishing to physical access. From € 4,800 gross per month.
+    ort: Linz
+    art: Full time
+    link: ''
+  - kategorie: Defensive security
+    icon: ueberwachen
+    title: SOC analyst
+    text: Assess alerts from IT, OT and cloud and spot attacks early. From € 3,900 gross per month.
+    ort: Linz
+    art: Shift model
+    link: ''
+  - kategorie: Defensive security
+    icon: einstellen
+    title: Detection engineer
+    text: Write and test detection rules and sharpen them with the red team. From € 4,500 gross per month.
+    ort: Linz or hybrid
+    art: Full time
+    link: ''
+  - kategorie: Defensive security
+    icon: alarm
+    title: Incident responder
+    text: 'On site when it matters: contain, secure evidence, restore operations. From € 4,600 gross per month.'
+    ort: Linz or hybrid
+    art: Full time
+    link: ''
+  - kategorie: OT security
+    icon: netzwerk
+    title: OT security engineer
+    text: Map, segment and secure production networks to IEC 62443. From € 4,400 gross per month.
+    ort: Linz and on site
+    art: Full time
+    link: ''
+  - kategorie: Consulting
+    icon: dokument
+    title: NIS2 & ISO 27001 consultant
+    text: Guide companies through NIS2 and ISO 27001, from gap check to audit. From € 4,000 gross per month.
+    ort: Linz or Vienna
+    art: Full or part time
+    link: ''
+  - kategorie: Open application
+    icon: gemeinsam
+    title: Open application
     text: Nothing that fits? Tell us what you want to work on.
-    link: '#kontakt'
-  note: All salaries are minimum salaries under the collective agreement, plus more depending on experience.
+    ort: Linz or hybrid
+    art: Full or part time
+    link: ''
 - type: ablauf
   ansicht: /uploads/bloecke/start-ablauf.jpg
   theme: hell

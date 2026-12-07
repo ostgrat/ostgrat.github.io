@@ -11,48 +11,107 @@ blocks:
   subheading: am selben Tisch.
   ctaLabel: Offene Stellen
   ctaLink: '#stellen'
-  poster: /img/team.jpg
   sideHeading: Bei uns lernt man voneinander.
   sideText: Pentester zeigen dem SOC, wie sie angreifen. Das SOC zeigt den Pentestern, was auffällt. So werden alle jedes Jahr besser.
-  pointsLabel: Was wir bieten
+  pointsLabel: Auf einen Blick
   points:
-  - 10 % der Arbeitszeit für Forschung
-  - Zertifizierungen bezahlt, samt Lernzeit
-  - Weiterbildungsbudget € 3.000 pro Jahr
-  - Hybrid, Büro in Linz
-  - Rufbereitschaft nur mit Ausgleich
+  - 8 offene Stellen
+  - 65 Kolleginnen und Kollegen in Linz
+  - Gehalt steht in jeder Ausschreibung
+  - Antwort innerhalb einer Woche
+  - Linz, hybrid oder vor Ort beim Kunden
+  video: /uploads/start/sv-pentest.mp4
+  poster: /uploads/start/sv-pentest.jpg
 - type: warum
   ansicht: /uploads/bloecke/start-warum.jpg
   theme: hell
   variante: einfarbig
+  anchor: vorteile
+  ohneLinks: true
+  heading: Warum es sich bei uns gut arbeitet.
+  cards:
+  - icon: suche
+    label: 10 % Forschung
+    text: Jede Woche ein halber Tag für eigene Projekte, Tools und Schwachstellen-Forschung. Die Ergebnisse dürfen auf Konferenzen.
+  - icon: zertifikat
+    label: Zertifikate bezahlt
+    text: 'OSCP, GIAC, ISA/IEC 62443: Wir zahlen Kurs, Prüfung und die Lernzeit. Dazu € 3.000 Weiterbildung pro Jahr.'
+  - icon: gemeinsam
+    label: Angriff trifft Abwehr
+    text: Red Team und SOC sitzen am selben Tisch. Wer angreift, lernt, was auffällt – und umgekehrt.
+  - icon: alarm
+    label: Faire Rufbereitschaft
+    text: Bereitschaft nur im Wechsel und immer mit Ausgleich in Zeit oder Geld. Nach einem Einsatz in der Nacht ist der nächste Tag frei.
+  - icon: zugang
+    label: Hybrid und flexibel
+    text: Büro in Linz, Arbeit von zu Hause, wo es passt. Kernzeit 10 bis 15 Uhr, der Rest ist Ihre Sache.
+  - icon: werkzeug
+    label: Eigenes Labor
+    text: Industrie-Steuerungen, Netzwerk-Hardware und ein eigenes Testnetz zum Ausprobieren – ohne Ticket.
+- type: liste
+  ansicht: /uploads/bloecke/start-liste.jpg
+  theme: hell
   anchor: stellen
   heading: Offene Stellen.
-  cards:
-  - icon: ziel
-    label: Penetration Tester:in
-    text: Linz oder hybrid · Vollzeit · ab € 4.200 brutto/Monat
-    link: '#kontakt'
-  - icon: ueberwachen
-    label: SOC-Analyst:in
-    text: Linz · Vollzeit, Schichtmodell · ab € 3.900 brutto/Monat
-    link: '#kontakt'
-  - icon: netzwerk
-    label: OT-Security-Engineer
-    text: Linz und vor Ort beim Kunden · ab € 4.400 brutto/Monat
-    link: '#kontakt'
-  - icon: alarm
-    label: Incident Responder:in
-    text: Linz oder hybrid · Vollzeit · ab € 4.600 brutto/Monat
-    link: '#kontakt'
-  - icon: dokument
-    label: Berater:in NIS2 & ISO 27001
-    text: Linz oder Wien · Voll- oder Teilzeit · ab € 4.000 brutto/Monat
-    link: '#kontakt'
-  - icon: gemeinsam
-    label: Initiativbewerbung
-    text: Nichts dabei? Schreiben Sie uns, woran Sie arbeiten wollen.
-    link: '#kontakt'
-  note: Alle Gehälter sind Mindestgehälter laut Kollektivvertrag plus Überzahlung je nach Erfahrung.
+  text: Alle Gehälter sind Mindestgehälter laut Kollektivvertrag, je nach Erfahrung zahlen wir mehr.
+  alleLabel: Alle
+  items:
+  - kategorie: Offensive Security
+    icon: ziel
+    title: Penetration Tester:in
+    text: Web, Netzwerk und Active Directory für Kunden aus Industrie und Mittelstand. Ab € 4.200 brutto im Monat.
+    ort: Linz oder hybrid
+    art: Vollzeit
+    link: ''
+  - kategorie: Offensive Security
+    icon: phishing
+    title: Red Team Operator:in
+    text: Realistische Angriffe planen und durchführen, von Phishing bis physischem Zutritt. Ab € 4.800 brutto im Monat.
+    ort: Linz
+    art: Vollzeit
+    link: ''
+  - kategorie: Defensive Security
+    icon: ueberwachen
+    title: SOC-Analyst:in
+    text: Meldungen aus IT, OT und Cloud bewerten und Angriffe früh erkennen. Ab € 3.900 brutto im Monat.
+    ort: Linz
+    art: Schichtmodell
+    link: ''
+  - kategorie: Defensive Security
+    icon: einstellen
+    title: Detection Engineer
+    text: Erkennungsregeln schreiben, testen und gemeinsam mit dem Red Team schärfen. Ab € 4.500 brutto im Monat.
+    ort: Linz oder hybrid
+    art: Vollzeit
+    link: ''
+  - kategorie: Defensive Security
+    icon: alarm
+    title: Incident Responder:in
+    text: 'Im Ernstfall vor Ort: eindämmen, Spuren sichern, Betrieb wiederherstellen. Ab € 4.600 brutto im Monat.'
+    ort: Linz oder hybrid
+    art: Vollzeit
+    link: ''
+  - kategorie: OT-Security
+    icon: netzwerk
+    title: OT-Security-Engineer
+    text: Produktionsnetze aufnehmen, segmentieren und nach IEC 62443 absichern. Ab € 4.400 brutto im Monat.
+    ort: Linz und beim Kunden
+    art: Vollzeit
+    link: ''
+  - kategorie: Beratung
+    icon: dokument
+    title: Berater:in NIS2 & ISO 27001
+    text: Unternehmen durch NIS2 und ISO 27001 begleiten, vom Gap-Check bis zum Audit. Ab € 4.000 brutto im Monat.
+    ort: Linz oder Wien
+    art: Voll- oder Teilzeit
+    link: ''
+  - kategorie: Initiativ
+    icon: gemeinsam
+    title: Initiativbewerbung
+    text: Nichts Passendes dabei? Schreiben Sie uns, woran Sie arbeiten wollen.
+    ort: Linz oder hybrid
+    art: Voll- oder Teilzeit
+    link: ''
 - type: ablauf
   ansicht: /uploads/bloecke/start-ablauf.jpg
   theme: hell

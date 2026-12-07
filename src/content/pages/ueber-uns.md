@@ -20,9 +20,11 @@ blocks:
   - Eigenes SOC rund um die Uhr
   - ISO/IEC 27001 zertifiziert
   - 400+ Pentests pro Jahr
+  teamEffekt: true
+  posterAlt: Das Ostgrat-Team vor dem Büro in Linz
 - type: warum
   ansicht: /uploads/bloecke/start-warum.jpg
-  theme: dunkel
+  theme: hell
   anchor: kultur
   ohneLinks: true
   heading: 'Unsere Kultur: direkt, offen, verlässlich.'
@@ -36,6 +38,7 @@ blocks:
   - icon: schutz
     label: Verlässlich
     text: Zusagen halten wir, auch nachts. 10 % unserer Zeit gehören Forschung und Weiterbildung, damit das so bleibt.
+  variante: einfarbig
 - type: redteam
   ansicht: /uploads/bloecke/start-redteam.jpg
   theme: hell

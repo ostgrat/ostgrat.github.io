@@ -191,6 +191,8 @@ collections:
           - { label: 'Text rechts, grau', name: sideText, widget: text, required: false, i18n: true }
           - { label: Überschrift der Liste, name: pointsLabel, widget: string, required: false, default: Im Paket, i18n: true }
           - { label: Liste, name: points, widget: list, required: false, label_singular: Punkt, i18n: true }
+          - { label: 'Team-Effekt auf dem Bild', name: teamEffekt, widget: boolean, default: false, required: false, hint: 'Nur mit dem Gruppenfoto team-gruppe.jpg und ohne Video: Gesichter zeigen beim Hovern Name und Rolle.' }
+          - { label: Bildbeschreibung (Alt-Text), name: posterAlt, widget: string, required: false, i18n: true }
         - label: Kacheln mit Bild
           name: kacheln
           widget: object
@@ -500,6 +502,89 @@ collections:
             - { label: Text, name: text, widget: text, i18n: true }
             - { label: Bild, name: image, widget: image }
             - { label: Bildbeschreibung (Alt-Text), name: imageAlt, widget: string, i18n: true }
+        - label: Liste mit Filter
+          name: liste
+          widget: object
+          description: Einträge in zwei Spalten (z. B. offene Stellen), oben Filter nach Kategorie. Mobil eine Spalte.
+          summary: '{{fields.heading}}'
+          fields:
+          - { label: So sieht der Block aus, name: ansicht, widget: image, default: /uploads/bloecke/start-liste.jpg, readonly: true, required: false, choose_url: false }
+          - label: Hintergrund
+            name: theme
+            widget: select
+            default: hell
+            options:
+            - { label: Dunkel, value: dunkel }
+            - { label: Hell, value: hell }
+            hint: Beim Scrollen blendet die Seite in diese Farbe über.
+          - { label: Überschrift, name: heading, widget: string, i18n: true }
+          - { label: Überschrift – farbiger Teil, name: headingAccent, widget: string, i18n: true, required: false }
+          - { label: Text, name: text, widget: text, i18n: true, required: false }
+          - { label: Sprungmarke, name: anchor, widget: string, required: false }
+          - { label: Filter „Alle“, name: alleLabel, widget: string, i18n: true, required: false, default: Alle }
+          - label: Einträge
+            name: items
+            widget: list
+            i18n: duplicate
+            label_singular: Eintrag
+            summary: '{{fields.kategorie}} – {{fields.title}}'
+            fields:
+            - { label: Kategorie (Filter), name: kategorie, widget: string, i18n: true }
+            - label: Icon
+              name: icon
+              widget: select
+              required: false
+              options:
+              - label: Lupe (Prüfen)
+                value: suche
+              - label: Stecker (Anbinden)
+                value: anbinden
+              - label: Regler (Einstellen)
+                value: einstellen
+              - label: Auge (Überwachen)
+                value: ueberwachen
+              - label: Schild (Schützen)
+                value: schutz
+              - label: Checkliste
+                value: liste
+              - label: Werkzeug
+                value: werkzeug
+              - label: Sirene (Alarm)
+                value: alarm
+              - label: Detektiv (Aufklären)
+                value: forensik
+              - label: Pfeil zurück (Wiederherstellen)
+                value: wiederherstellen
+              - label: Klemmbrett (Dokument)
+                value: dokument
+              - label: Handschlag (Gemeinsam)
+                value: gemeinsam
+              - label: Zielscheibe
+                value: ziel
+              - label: Schloss (Zugang)
+                value: zugang
+              - label: Browser (Web-Anwendung)
+                value: web
+              - label: Globus (Internet)
+                value: internet
+              - label: Netzwerk
+                value: netzwerk
+              - label: Wolke (Cloud)
+                value: cloud
+              - label: Fisch (Phishing)
+                value: phishing
+              - label: Tür (Zutritt)
+                value: zutritt
+              - label: Dokument (Bericht)
+                value: bericht
+              - label: Zertifikat
+                value: zertifikat
+            - { label: Titel, name: title, widget: string, i18n: true }
+            - { label: Text, name: text, widget: text, i18n: true, required: false }
+            - { label: Ort, name: ort, widget: string, i18n: true, required: false }
+            - { label: Art (z. B. Vollzeit), name: art, widget: string, i18n: true, required: false }
+            - { label: Link, name: link, widget: string, required: false, hint: Leer = noch keine Seite }
+          - { label: Zeile unter der Liste, name: note, widget: text, i18n: true, required: false }
         - label: Text & Bild
           name: nis2
           widget: object

@@ -34,7 +34,7 @@ const CERT_COLORS = [
 
 /** Standard-Farbe je Block, wenn im CMS nichts gewählt ist (entspricht dem Entwurf). */
 export const defaultTheme = {
-  hero: 'dunkel', intro: 'dunkel', kacheln: 'hell', fakten: 'hell', team: 'hell', nis2: 'hell', redteam: 'hell', ablauf: 'hell', tester: 'dunkel', vergleich: 'hell', story: 'hell', warum: 'dunkel',
+  hero: 'dunkel', intro: 'dunkel', kacheln: 'hell', fakten: 'hell', team: 'hell', nis2: 'hell', redteam: 'hell', ablauf: 'hell', tester: 'dunkel', vergleich: 'hell', story: 'hell', liste: 'hell', warum: 'dunkel',
   services: 'dunkel', globus: 'dunkel', insights: 'dunkel', faq: 'dunkel', kontakt: 'dunkel',
 };
 
@@ -60,7 +60,7 @@ const R = {
       ${cta('lh-cta', b.ctaLink, b.ctaLabel)}
     </div>
     ${b.video || b.poster || b.sideHeading || list(b.points).length ? `<div class="lh-grid">
-      <figure class="lh-media">${b.video ? `<video src="${img(b.video, c.asset)}"${b.poster ? ` poster="${img(b.poster, c.asset)}"` : ''} autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>` : b.poster ? `<img src="${img(b.poster, c.asset)}" alt="" loading="lazy">` : ''}</figure>
+      ${b.teamEffekt && b.poster && !b.video ? `<figure class="lh-media lh-team"><div class="team-fig"><div class="team-img"><div class="team-move"><img src="${img(b.poster, c.asset)}" alt="${esc(b.posterAlt || '')}" width="2000" height="1170" decoding="async"></div></div>${S.team[1]}<div class="team-tag" aria-live="polite"></div><div class="team-about" aria-hidden="true"><span class="ab-h"><span class="lab">About</span>${S.team[2]}</span></div></div></figure>` : `<figure class="lh-media">${b.video ? `<video src="${img(b.video, c.asset)}"${b.poster ? ` poster="${img(b.poster, c.asset)}"` : ''} autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>` : b.poster ? `<img src="${img(b.poster, c.asset)}" alt="" loading="lazy">` : ''}</figure>`}
       <div class="lh-side">
         <p class="lh-lead"><span>${esc(b.sideHeading)}</span>${b.sideText ? ` <span class="lh-sub">${esc(b.sideText)}</span>` : ''}</p>
         ${list(b.points).length ? `<div class="lh-list"><p class="lh-k lab">${esc(b.pointsLabel || 'Im Paket')}</p><ul>${list(b.points).map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
@@ -252,13 +252,27 @@ const R = {
   </section>`,
 
   /* Story: links Karten zum Durchscrollen, rechts kleben die Bilder und wechseln mit der aktiven Karte */
-  story: (b, c, bi = 0) => `<section class="st" id="${esc(b.anchor || 'geschichte')}" aria-labelledby="h-st-${bi}">
+  /* Story: Desktop klebt der ganze Bereich; die aktive Karte wächst in die Höhe, rechts wechselt das Bild per Pixel-Welle vor dem Verlauf */
+  story: (b, c, bi = 0) => { const st = list(b.steps); return `<section class="st" id="${esc(b.anchor || 'geschichte')}" aria-labelledby="h-st-${bi}" style="--n:${st.length}">
     <div class="st-hd"><h2 id="h-st-${bi}">${esc(b.heading)}${b.headingAccent ? ` <em class="red">${esc(b.headingAccent)}</em>` : ''}</h2>${b.text ? `<p class="st-lead">${inl(b.text)}</p>` : ''}</div>
-    <div class="st-grid">
-      <ol class="st-list">${list(b.steps).map((m, i) => `<li class="st-card${i ? '' : ' on'}" data-n="${i}"><figure class="st-mimg"><img src="${img(m.image, c.asset)}" alt="${esc(m.imageAlt)}" loading="lazy"></figure><p class="st-y"><span>${esc(m.label)}</span></p><h3>${esc(m.title)}</h3><p class="st-p">${inl(m.text)}</p></li>`).join('')}</ol>
-      <div class="st-media" aria-hidden="true"><div class="st-frame">${list(b.steps).map((m, i) => `<img class="st-img${i ? '' : ' on'}" src="${img(m.image, c.asset)}" alt="" loading="lazy">`).join('')}</div></div>
-    </div>
-  </section>`,
+    <div class="st-grid"><div class="st-pin">
+      <div class="st-col"><ol class="st-list">${st.map((m, i) => `<li class="st-card${i ? '' : ' on'}" data-n="${i}"><figure class="st-mimg"><img src="${img(m.image, c.asset)}" alt="${esc(m.imageAlt)}" loading="lazy"></figure><p class="st-y"><span>${esc(m.label)}</span></p><h3>${esc(m.title)}</h3><div class="st-x"><div><p class="st-p">${inl(m.text)}</p></div></div></li>`).join('')}</ol></div>
+      <div class="st-media" aria-hidden="true">
+        <div class="st-bg"><video disablepictureinpicture disableremoteplayback src="/img/verlauf-farbe.mp4" data-poster="/img/verlauf-farbe.jpg" muted loop playsinline preload="none"></video></div>
+        <i class="st-ln h t"></i><i class="st-ln h b"></i><i class="st-ln v l"></i><i class="st-ln v r"></i>
+        <canvas class="st-cv" data-srcs="${esc(JSON.stringify(st.map((m) => img(m.image, c.asset))))}"></canvas>
+      </div>
+    </div></div>
+  </section>`; },
+
+  /* Liste mit Filter (z. B. offene Stellen): zwei Spalten, Zeilenlinien bis zum Rahmen, Filter nach Kategorie */
+  liste: (b, c, bi = 0) => { const it = list(b.items), cats = [...new Set(it.map((x) => x.kategorie).filter(Boolean))];
+    return `<section class="jb" id="${esc(b.anchor || 'liste')}" aria-labelledby="h-jb-${bi}">
+    <div class="jb-hd"><h2 id="h-jb-${bi}">${esc(b.heading)}${b.headingAccent ? ` <em class="red">${esc(b.headingAccent)}</em>` : ''}</h2>${b.text ? `<p class="jb-lead">${inl(b.text)}</p>` : ''}</div>
+    ${cats.length > 1 ? `<div class="jb-bar"><div class="bl-tabs jb-tabs" role="toolbar" aria-label="Filter">${[['alle', b.alleLabel || 'Alle', it.length], ...cats.map((k) => [k, k, it.filter((x) => x.kategorie === k).length])].map(([f, l, n], i) => `<button type="button" data-f="${esc(f)}" aria-pressed="${i ? 'false' : 'true'}"><span>${esc(l)}</span><sup>${n}</sup></button>`).join('')}</div></div>` : ''}
+    <div class="jb-grid">${it.map((x, i) => `<article class="jb-card${i % 2 ? '' : ' l'}" data-cat="${esc(x.kategorie || '')}"><a class="jb-hit" href="${esc(x.link || '#')}" aria-label="${esc(x.title)}"></a><div class="jb-meta"><span class="jb-k">${x.icon && S.ablauf[x.icon] ? S.ablauf[x.icon].replace('<svg ', '<svg class="jb-ic" ') : ''}${esc(x.kategorie || '')}</span><span class="jb-m">${[x.ort, x.art].filter(Boolean).map((v, k) => `<span${k ? ' class="on"' : ''}>${esc(v)}</span>`).join('<i>/</i>')}</span></div><div class="jb-b"><h3>${esc(x.title)}</h3>${x.text ? `<p>${inl(x.text)}</p>` : ''}</div></article>`).join('')}</div>
+    ${b.note ? `<p class="jb-note">${inl(b.note)}</p>` : ''}
+  </section>`; },
 
   faq: (b, c) => `<section class="fq" id="faq" aria-labelledby="h-fq">
     <div class="fq-l"><h2 id="h-fq">${esc(b.heading)}</h2><div class="fq-box"><p class="fq-bs">${inl(b.boxText)}</p>${b.email ? `<a class="cta fq-cta" href="mailto:${esc(b.email)}"><b><span>${esc(b.email)}</span></b><i>${arrow}</i></a>` : ''}</div></div>
