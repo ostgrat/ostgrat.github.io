@@ -469,86 +469,37 @@ collections:
             default: false
             required: false
             hint: Foto direkt unter der Navigation, Headline und Text darunter.
-        - label: Team-Raster zum Ziehen
-          name: menschen
+        - label: Story mit wechselnden Bildern
+          name: story
           widget: object
-          description: Porträts als Raster bis an die Seitenlinien, lässt sich wie eine Weltkugel ziehen. Beim Darüberfahren erscheint eine Infobox neben der Person.
+          description: Links Karten zum Durchscrollen, rechts klebt das Bild und wechselt mit der aktiven Karte. Mobil steht das Bild über jeder Karte.
           summary: '{{fields.heading}}'
           fields:
-          - label: So sieht der Block aus
-            name: ansicht
-            widget: image
-            default: /uploads/bloecke/start-menschen.jpg
-            readonly: true
-            required: false
-            choose_url: false
+          - { label: So sieht der Block aus, name: ansicht, widget: image, default: /uploads/bloecke/start-story.jpg, readonly: true, required: false, choose_url: false }
           - label: Hintergrund
             name: theme
             widget: select
-            default: dunkel
+            default: hell
             options:
-            - label: Dunkel
-              value: dunkel
-            - label: Hell
-              value: hell
+            - { label: Dunkel, value: dunkel }
+            - { label: Hell, value: hell }
             hint: Beim Scrollen blendet die Seite in diese Farbe über.
-          - label: Überschrift
-            name: heading
-            i18n: true
-            widget: string
-          - label: Überschrift – farbiger Teil
-            name: headingAccent
-            i18n: true
-            widget: string
-            required: false
-          - label: Text
-            name: text
-            i18n: true
-            widget: text
-            required: false
-          - label: Hinweis im Raster
-            name: hint
-            i18n: true
-            widget: string
-            required: false
-            hint: z. B. „Ziehen zum Erkunden“
-          - label: Sprungmarke
-            name: anchor
-            widget: string
-            required: false
-          - label: Personen
-            name: people
-            i18n: duplicate
+          - { label: Überschrift, name: heading, widget: string, i18n: true }
+          - { label: Überschrift – farbiger Teil, name: headingAccent, widget: string, i18n: true, required: false }
+          - { label: Text, name: text, widget: text, i18n: true, required: false }
+          - { label: Sprungmarke, name: anchor, widget: string, required: false }
+          - label: Karten
+            name: steps
             widget: list
-            label_singular: Person
-            summary: '{{fields.name}} – {{fields.role}}'
+            i18n: duplicate
+            label_singular: Karte
+            summary: '{{fields.label}} – {{fields.title}}'
             fields:
-            - label: Porträt
-              name: image
-              widget: image
-              hint: Quadratisch, mindestens 320 × 320 px.
-            - label: Name
-              name: name
-              widget: string
-            - label: Rolle
-              name: role
-              i18n: true
-              widget: string
-            - label: Team
-              name: team
-              i18n: true
-              widget: string
-              required: false
-            - label: Bei Ostgrat seit (Jahr)
-              name: since
-              widget: number
-              value_type: int
-              required: false
-            - label: Kurz über sich
-              name: text
-              i18n: true
-              widget: text
-              required: false
+            - { label: Label (z. B. Jahr), name: label, widget: string, i18n: true }
+            - { label: Titel, name: title, widget: string, i18n: true }
+            - { label: Text, name: text, widget: text, i18n: true }
+            - { label: Bild, name: image, widget: image }
+            - { label: Bildbeschreibung (Alt-Text), name: imageAlt, widget: string, i18n: true }
         - label: Text & Bild
           name: nis2
           widget: object

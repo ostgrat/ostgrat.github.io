@@ -17,7 +17,7 @@
         <div class="fo-cols" role="navigation" aria-label="Fußnavigation">
           <div><p class="lab fo-h">Leistungen</p><ul><li><a href="/managed-soc/">Managed SOC</a></li><li><a href="/pentest-red-teaming/">Pentest &amp; Red Teaming</a></li><li><a href="/incident-response/">Incident Response</a></li><li><a href="/ot-security/">OT-Security</a></li><li><a href="/nis2-check/">NIS2 &amp; ISO 27001</a></li></ul></div>
           <div><p class="lab fo-h">Unternehmen</p><ul><li><a href="/ueber-uns/">Über uns</a></li><li><a href="/branchen/">Branchen</a></li><li><a href="#" title="Seite noch nicht angelegt">Karriere</a></li><li><a href="#kontakt">Kontakt</a></li></ul></div>
-          <div><p class="lab fo-h">Wissen</p><ul><li><a href="/blog/">News &amp; Insights</a></li><li><a href="#faq">FAQ</a></li><li><a href="/nis2-check/">NIS2-Check</a></li><li><a href="#" title="Seite noch nicht angelegt">PGP-Schlüssel</a></li></ul></div>
+          <div><p class="lab fo-h">Wissen</p><ul><li><a href="/blog/">News &amp; Insights</a></li><li><a href="/nis2-check/">NIS2-Check</a></li></ul></div>
         </div>
         <form class="fo-nl fq-box" novalidate><label class="lab fo-h" for="fonl">Newsletter</label><p>Das Lagebild für den Mittelstand – einmal im Monat.</p>
           <div class="fo-nf"><input id="fonl" type="email" required placeholder="name@firma.at" autocomplete="email"><button type="submit" aria-label="Anmelden"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></button></div>
@@ -984,86 +984,14 @@ if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
   else { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); set(e.target); } }), {rootMargin: '100% 0px'}); vs.forEach(v => io.observe(v)); }
 }
 
-/* ---------- Menschen: Porträt-Raster, das man wie eine Weltkugel zieht; Infobox neben dem Porträt unter dem Zeiger ---------- */
+/* ---------- Story: aktive Karte = die, deren Mitte die Bildschirmmitte kreuzt; rechts wechselt das Bild ---------- */
 {
-  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  document.querySelectorAll('.mg').forEach(sec => {
-    const view = sec.querySelector('.mg-view'), stage = sec.querySelector('.mg-stage'), info = sec.querySelector('.mg-info');
-    const P = [...sec.querySelectorAll('.mg-src > li')].map(li => ({img: li.dataset.img, html: li.innerHTML}));
-    if (!view || !stage || !info || !P.length) return;
-    view.tabIndex = 0;
-    let W = 0, H = 0, S = 120, pitch = 124, n = 0, R = 1, tiles = [], built = false;
-    let px = 0, py = 0, vx = 0, vy = 0, drag = null, hov = -1, vis = false, raf = 0, last = 0, still = 0;
-    const sm = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
-    const build = () => {
-      const r = view.getBoundingClientRect(); W = r.width; H = r.height; if (!W || !H) return;
-      S = W < 700 ? 84 : Math.max(104, Math.min(148, W / 11)); pitch = S + (W < 700 ? 3 : 4);
-      R = .5 * Math.hypot(W, H);   /* Kugel so groß wie die halbe Diagonale: Mitte flach, Ränder und Ecken laufen um die Kugel weg */
-      const ext = Math.asin(Math.min(.999, Math.hypot(W / 2, H / 2) / R)) * R + pitch;   /* so weit muss das flache Raster reichen, damit die Kugel die Ecken füllt */
-      n = Math.ceil(2 * ext / pitch) + 1;
-      stage.replaceChildren(); tiles = [];
-      for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
-        const el = document.createElement('div'), k = ((i * 7 + j * 13) % P.length + P.length) % P.length;
-        el.className = 'mg-t'; el.style.width = el.style.height = S + 'px'; el.style.backgroundImage = `url("${P[k].img}")`; el.dataset.t = tiles.length;
-        stage.appendChild(el); tiles.push({el, i, j, k, x: 0, y: 0, s: 0, on: true});
-      }
-      built = true; hov = -1; info.classList.remove('on');
-    };
-    const place = () => {
-      const T = n * pitch, half = T / 2;
-      for (const t of tiles) {
-        let u = ((t.i * pitch + px) % T + T) % T - half + pitch / 2, v = ((t.j * pitch + py) % T + T) % T - half + pitch / 2;
-        const r = Math.hypot(u, v), th = r / R;
-        if (th > 1.5) { if (t.on) { t.on = false; t.el.style.visibility = 'hidden'; } continue; }
-        if (!t.on) { t.on = true; t.el.style.visibility = ''; }
-        const k = r > .01 ? R * Math.sin(th) / r : 1, s = Math.pow(Math.cos(th), .8);   /* nie größer als der Platz: keine Überlappung */
-        t.x = W / 2 + u * k; t.y = H / 2 + v * k; t.s = s;
-        t.el.style.transform = `translate3d(${(t.x - S / 2).toFixed(1)}px,${(t.y - S / 2).toFixed(1)}px,0) scale(${s.toFixed(3)})`;
-        t.el.style.opacity = (1 - sm(1.05, 1.45, th)).toFixed(3);
-      }
-      if (hov >= 0) { const t = tiles[hov], iw = info.offsetWidth, ih = info.offsetHeight, hs = t.s * S / 2, gap = 10;
-        if (!t.on || t.s < .45) { hov = -1; view.classList.remove('hov'); info.classList.remove('on'); return; }
-        let x = t.x + hs + gap; if (x + iw > W - 16) x = t.x - hs - gap - iw; x = Math.max(12, Math.min(W - iw - 12, x));
-        const y = Math.max(16, Math.min(H - ih - 16, t.y - hs));
-        info.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`; }
-    };
-    const setHov = i => {
-      if (i === hov) return;
-      if (hov >= 0) tiles[hov].el.classList.remove('on');
-      hov = i; view.classList.toggle('hov', i >= 0);
-      if (i >= 0) { tiles[i].el.classList.add('on'); info.innerHTML = P[tiles[i].k].html; info.classList.add('on'); } else info.classList.remove('on');
-      place();
-    };
-    const loop = now => {
-      raf = vis ? requestAnimationFrame(loop) : 0;
-      const dt = Math.min(.05, last ? (now - last) / 1000 : .016); last = now;
-      if (!built) return;
-      if (!drag) {
-        px += vx * dt; py += vy * dt; const f = Math.exp(-dt * 3.2); vx *= f; vy *= f;
-        if (!RM && hov < 0 && now > still) { px += 16 * dt; py += 6 * dt; }   /* dreht sich langsam von selbst */
-      }
-      place();
-    };
-    view.addEventListener('pointerdown', e => { if (e.button > 0) return; drag = {x: e.clientX, y: e.clientY, px, py, lx: e.clientX, ly: e.clientY, lt: performance.now(), moved: false}; vx = vy = 0; });
-    addEventListener('pointermove', e => {
-      if (!drag) return;
-      const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
-      if (!drag.moved && Math.abs(dx) + Math.abs(dy) > 5) { drag.moved = true; view.classList.add('drag'); if (e.pointerType === 'mouse') setHov(-1); }
-      if (!drag.moved) return;
-      const now = performance.now(), ddt = Math.max(1, now - drag.lt) / 1000;
-      vx = (e.clientX - drag.lx) / ddt; vy = (e.clientY - drag.ly) / ddt; drag.lx = e.clientX; drag.ly = e.clientY; drag.lt = now;
-      px = drag.px + dx; py = drag.py + (e.pointerType === 'mouse' ? dy : 0);   /* Touch: senkrecht scrollt die Seite */
-      if (e.pointerType !== 'mouse') vy = 0;
-    }, {passive: true});
-    const up = e => { if (!drag) return; const d = drag; drag = null; view.classList.remove('drag'); still = performance.now() + 2500;
-      if (performance.now() - d.lt > 80) vx = vy = 0;
-      if (!d.moved && e && e.type === 'pointerup') { const t = e.target.closest && e.target.closest('.mg-t'); if (t && e.pointerType !== 'mouse') setHov(+t.dataset.t === hov ? -1 : +t.dataset.t); } };
-    addEventListener('pointerup', up); addEventListener('pointercancel', () => { drag = null; view.classList.remove('drag'); });
-    stage.addEventListener('pointerover', e => { if (e.pointerType !== 'mouse' || drag) return; const t = e.target.closest('.mg-t'); if (t) setHov(+t.dataset.t); });
-    view.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && !drag) setHov(-1); });
-    view.addEventListener('keydown', e => { const m = {ArrowLeft: [1, 0], ArrowRight: [-1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1]}[e.key]; if (!m) return; e.preventDefault(); vx += m[0] * 420; vy += m[1] * 420; still = performance.now() + 2500; });
-    new IntersectionObserver(es => es.forEach(en => { vis = en.isIntersecting; if (vis && !built) build(); if (vis && !raf) { last = 0; raf = requestAnimationFrame(loop); } }), {rootMargin: '300px'}).observe(view);
-    let rt = 0; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (built) { build(); place(); } }, 200); });
+  document.querySelectorAll('.st').forEach(sec => {
+    const cards = [...sec.querySelectorAll('.st-card')], imgs = [...sec.querySelectorAll('.st-img')];
+    if (!cards.length) return;
+    const go = i => { cards.forEach((c, k) => c.classList.toggle('on', k === i)); imgs.forEach((m, k) => m.classList.toggle('on', k === i)); };
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) go(+e.target.dataset.n); }), {rootMargin: '-50% 0px -50% 0px'});
+    cards.forEach(c => io.observe(c));
   });
 }
 
@@ -1137,10 +1065,10 @@ function cubeSwap(cv) {
     if (!W || !H) return;
     if (now - colT > 500) { colT = now; const cs = getComputedStyle(document.documentElement); A = hexRGB(cs.getPropertyValue('--p-acc') || '#f0704f'); const h = cv.closest('section').querySelector('h2'); if (h) ink = rgbOf(getComputedStyle(h).color); const pm = cv.closest('section').querySelector('.s2-text > p'); if (pm) mutC = rgbOf(getComputedStyle(pm).color);   /* Scanlinien in Grau statt Schwarz */ }
     const k = RM ? 1 : 1 - Math.exp(-dt * 3);
-    sb += (seg(RAW, -.6, .2) - sb) * k;
+    sb += (seg(RAW, -.18, .24) - sb) * k;   /* Aufbau später: läuft, während „Aufbauen“ aktiv ist, und ist kurz vor „Angreifen“ fertig */
     const inAtk = !!cv.atk && sb > .97;   /* Treffer laufen ab „Angreifen“ (wie im Text markiert) durchgehend, solange man in der Section ist */ if (inAtk && !atk0) { atk0 = now; nextHit = now + 450; } if (!inAtk) atk0 = 0; if (P < .3) spawned = 0;   /* zurück im Aufbau: Treffer können beim nächsten Mal wieder starten */
-    sa = atk0 ? (now - atk0) / 1000 : 0;   /* Sekunden seit Beginn von Angreifen */ const MON = (cv.mon != null ? cv.mon : P > .665) ? 1 : 0;   /* Überwachen: Auslöser, sobald der dritte Punkt aktiv ist (p ≥ 2/3), dann zeitbasiert */ sc += (MON - sc) * (RM ? 1 : 1 - Math.exp(-dt * (MON < sc ? 3 : 1.9)));   /* Übergang zu Überwachen ruhiger */ sr += (lin(RAW, -.6, .72) - sr) * k;   /* Treffer erst, wenn der Würfel fertig steht */
-    sg += (MON - sg) * (RM ? 1 : 1 - Math.exp(-dt * (MON < sg ? 5 : 1.8)));   /* Raster rückt in gut einer Sekunde zusammen, verschwindet beim Zurückscrollen schnell */
+    sa = atk0 ? (now - atk0) / 1000 : 0;   /* Sekunden seit Beginn von Angreifen */ const MON = (cv.mon != null ? cv.mon : P > .665) ? 1 : 0;   /* Überwachen: Auslöser, sobald der dritte Punkt aktiv ist (p ≥ 2/3), dann zeitbasiert */ sc += (MON - sc) * (RM ? 1 : 1 - Math.exp(-dt * (MON < sc ? 3 : 1.2)));   /* Übergang zu Überwachen ruhiger */ sr += (lin(RAW, -.3, .72) - sr) * k;   /* Treffer erst, wenn der Würfel fertig steht */
+    sg += (MON - sg) * (RM ? 1 : 1 - Math.exp(-dt * (MON < sg ? 5 : 1.15)));   /* Raster rückt in gut einer Sekunde zusammen, verschwindet beim Zurückscrollen schnell */
     const b = sb, a = sa, c = sc, t = now / 1000;
     const yawFree = (45 + 180 * sr + (RM ? 0 : 6 * Math.sin(t * .35))) * Math.PI / 180, yawEnd = 283 * Math.PI / 180;   /* nicht symmetrisch: nur leicht verdreht */
     const yaw = yawFree + (yawEnd - yawFree) * c, pitch = (35.26 + (90 - 35.26) * c) * Math.PI / 180;   /* Endbild: komplett von oben, nur leicht verdreht */   /* landet schräg und bleibt leicht isometrisch */
@@ -1379,7 +1307,7 @@ function pixSwap(cv, srcs) {
       o.show(vi);   /* früher hing das an window.pxs (Regler im Studio) und lief dadurch immer */
       if (desk() && o.lis && vi !== o.vis) { o.vis = vi; o.mark(vi); }
       if (o.cv) o.cv.mon = o.vis >= 2;   /* Würfel: Überwachen genau mit dem dritten Punkt */
-      if (o.cv) { const sr = o.sec.getBoundingClientRect(); o.cv.atk = desk() ? o.vis === 1 && sr.bottom > innerHeight * .3 : p > .34 && p < .67; }   /* Treffer nur im Schritt „Angreifen“, dort in Schleife */
+      if (o.cv) { const sr = o.sec.getBoundingClientRect(); o.cv.atk = desk() ? (o.vis === 1 || (o.vis === 0 && p > .29)) && sr.bottom > innerHeight * .3 : p > .3 && p < .67; }   /* Treffer starten kurz bevor „Angreifen“ aktiv wird */   /* Treffer nur im Schritt „Angreifen“, dort in Schleife */
       if (o.cards.length) {
         const tg = Math.min(n - 1, Math.floor(p * n * .999));
         if (tg !== o.target) { o.target = tg; if (!o.raf) o.raf = requestAnimationFrame(o.spin); }

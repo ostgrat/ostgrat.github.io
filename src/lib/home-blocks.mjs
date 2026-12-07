@@ -34,7 +34,7 @@ const CERT_COLORS = [
 
 /** Standard-Farbe je Block, wenn im CMS nichts gewählt ist (entspricht dem Entwurf). */
 export const defaultTheme = {
-  hero: 'dunkel', intro: 'dunkel', kacheln: 'hell', fakten: 'hell', team: 'hell', nis2: 'hell', redteam: 'hell', ablauf: 'hell', menschen: 'dunkel', tester: 'dunkel', vergleich: 'hell', warum: 'dunkel',
+  hero: 'dunkel', intro: 'dunkel', kacheln: 'hell', fakten: 'hell', team: 'hell', nis2: 'hell', redteam: 'hell', ablauf: 'hell', tester: 'dunkel', vergleich: 'hell', story: 'hell', warum: 'dunkel',
   services: 'dunkel', globus: 'dunkel', insights: 'dunkel', faq: 'dunkel', kontakt: 'dunkel',
 };
 
@@ -115,16 +115,6 @@ const R = {
     ${b.bildOben ? head : ''}
   </section>`; },
 
-  /* Menschen: Raster aus Porträts, das man wie eine Weltkugel ziehen kann; Infobox neben dem Porträt unter dem Zeiger */
-  menschen: (b, c, bi = 0) => `<section class="mg" id="${esc(b.anchor || 'menschen')}" aria-labelledby="h-mg-${bi}">
-    <div class="mg-hd"><h2 id="h-mg-${bi}">${esc(b.heading)}${b.headingAccent ? ` <em class="red">${esc(b.headingAccent)}</em>` : ''}</h2>${b.text ? `<p class="mg-lead">${inl(b.text)}</p>` : ''}</div>
-    <div class="mg-view" aria-label="${esc(b.hint || 'Ziehen, um das Team zu erkunden')}">
-      <div class="mg-stage" aria-hidden="true"></div>
-      <div class="mg-info" aria-live="polite"></div>
-      ${b.hint ? `<p class="mg-hint lab">${S.menschen}<span>${esc(b.hint)}</span></p>` : ''}
-    </div>
-    <ul class="mg-src">${list(b.people).map((m) => `<li data-img="${img(m.image, c.asset)}"><p class="lab"><span>${esc(m.team)}</span>${m.since ? `<span>Seit ${esc(m.since)}</span>` : ''}</p><h3>${esc(m.name)}</h3><p class="mg-role">${esc(m.role)}</p>${m.text ? `<p class="mg-q">${inl(m.text)}</p>` : ''}</li>`).join('')}</ul>
-  </section>`,
 
   /* Text & Bild (Typ heißt aus historischen Gründen nis2): Bild links oder rechts, mehrfach pro Seite, Sprungmarke aus „anchor“ */
   nis2: (b, c, bi = 0) => `<section class="ti${b.bildSeite === 'rechts' ? ' ti-r' : ''}" id="${esc(b.anchor || 'nis2-umsetzen')}" aria-labelledby="h-ti-${bi}">
@@ -259,6 +249,15 @@ const R = {
       <thead><tr><td class="vg-sp" aria-hidden="true"></td><th scope="col"><span class="sr">${esc(b.labelHead || 'Merkmal')}</span></th><th scope="col">${esc(b.colA)}</th><th scope="col">${esc(b.colB)}</th><td class="vg-sp" aria-hidden="true"></td></tr></thead>
       <tbody>${list(b.rows).map((r, i, a) => `<tr${b.lastStrong !== false && i === a.length - 1 ? ' class="vg-hi"' : ''}><td class="vg-sp" aria-hidden="true"></td><th scope="row"><span class="lab">${esc(r.label)}</span></th><td>${inl(r.a)}</td><td>${inl(r.b)}</td><td class="vg-sp" aria-hidden="true"></td></tr>`).join('')}</tbody>
     </table>
+  </section>`,
+
+  /* Story: links Karten zum Durchscrollen, rechts kleben die Bilder und wechseln mit der aktiven Karte */
+  story: (b, c, bi = 0) => `<section class="st" id="${esc(b.anchor || 'geschichte')}" aria-labelledby="h-st-${bi}">
+    <div class="st-hd"><h2 id="h-st-${bi}">${esc(b.heading)}${b.headingAccent ? ` <em class="red">${esc(b.headingAccent)}</em>` : ''}</h2>${b.text ? `<p class="st-lead">${inl(b.text)}</p>` : ''}</div>
+    <div class="st-grid">
+      <ol class="st-list">${list(b.steps).map((m, i) => `<li class="st-card${i ? '' : ' on'}" data-n="${i}"><figure class="st-mimg"><img src="${img(m.image, c.asset)}" alt="${esc(m.imageAlt)}" loading="lazy"></figure><p class="lab">${esc(m.label)}</p><h3>${esc(m.title)}</h3><p class="st-p">${inl(m.text)}</p></li>`).join('')}</ol>
+      <div class="st-media" aria-hidden="true"><div class="st-frame">${list(b.steps).map((m, i) => `<img class="st-img${i ? '' : ' on'}" src="${img(m.image, c.asset)}" alt="" loading="lazy">`).join('')}</div></div>
+    </div>
   </section>`,
 
   faq: (b, c) => `<section class="fq" id="faq" aria-labelledby="h-fq">
