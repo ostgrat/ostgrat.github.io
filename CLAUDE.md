@@ -29,8 +29,8 @@ Alle Seiten (Startseite, CMS-Seiten, Blog) laufen durch denselben Rahmen `src/co
 - **Hell/Dunkel** kommt aus dem Feld `theme` jedes Blocks (`data-theme="hell|dunkel"` am Block-Element). Die Scroll-Logik in `bottom.html` (`frame()`) liest nur dieses Attribut. Keine festen Section-IDs für den Farbwechsel einbauen.
 - **Block-Attribute:** jeder Block trägt `data-bi` (Position), `data-block` (Typ), `data-theme`. `data-i` ist von den Seitenskripten belegt, nicht für Blöcke verwenden.
 - **Globus** darf nur einmal pro Seite vorkommen, die Progress Section (`.s2`) mehrfach.
-- **Würfel:** Aufbau läuft, während „Aufbauen“ aktiv ist (`seg(RAW, -.18, .24)`), Treffer starten kurz vor „Angreifen“ (p > .29), Übergang zu Überwachen langsam (Raten 1,2 / 1,15).
-- **Progress Section:** jeder Punkt bekommt gleich viel Scrollstrecke (`LEN` in `bottom.html`, p in Dritteln); die Fortschrittslinie läuft abschnittsweise und erreicht die Überschrift eines Punkts genau, wenn er aktiv wird.
+- **Würfel:** Aufbau läuft, während „Aufbauen“ aktiv ist, und ist früh fertig (`seg(RAW, -.28, .12)`), Treffer starten kurz vor „Angreifen“ (p > .29), Übergang zu Überwachen langsam (Raten 1,2 / 1,15).
+- **Progress Section:** jeder Punkt bekommt gleich viel Scrollstrecke (`LEN` in `bottom.html`, p in Dritteln); die Fortschrittslinie läuft abschnittsweise und erreicht die Überschrift eines Punkts genau, wenn er aktiv wird. Der Text zieht bis zum zweiten Punkt 110 px zusätzlich nach oben (`lift`), damit der aktive Punkt näher an der Bildschirmmitte steht (Überschrift bei ~640 px von 900).
 - **Hero-Parallax** (`PAR.hero` in `bottom.html`) greift nur auf Elemente im Block `hero`. Nie seitenweit nach `.cta` o. Ä. suchen.
 - **Neuer Block:** Renderer in `home-blocks.mjs`, Typ in `config.yml` (mit `theme`-Feld und Screenshot-Feld `ansicht`), Eintrag in `home.json`, Screenshot unter `public/uploads/bloecke/start-<typ>.jpg`.
 - **Design geändert?** Dann sind die Block-Screenshots in `public/uploads/bloecke/` veraltet. Neu aufnehmen oder im Commit erwähnen.

@@ -1100,7 +1100,7 @@ function cubeSwap(cv) {
     if (!W || !H) return;
     if (now - colT > 500) { colT = now; const cs = getComputedStyle(document.documentElement); A = hexRGB(cs.getPropertyValue('--p-acc') || '#f0704f'); const h = cv.closest('section').querySelector('h2'); if (h) ink = rgbOf(getComputedStyle(h).color); const pm = cv.closest('section').querySelector('.s2-text > p'); if (pm) mutC = rgbOf(getComputedStyle(pm).color);   /* Scanlinien in Grau statt Schwarz */ }
     const k = RM ? 1 : 1 - Math.exp(-dt * 3);
-    sb += (seg(RAW, -.18, .24) - sb) * k;   /* Aufbau später: läuft, während „Aufbauen“ aktiv ist, und ist kurz vor „Angreifen“ fertig */
+    sb += (seg(RAW, -.28, .12) - sb) * k;   /* Aufbau läuft, während „Aufbauen“ aktiv ist, und ist deutlich vor „Angreifen“ fertig */
     const inAtk = !!cv.atk && sb > .97;   /* Treffer laufen ab „Angreifen“ (wie im Text markiert) durchgehend, solange man in der Section ist */ if (inAtk && !atk0) { atk0 = now; nextHit = now + 450; } if (!inAtk) atk0 = 0; if (P < .3) spawned = 0;   /* zurück im Aufbau: Treffer können beim nächsten Mal wieder starten */
     sa = atk0 ? (now - atk0) / 1000 : 0;   /* Sekunden seit Beginn von Angreifen */ const MON = (cv.mon != null ? cv.mon : P > .665) ? 1 : 0;   /* Überwachen: Auslöser, sobald der dritte Punkt aktiv ist (p ≥ 2/3), dann zeitbasiert */ sc += (MON - sc) * (RM ? 1 : 1 - Math.exp(-dt * (MON < sc ? 3 : 1.2)));   /* Übergang zu Überwachen ruhiger */ sr += (lin(RAW, -.3, .72) - sr) * k;   /* Treffer erst, wenn der Würfel fertig steht */
     sg += (MON - sg) * (RM ? 1 : 1 - Math.exp(-dt * (MON < sg ? 5 : 1.15)));   /* Raster rückt in gut einer Sekunde zusammen, verschwindet beim Zurückscrollen schnell */
@@ -1315,7 +1315,8 @@ function pixSwap(cv, srcs) {
         continue; }   /* Handy: oberer Block klebt, Würfel läuft darunter */
       const p = Math.max(0, Math.min(1, (scrollY - o.start) / o.len)), n = o.items.length;
       o.bar.style.transform = `scaleY(${p.toFixed(4)})`; if (o.cv && o.cv.setP) o.cv.setP(p, (scrollY - o.start) / o.len);
-      const tx = o.txt || (o.txt = o.sec.querySelector('.s2-text')); if (tx) { const pin = o.pinEl || (o.pinEl = o.sec.querySelector('.s2-pin')), over = Math.max(0, tx.scrollHeight - pin.clientHeight), sm = p * p * (3 - 2 * p); tx.style.translate = innerWidth > 900 ? `0 ${(20 - (over + 120) * sm).toFixed(1)}px` : '';
+      const tx = o.txt || (o.txt = o.sec.querySelector('.s2-text')); if (tx) { const pin = o.pinEl || (o.pinEl = o.sec.querySelector('.s2-pin')), over = Math.max(0, tx.scrollHeight - pin.clientHeight), sm = p * p * (3 - 2 * p); const lift = 110 * (q => q * q * (3 - 2 * q))(Math.min(1, p * 3));   /* zusätzlich bis zum zweiten Punkt: aktiver Punkt steht weiter in der Bildschirmmitte */
+        tx.style.translate = innerWidth > 900 ? `0 ${(20 - lift - (over + 120) * sm).toFixed(1)}px` : '';
         (o.lis || (o.lis = [...tx.querySelectorAll('.s2-list li')])).forEach((li, i) => li.style.setProperty('--py', innerWidth > 900 ? ((1 - sm) * 90 * (i + 1) - sm * 30 * i).toFixed(1) + 'px' : '0px')); }   /* Schritte kommen gestaffelt entgegen */   /* starke Parallax: der lange Textblock zieht durch den Bildschirm */
       if (o.card) {
         /* vor dem Fortschritt: Glaskasten wächst von klein zur Bildgröße, das erste Bild erscheint verschwommen darunter;
