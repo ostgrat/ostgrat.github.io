@@ -1803,7 +1803,7 @@ nav a.lang span.off{opacity:.28}
 /* Blogbeitrag als Raster: Spalte mit Linien links/rechts über die ganze Höhe, jede Zeile mit Linie bis zum Rahmen; Inhalt beginnt weiter oben */
 .pst{overflow:hidden;padding:clamp(80px,11vh,120px) var(--col) clamp(96px,14vh,160px);--pp:clamp(24px,3vw,48px);}
 .pst-in{position:relative;max-width:920px}
-.pst-in::before,.pst-in::after{content:"";position:absolute;top:-100vh;bottom:-100vh;width:var(--sw);background:var(--line);pointer-events:none}
+.pst-in::before,.pst-in::after{content:"";position:absolute;top:-100vh;bottom:0;width:var(--sw);background:var(--line);pointer-events:none}
 .pst-in::before{left:0}.pst-in::after{right:0}
 .pst-r{position:relative;padding:var(--pp)}
 .pst-r::before,.pst-r:last-child::after{content:"";position:absolute;left:-100vw;right:-100vw;height:var(--sw);background:var(--line);pointer-events:none}

@@ -1025,7 +1025,9 @@ document.querySelectorAll('.jb').forEach(sec => {
       cv.addEventListener('pointerleave', () => sw.hover(null));
     }
     let cur = -1;
-    const go = i => { if (i === cur) return; cur = i; cards.forEach((c, k) => c.classList.toggle('on', k === i)); if (sw) sw.go(i); };
+    let swT = 0;
+    const go = i => { if (i === cur) return; cur = i; cards.forEach((c, k) => c.classList.toggle('on', k === i));
+      if (sw) { clearTimeout(swT); swT = setTimeout(() => sw.go(cur), 300); } };   /* Bild folgt 300 ms nach dem Text; schnelles Scrollen zählt nur die letzte Karte */
     /* Wechsel, kurz bevor die Mitte der nächsten (bzw. vorigen) Karte die Bildschirmmitte erreicht (62 % bzw. 38 % der Höhe) */
     const mid = c => { const r = c.getBoundingClientRect(); return r.top + r.height / 2; };
     const pick = () => { const r = sec.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
