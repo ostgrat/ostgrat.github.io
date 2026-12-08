@@ -92,7 +92,7 @@ blocks:
   - label: Today
     title: 65 people, one team.
     text: Attackers and defenders at the same table, for mid-sized companies and industry across Austria.
-    image: /uploads/start/team-gruppe.jpg
+    image: /uploads/start/team-quadrat.jpg
     imageAlt: The Ostgrat team outside the office in Linz
 - type: nis2
   ansicht: /uploads/bloecke/start-nis2.jpg

@@ -83,7 +83,7 @@ blocks:
   steps:
   - title: Set the objective
     text: With a few insiders from your management, the White Team, we agree on objective, limits and an emergency contact. What is off limits stays off limits.
-    image: /uploads/start/team-gruppe.jpg
+    image: /uploads/start/team-quadrat.jpg
     imageAlt: Group of people in front of a building
   - title: Attack
     text: For two to six weeks we work our way from first access to the objective – via phishing, vulnerabilities or the front door. Every step is logged.

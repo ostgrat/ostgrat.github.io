@@ -91,7 +91,7 @@ blocks:
   - label: Heute
     title: 65 Menschen, ein Team.
     text: Angreifer und Verteidiger am selben Tisch, für Mittelstand und Industrie in ganz Österreich.
-    image: /uploads/start/team-gruppe.jpg
+    image: /uploads/start/team-quadrat.jpg
     imageAlt: Das Ostgrat-Team vor dem Büro in Linz
 - type: nis2
   ansicht: /uploads/bloecke/start-nis2.jpg

@@ -83,7 +83,7 @@ blocks:
   steps:
   - title: Ziel festlegen
     text: Mit wenigen Eingeweihten aus Ihrer Geschäftsführung, dem White Team, legen wir Ziel, Grenzen und Notfallkontakt fest. Was tabu ist, bleibt tabu.
-    image: /uploads/start/team-gruppe.jpg
+    image: /uploads/start/team-quadrat.jpg
     imageAlt: Gruppe von Menschen vor einem Gebäude
   - title: Angreifen
     text: Zwei bis sechs Wochen arbeiten wir uns vom ersten Zugang bis zum Ziel vor – über Phishing, Schwachstellen oder die Tür. Jeder Schritt wird protokolliert.
