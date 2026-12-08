@@ -70,27 +70,27 @@ blocks:
   steps:
   - label: '2012'
     title: Zwei Pentester, ein Büro in Linz.
-    text: Martin Steiner und Stefan Mayrhofer gründen Ostgrat, weil sie Lücken nicht nur aufschreiben, sondern schließen wollen.
+    text: Martin Steiner und Stefan Mayrhofer testen seit über zehn Jahren Banken, Versorger und Industriebetriebe im deutschsprachigen Raum. 2012 gründen sie eine eigene Firma, die Lücken nicht nur meldet, sondern schließt.
     image: /uploads/start/sv-pentest.jpg
     imageAlt: Code auf einem Bildschirm bei einem Penetrationstest
   - label: '2016'
-    title: Das eigene SOC.
-    text: Seitdem wacht ein Team in Linz rund um die Uhr über die Systeme unserer Kunden – ohne Callcenter dazwischen.
+    title: Das eigene 24/7-SOC.
+    text: 'Von Anfang an war klar: Wer Systeme absichert, muss sie auch überwachen. 2016 ist es so weit, seitdem wacht ein eigenes Team in Linz rund um die Uhr.'
     image: /uploads/start/ueberwachen.jpg
     imageAlt: Leuchtende Glasfaserenden vor dunklem Hintergrund
   - label: '2019'
     title: Ab in die Halle.
-    text: Mit dem OT-Team schützen wir Produktionsanlagen nach IEC 62443 – ohne die Linie anzuhalten.
+    text: Immer mehr Kunden kommen aus der Industrie, und ihre Netze reichen bis an die Steuerung. Der nächste Schritt ist ein eigenes OT-Team, das Anlagen nach IEC 62443 absichert, ohne die Linie anzuhalten.
     image: /img/industrie.jpg
     imageAlt: Produktionsanlage in einer Fabrikhalle
   - label: '2023'
-    title: Selbst geprüft.
-    text: Wir sind nach ISO 27001 zertifiziert. Was wir von unseren Kunden verlangen, lassen wir auch bei uns prüfen.
+    title: Zertifiziert nach ISO 27001.
+    text: Was wir von unseren Kunden verlangen, lassen wir auch bei uns prüfen.
     image: /uploads/start/aufbauen.jpg
     imageAlt: Serverschränke mit Verkabelung im Halbdunkel
   - label: Heute
     title: 65 Menschen, ein Team.
-    text: Angreifer und Verteidiger am selben Tisch, für Mittelstand und Industrie in ganz Österreich.
+    text: 'Angreifer und Verteidiger am selben Tisch. Und eine Regel von 2012 gilt bis heute: Was wir aufbauen, greifen wir selbst an.'
     image: /uploads/start/team-quadrat.jpg
     imageAlt: Das Ostgrat-Team vor dem Büro in Linz
 - type: nis2

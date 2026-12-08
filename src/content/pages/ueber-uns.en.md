@@ -71,27 +71,27 @@ blocks:
   steps:
   - label: '2012'
     title: Two pentesters, one office in Linz.
-    text: Martin Steiner and Stefan Mayrhofer found Ostgrat because they want to close gaps, not just write them down.
+    text: Martin Steiner and Stefan Mayrhofer have spent more than ten years testing banks, utilities and manufacturers across the German-speaking region. In 2012 they start their own company, one that closes gaps instead of just reporting them.
     image: /uploads/start/sv-pentest.jpg
     imageAlt: Code on a screen during a penetration test
   - label: '2016'
-    title: Our own SOC.
-    text: Since then a team in Linz has watched over our clients’ systems around the clock – with no call centre in between.
+    title: Our own 24/7 SOC.
+    text: 'It was clear from the start: whoever secures systems has to watch over them too. In 2016 it happens, and since then our own team in Linz has been on watch around the clock.'
     image: /uploads/start/ueberwachen.jpg
     imageAlt: Glowing fibre-optic ends against a dark background
   - label: '2019'
     title: Into the factory hall.
-    text: With the OT team we protect production plants to IEC 62443 – without stopping the line.
+    text: More and more clients come from industry, and their networks reach all the way to the controllers. The next step is our own OT team, securing plants to IEC 62443 without stopping the line.
     image: /img/industrie.jpg
     imageAlt: Production line in a factory hall
   - label: '2023'
-    title: Audited ourselves.
-    text: We are ISO 27001 certified. What we ask of our clients, we have checked at our own company too.
+    title: ISO 27001 certified.
+    text: What we ask of our clients, we have checked at our own company too.
     image: /uploads/start/aufbauen.jpg
     imageAlt: Server racks with cabling in half-light
   - label: Today
     title: 65 people, one team.
-    text: Attackers and defenders at the same table, for mid-sized companies and industry across Austria.
+    text: 'Attackers and defenders at the same table. And one rule from 2012 still applies: what we build, we attack ourselves.'
     image: /uploads/start/team-quadrat.jpg
     imageAlt: The Ostgrat team outside the office in Linz
 - type: nis2
