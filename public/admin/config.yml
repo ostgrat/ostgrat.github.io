@@ -502,6 +502,33 @@ collections:
             - { label: Text, name: text, widget: text, i18n: true }
             - { label: Bild, name: image, widget: image }
             - { label: Bildbeschreibung (Alt-Text), name: imageAlt, widget: string, i18n: true }
+        - label: Textseite
+          name: text
+          widget: object
+          description: Schlichter Text in Abschnitten (z. B. Impressum, Datenschutz), Hinweis oben als umrandete Box.
+          summary: '{{fields.heading}}'
+          fields:
+          - { label: So sieht der Block aus, name: ansicht, widget: image, default: /uploads/bloecke/start-text.jpg, readonly: true, required: false, choose_url: false }
+          - label: Hintergrund
+            name: theme
+            widget: select
+            default: dunkel
+            options:
+            - { label: Dunkel, value: dunkel }
+            - { label: Hell, value: hell }
+            hint: Beim Scrollen blendet die Seite in diese Farbe über.
+          - { label: Überschrift, name: heading, widget: string, i18n: true }
+          - { label: Hinweis (Box oben), name: hinweis, widget: text, i18n: true, required: false, hint: '**fett**, [Link](https://…); Zeilenumbruch = neue Zeile' }
+          - { label: Sprungmarke, name: anchor, widget: string, required: false }
+          - label: Abschnitte
+            name: sections
+            widget: list
+            i18n: duplicate
+            label_singular: Abschnitt
+            summary: '{{fields.title}}'
+            fields:
+            - { label: Zwischentitel, name: title, widget: string, i18n: true, required: false }
+            - { label: Text, name: text, widget: text, i18n: true, hint: '**fett**, [Link](https://…); Zeilenumbruch = neue Zeile, Leerzeile = neuer Absatz' }
         - label: Liste mit Filter
           name: liste
           widget: object

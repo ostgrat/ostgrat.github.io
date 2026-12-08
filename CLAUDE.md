@@ -8,7 +8,7 @@ Die Startseite besteht aus Blöcken, die im CMS sortiert, entfernt und hinzugef�
 
 | Was | Datei |
 | --- | --- |
-| HTML der Sections (18 Blöcke, inkl. Leistungs-Hero `intro`, `kacheln`, `ablauf`, `story`, `tester`, `vergleich` und `liste`) | `src/lib/home-blocks.mjs` |
+| HTML der Sections (19 Blöcke, inkl. Leistungs-Hero `intro`, `kacheln`, `ablauf`, `story`, `tester`, `vergleich`, `liste` und `text`) | `src/lib/home-blocks.mjs` |
 | SVGs der Sections | `src/lib/home-svgs.mjs` |
 | Navbar, Seitenrahmen vor den Blöcken | `src/legacy/top.html` |
 | Footer, Popups, alle Seitenskripte | `src/legacy/bottom.html` |
@@ -67,6 +67,10 @@ Deutsch ist Standard (ohne Präfix), Englisch liegt unter `/en/`.
 - **Kontakt-Section und Footer füllen den Bildschirm** unter der Navigation (`calc(100svh - 56px)`, Kontakt inkl. Abstand oben); längerer Inhalt (Handy) wächst darüber hinaus. Im Footer keine Links auf FAQ und PGP-Schlüssel.
 - **FAQ:** linker Block steht still (kein Sticky). Nach Kacheln oder Progress Section kleinerer Abstand oben (`.kc + .fq`, `.s2 + .fq`), etwa wie FAQ → Insights.
 - **Sprachwechsel** (`a.lang`): merkt sich Block (`data-bi`) und Anteil darin in `sessionStorage` und springt auf der anderen Sprache an dieselbe Stelle (Skript in `bottom.html`).
+- **Kontakt-Formular erscheint:** Die Box (`.ct-box`, eigener Hintergrund statt `background` am Formular) geht beim Reinscrollen als Strich aus der Mitte auf, erst in die Breite, dann in die Höhe (`@keyframes ctBox`, 0,7 s), dann kommen die Felder gestaffelt (ab 0,42 s, je 0,06 s), danach laufen die Rahmenlinien (0,7 s / 0,85 s Verzögerung). Alles hängt an der Klasse `lines` am Formular (gesetzt bei 85 % Bildschirmhöhe).
+- **Impressum und Datenschutz** (`/impressum/`, `/datenschutz/`; EN `/en/legal-notice/`, `/en/privacy/`): Block `text` („Textseite“: Überschrift, Hinweis als umrandete Box, Abschnitte mit Zwischentitel; `**fett**`, `[Link](url)`, Zeilenumbruch = neue Zeile), Raster wie der Blogbeitrag. Texte nach Briefing 1:1, Medieninhaber Sascha Ulreich, UID ATU78565517, Log-Speicherdauer 7 Tage. Footer und Formular-Hinweis verlinken beide Seiten, keine AGB.
+- **Echte Links (Ausnahme von „blind“):** `design@saschaulreich.at` und alles auf saschaulreich.at, dazu RIS und Datenschutzbehörde im Impressum/Datenschutz. Ostgrat-Kontakte sind erkennbar fiktiv: Telefon +43 732 000 000, FN 000000 x, UID ATU00000000.
+- **Keine Drittanbieter:** Öffentliche Seiten laden nichts von fremden Servern (Datenschutzerklärung sagt das zu). Nur das CMS unter `/admin/` spricht mit GitHub. Neue Schriften, Skripte, Embeds nur selbst gehostet.
 - **Kontakt-Section ist überall gleich** wie auf der Startseite: keine Varianten, keine seitenweisen Änderungen.
 - **Warum:** Feld `anchor`, Icon je Karte (`icon`, gleiche Phosphor-Auswahl wie Ablauf), Zeile `note` unter den Karten, Schalter `ohneLinks` (Karten als `div.why-nl`, ohne Klick); mehr als drei Karten laufen in Reihen à drei. Alle Karten: Rahmen immer sichtbar, schweben gestaffelt ein, Inhalt hebt sich beim Hover. Nur Karten mit Link bekommen beim Hover einen dickeren Rahmen (2 × `--sw`; Video-Variante weiß, einfarbig `--ln`).
 - **Leistungs-Hero (`intro`) rechts:** Text oben bündig mit dem Seitenabstand (PP Model Sans groß, erster Teil hell, Rest grau), darunter die Liste als Labels in einer umbrechenden Flexbox.

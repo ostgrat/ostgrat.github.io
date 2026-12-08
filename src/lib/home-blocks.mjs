@@ -34,7 +34,7 @@ const CERT_COLORS = [
 
 /** Standard-Farbe je Block, wenn im CMS nichts gewählt ist (entspricht dem Entwurf). */
 export const defaultTheme = {
-  hero: 'dunkel', intro: 'dunkel', kacheln: 'hell', fakten: 'hell', team: 'hell', nis2: 'hell', redteam: 'hell', ablauf: 'hell', tester: 'dunkel', vergleich: 'hell', story: 'hell', liste: 'hell', warum: 'dunkel',
+  hero: 'dunkel', intro: 'dunkel', kacheln: 'hell', fakten: 'hell', team: 'hell', nis2: 'hell', redteam: 'hell', ablauf: 'hell', tester: 'dunkel', vergleich: 'hell', story: 'hell', liste: 'hell', text: 'dunkel', warum: 'dunkel',
   services: 'dunkel', globus: 'dunkel', insights: 'dunkel', faq: 'dunkel', kontakt: 'dunkel',
 };
 
@@ -264,6 +264,15 @@ const R = {
     </div>
   </section>`; },
 
+  /* Textseite (Impressum, Datenschutz …): Raster wie ein Blogbeitrag, Hinweis als umrandete Box, Abschnitte mit Zwischentitel.
+     Text: **fett**, [Link](url), Zeilenumbruch = neue Zeile, Leerzeile = neuer Absatz */
+  text: (b, c, bi = 0) => { const para = (t) => String(t || '').trim().split(/\n\s*\n/).map((p) => `<p>${p.split('\n').map((l) => inl(l)).join('<br>')}</p>`).join('');
+    const H = bi === 0 ? 'h1' : 'h2';
+    return `<section class="tx" id="${esc(b.anchor || 'text')}" aria-labelledby="h-tx-${bi}"><div class="tx-in">
+    <div class="tx-r tx-top"><${H} id="h-tx-${bi}">${esc(b.heading)}</${H}>${b.hinweis ? `<aside class="tx-note">${para(b.hinweis)}</aside>` : ''}</div>
+    ${list(b.sections).map((x) => `<div class="tx-r">${x.title ? `<h2 class="tx-h">${esc(x.title)}</h2>` : ''}<div class="tx-b">${para(x.text)}</div></div>`).join('')}
+  </div></section>`; },
+
   /* Liste mit Filter (z. B. offene Stellen): zwei Spalten, Zeilenlinien bis zum Rahmen, Filter nach Kategorie */
   liste: (b, c, bi = 0) => { const it = list(b.items), cats = [...new Set(it.map((x) => x.kategorie).filter(Boolean))];
     return `<section class="jb" id="${esc(b.anchor || 'liste')}" aria-labelledby="h-jb-${bi}">
@@ -289,7 +298,7 @@ const R = {
       <div class="ct-r">
         <div class="ct-bgv" aria-hidden="true"><video disablepictureinpicture disableremoteplayback src="/img/verlauf-farbe.mp4" data-poster="/img/verlauf-farbe.jpg" muted loop playsinline preload="none"></video>
           ${S.kontakt[0]}</div>
-        <form class="ct-form" aria-live="polite" data-v="A">
+        <form class="ct-form" aria-live="polite" data-v="A"><span class="ct-box" aria-hidden="true"></span>
           <div class="ct-row">
             <label class="ct-f"><span class="lab">Name</span><input name="name" autocomplete="name" placeholder="Maria Huber" required></label>
             <label class="ct-f"><span class="lab">Geschäftliche E-Mail</span><input type="email" name="email" autocomplete="email" placeholder="m.huber@firma.at" required></label>

@@ -166,8 +166,8 @@ blocks:
     link: tel:+43732908700
     hot: true
   - label: Telefon
-    value: +43 732 908 100
-    link: tel:+43732908100
+    value: +43 732 000 000
+    link: tel:+43732000000
     hot: false
   - label: E-Mail
     value: kontakt@ostgrat.at
@@ -189,5 +189,5 @@ blocks:
   - NIS2 & ISO 27001
   - Noch offen – wir beraten Sie
   sendLabel: Anfrage absenden
-  legal: Wir verwenden Ihre Angaben nur, um Ihre Anfrage zu beantworten. Details in unserer [Datenschutzerklärung](#).
+  legal: Wir verwenden Ihre Angaben nur, um Ihre Anfrage zu beantworten. Details in unserer [Datenschutzerklärung](/datenschutz/).
 ---
