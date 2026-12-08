@@ -1102,8 +1102,8 @@ function cubeSwap(cv) {
     const k = RM ? 1 : 1 - Math.exp(-dt * 3);
     sb += (seg(RAW, -.28, .12) - sb) * k;   /* Aufbau läuft, während „Aufbauen“ aktiv ist, und ist deutlich vor „Angreifen“ fertig */
     const inAtk = !!cv.atk && sb > .97;   /* Treffer laufen ab „Angreifen“ (wie im Text markiert) durchgehend, solange man in der Section ist */ if (inAtk && !atk0) { atk0 = now; nextHit = now + 450; } if (!inAtk) atk0 = 0; if (P < .3) spawned = 0;   /* zurück im Aufbau: Treffer können beim nächsten Mal wieder starten */
-    sa = atk0 ? (now - atk0) / 1000 : 0;   /* Sekunden seit Beginn von Angreifen */ const MON = (cv.mon != null ? cv.mon : P > .665) ? 1 : 0;   /* Überwachen: Auslöser, sobald der dritte Punkt aktiv ist (p ≥ 2/3), dann zeitbasiert */ sc += (MON - sc) * (RM ? 1 : 1 - Math.exp(-dt * (MON < sc ? 3 : 1.2)));   /* Übergang zu Überwachen ruhiger */ sr += (lin(RAW, -.3, .72) - sr) * k;   /* Treffer erst, wenn der Würfel fertig steht */
-    sg += (MON - sg) * (RM ? 1 : 1 - Math.exp(-dt * (MON < sg ? 5 : 1.15)));   /* Raster rückt in gut einer Sekunde zusammen, verschwindet beim Zurückscrollen schnell */
+    sa = atk0 ? (now - atk0) / 1000 : 0;   /* Sekunden seit Beginn von Angreifen */ const MON = (cv.mon != null ? cv.mon : P > .665) ? 1 : 0;   /* Überwachen: Auslöser, sobald der dritte Punkt aktiv ist (p ≥ 2/3), dann zeitbasiert */ sc += (MON - sc) * (RM ? 1 : 1 - Math.exp(-dt * (MON < sc ? 3 : .85)));   /* Übergang zu Überwachen ruhig */ sr += (lin(RAW, -.3, .72) - sr) * k;   /* Treffer erst, wenn der Würfel fertig steht */
+    sg += (MON - sg) * (RM ? 1 : 1 - Math.exp(-dt * (MON < sg ? 5 : .8)));   /* Raster rückt in knapp zwei Sekunden zusammen, verschwindet beim Zurückscrollen schnell */
     const b = sb, a = sa, c = sc, t = now / 1000;
     const yawFree = (45 + 180 * sr + (RM ? 0 : 6 * Math.sin(t * .35))) * Math.PI / 180, yawEnd = 283 * Math.PI / 180;   /* nicht symmetrisch: nur leicht verdreht */
     const yaw = yawFree + (yawEnd - yawFree) * c, pitch = (35.26 + (90 - 35.26) * c) * Math.PI / 180;   /* Endbild: komplett von oben, nur leicht verdreht */   /* landet schräg und bleibt leicht isometrisch */
@@ -1121,7 +1121,7 @@ function cubeSwap(cv) {
     const na = seg(sg, .05, .45), sp2 = 2.14, SPREAD = .9;
     /* Scanlinien: nur im fertigen Endbild; laufen entlang einer Pixelreihe, zufällige Länge und Richtung */
     if (c > .8 && sg > .45 && !RM) { if (!nextScan) nextScan = now + 150; if (now > nextScan) { const cen = Math.random() < .3, gz = cen ? 0 : Math.floor(Math.random() * 5) - 2, gx = cen ? 0 : Math.floor(Math.random() * 5) - 2, j = Math.floor(Math.random() * 20), dir = Math.random() < .5 ? 1 : -1;
-        { const key = gx + ',' + gz, lk = lastAx[key]; const ax = lk && now - lk.t < 3200 ? lk.ax : Math.random() < .55; lastAx[key] = {ax, t: now}; scans.push({ax, f: (ax ? gz : gx) * sp2 - 1 + (j + .5) / 10, c0: (ax ? gx : gz) * sp2, L: .5 + Math.random() * .7, dir, t0: now, dur: 1400 + Math.random() * 900}); } nextScan = now + 70 + Math.random() * 180;   /* sehr häufig, viele gleichzeitig */ } }
+        { const key = gx + ',' + gz, lk = lastAx[key]; const ax = lk && now - lk.t < 3200 ? lk.ax : Math.random() < .55; lastAx[key] = {ax, t: now}; scans.push({ax, f: (ax ? gz : gx) * sp2 - 1 + (j + .5) / 10, c0: (ax ? gx : gz) * sp2, L: .5 + Math.random() * .7, dir, t0: now, dur: 1900 + Math.random() * 1200}); } nextScan = now + 90 + Math.random() * 220;   /* sehr häufig, viele gleichzeitig */ } }
     else { nextScan = 0; scans.length = 0; }
     const SPAN = 3.8 * sp2, SL = [], HL = [], HM = [];
     for (let i = scans.length - 1; i >= 0; i--) { const s = scans[i], u = (now - s.t0) / s.dur; if (u >= 1) { scans.splice(i, 1); continue; } const tr = 2 + s.L, hh = -1 + tr * u; SL.push({ax: s.ax, f: s.f, c0: s.c0, L: s.L, h: s.c0 + s.dir * hh, k: Math.min(1, u * 8, (1 - u) * 8), dir: s.dir}); }   /* läuft genau einmal quer durch einen Würfel */

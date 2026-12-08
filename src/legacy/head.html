@@ -2104,8 +2104,8 @@ nav a.lang span.off{opacity:.28}
 .st-lead{max-width:400px;margin:0;color:var(--mut)}
 .st-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);margin:0 calc(-1 * var(--col));border-top:var(--sw) solid var(--line);border-bottom:var(--sw) solid var(--line)}
 .st-list{list-style:none;margin:0;padding:0 0 calc(50svh - 120px);border-right:var(--sw) solid var(--line)}   /* Luft unten: die letzte Karte erreicht die Bildschirmmitte, solange das Bild klebt */
-.st-card{padding:26px clamp(28px,4vw,72px) 26px var(--col);border-bottom:var(--sw) solid var(--line);opacity:.4;transition:opacity .5s,padding .6s cubic-bezier(.2,.7,.2,1)}   /* Linien randabfallend bis zum Rahmen */
-.st-card.on{opacity:1;padding-top:46px;padding-bottom:46px}   /* auf mittlerer Höhe: etwas größer */
+.st-card{display:flex;flex-direction:column;justify-content:center;min-height:30svh;padding:36px clamp(28px,4vw,72px) 36px var(--col);border-bottom:var(--sw) solid var(--line);opacity:.4;transition:opacity .5s,min-height .6s cubic-bezier(.2,.7,.2,1)}   /* Linien randabfallend bis zum Rahmen */
+.st-card.on{opacity:1;min-height:38svh}   /* auf mittlerer Höhe: etwas größer */
 .st-y{display:flex;margin:0 0 12px}
 .st-yb{display:block;padding:.06em .16em 0;border-radius:0;background:var(--ink);color:var(--bg);font:400 calc(22px * var(--fk))/calc(1.1 * var(--fl)) var(--fh),serif;--fk:1.08;--fl:.8;--ft:0em;--lhb:1.1;letter-spacing:calc(-.01em + var(--ft));--lsb:-.01em;}   /* rechteckige Box wie die hinterlegten Überschriften der Progress Section */
 .st-yb *{background:none!important;padding:0!important;border-radius:0!important}
@@ -2124,7 +2124,7 @@ nav a.lang span.off{opacity:.28}
   .st-grid{display:block;margin:0 -12px;border:0}
   .st-list{padding:0;border-right:0}
   .st-media{display:none}
-  .st-card,.st-card.on{opacity:1;padding:0 12px 40px;border:0!important}
+  .st-card,.st-card.on{min-height:0;opacity:1;padding:0 12px 40px;border:0!important}
   .st-mimg{display:block;margin:0 -12px 22px;aspect-ratio:16/10;overflow:hidden;border-top:var(--sw) solid var(--line);border-bottom:var(--sw) solid var(--line)}
   .st-mimg img{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(1)}
 }
