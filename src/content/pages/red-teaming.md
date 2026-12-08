@@ -121,8 +121,8 @@ blocks:
   sub: 30 Minuten mit jemandem aus unserem Red Team in Linz. Vertraulich – auf Wunsch auch gegenüber Ihrer eigenen IT.
   options:
   - label: Notfall-Hotline 24/7
-    value: +43 732 908 700
-    link: tel:+43732908700
+    value: +43 732 000 001
+    link: tel:+43732000001
     hot: true
   - label: Telefon
     value: +43 732 000 000

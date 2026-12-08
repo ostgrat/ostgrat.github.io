@@ -1808,6 +1808,10 @@ nav a.lang span.off{opacity:.28}
 .pst-body a{color:var(--red);text-decoration:underline;text-decoration-thickness:var(--sw);text-underline-offset:3px}
 .pst-back{margin:72px 0 0}   /* Standard-Button (.cta) */
 @media(max-width:900px){.pst{padding:120px 28px 110px}.pst-facts{grid-template-columns:1fr}.pst-facts div+div{padding-left:0;border-left:0;border-top:var(--sw) solid var(--line)}.pst-res div+div{padding-left:0;border-left:0}}
+/* Schmale Handys: lange Wörter in Überschriften trennen statt aus dem Bildschirm laufen; Kontakt-Optionen untereinander */
+@media(max-width:600px){h1,h2,h3{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}}
+@media(max-width:400px){h1 span,h2 span,h3 span{white-space:normal!important}h1,h2,h3{overflow-wrap:anywhere}}   /* auch in Buchstaben zerlegte Überschriften dürfen notfalls im Wort umbrechen */
+@media(max-width:400px){.ct .ct-opts li{grid-template-columns:1fr;gap:4px}}
 /* Textseite (Impressum, Datenschutz): Raster wie der Blogbeitrag */
 .tx{position:relative;z-index:1;overflow:hidden;padding:clamp(80px,11vh,120px) var(--col) clamp(96px,14vh,160px);--pp:clamp(24px,3vw,48px);}
 .tx-in{position:relative;max-width:920px}
@@ -2145,6 +2149,7 @@ nav a.lang span.off{opacity:.28}
   .rev-flat:not([data-theme=hell]) a.why-card:hover::after{opacity:0}
 }
 @media(max-width:900px){:root{--h2s:31px;}}   /* mobil: H2 klein = H2 */
+@media(max-width:360px){:root{--h2:28px;--h2s:28px;}}   /* sehr schmale Handys (320 px): lange Wörter wie „Produktionssicherheit“ passen ganz in die Zeile */
 
 /* Hinweis „Beispielprojekt“: über dem Notfall-Button, gleicher Randabstand, Abstand zum Button = Abstand des Buttons zum unteren Rand */
 .demo{--e:max(var(--frame),12px);position:fixed;z-index:9500;left:var(--e);bottom:calc(var(--e) * 2 + 40px);width:min(360px,calc(100vw - 2 * var(--e)));box-sizing:border-box;padding:18px 20px 20px;background:var(--bg);color:var(--ink);border:var(--sw) solid var(--line);

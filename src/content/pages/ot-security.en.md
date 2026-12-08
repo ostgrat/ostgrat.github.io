@@ -162,8 +162,8 @@ blocks:
   sub: 30 minutes with someone from our team in Linz. No obligation and confidential.
   options:
   - label: Emergency hotline 24/7
-    value: +43 732 908 700
-    link: tel:+43732908700
+    value: +43 732 000 001
+    link: tel:+43732000001
     hot: true
   - label: Phone
     value: +43 732 000 000
