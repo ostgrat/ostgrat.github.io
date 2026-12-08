@@ -1018,7 +1018,7 @@ document.querySelectorAll('.jb').forEach(sec => {
     const cards = [...sec.querySelectorAll('.st-card')], cv = sec.querySelector('.st-cv');
     if (!cards.length) return;
     let srcs = []; try { srcs = JSON.parse(cv && cv.dataset.srcs || '[]'); } catch (_) {}
-    const sw = cv && srcs.length ? pixSwap(cv, srcs) : null;
+    const sw = cv && srcs.length ? pixSwap(cv, srcs, {skip: true}) : null;   /* schnelles Scrollen: Zwischenbilder überspringen */
     if (sw) {
       new ResizeObserver(() => sw.resize()).observe(cv);
       cv.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const r = cv.getBoundingClientRect(); sw.hover(e.clientX - r.left, e.clientY - r.top); });
@@ -1186,12 +1186,12 @@ function cubeSwap(cv) {
   new IntersectionObserver(([e]) => { vis = e.isIntersecting; if (vis && !raf) { last = 0; raf = requestAnimationFrame(frame); } }, {rootMargin: '100px'}).observe(cv);
   return api;
 }
-function pixSwap(cv, srcs) {
+function pixSwap(cv, srcs, opt = {}) {
   const g = cv.getContext('2d'), CELL = 13, DUR = 1150;
   const imgs = srcs.map(s => { const im = new Image(); im.src = s; im.decoding = 'async'; return im; });
   let w = 0, h = 0, r = 1, cs = 0, cols = 0, rows = 0, rnd = [], mos = [], from = 0, to = 0, t0 = -1, raf = 0, target = 0, dur = DUR;
-  /* Wechsel laufen immer einzeln nacheinander – auch bei schnellem Scrollen wird keiner übersprungen, nur etwas zügiger */
-  const step = () => { from = to; to += Math.sign(target - to); dur = Math.abs(target - to) > 0 ? DUR * .7 : DUR; t0 = performance.now(); if (!raf) raf = requestAnimationFrame(draw); };
+  /* Standard: Wechsel laufen einzeln nacheinander, bei schnellem Scrollen nur etwas zügiger. opt.skip (Story): nach dem laufenden Wechsel direkt zum Ziel, keine Zwischenbilder */
+  const step = () => { from = to; to = opt.skip ? target : to + Math.sign(target - to); dur = Math.abs(target - to) > 0 ? DUR * .7 : DUR; t0 = performance.now(); if (!raf) raf = requestAnimationFrame(draw); };
   const crop = im => { const ir = im.naturalWidth / im.naturalHeight, br = w / h; let sw = im.naturalWidth, sh = im.naturalHeight, sx = 0, sy = 0;
     if (ir > br) { sw = sh * br; sx = (im.naturalWidth - sw) / 2; } else { sh = sw / br; sy = (im.naturalHeight - sh) / 2; } return [sx, sy, sw, sh]; };
   const ready = im => im.complete && im.naturalWidth;

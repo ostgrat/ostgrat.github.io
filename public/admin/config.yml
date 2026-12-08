@@ -35,7 +35,7 @@ collections:
       - &title { label: Titel, name: title, widget: string, i18n: true }
       - &urlslug { label: "Adresse (nur auf Englisch ausfüllen)", name: urlSlug, widget: string, required: false, i18n: true, hint: "Englische Adresse, z. B. downtime-is-not-a-patch-plan. Leer = deutscher Dateiname." }
       - &date { label: Datum, name: date, widget: datetime, time_format: false, format: "YYYY-MM-DD", i18n: duplicate }
-      - &author { label: Autor:in, name: author, widget: string, i18n: duplicate }
+      - &author { label: Autor:in, name: author, widget: select, options: [Martin Steiner, Stefan Mayrhofer, Lena Hofbauer], default: Martin Steiner, i18n: duplicate, hint: 'Höchstens drei Autor:innen; Rolle steht in src/lib/blog.ts.' }
       - &category
         label: Thema
         name: category

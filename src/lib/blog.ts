@@ -12,6 +12,13 @@ export const categories = {
 } as const;
 
 /** Beitragsarten = Unterordner von src/content/blog. */
+/** Autor:innen des Blogs (höchstens drei): Name → Rolle. Auswahl im CMS in public/admin/config.yml. */
+export const authors: Record<string, string> = {
+  'Martin Steiner': 'Gründer & CEO',
+  'Stefan Mayrhofer': 'Gründer & CTO',
+  'Lena Hofbauer': 'Head of Red Team',
+};
+
 export const types = {
   artikel: 'Artikel',
   warnungen: 'Sicherheitswarnung',
