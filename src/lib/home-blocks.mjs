@@ -256,7 +256,7 @@ const R = {
   story: (b, c, bi = 0) => { const st = list(b.steps); return `<section class="st" id="${esc(b.anchor || 'geschichte')}" aria-labelledby="h-st-${bi}">
     <div class="st-hd"><h2 id="h-st-${bi}">${esc(b.heading)}${b.headingAccent ? ` <em class="red">${esc(b.headingAccent)}</em>` : ''}</h2>${b.text ? `<p class="st-lead">${inl(b.text)}</p>` : ''}</div>
     <div class="st-grid">
-      <ol class="st-list">${st.map((m, i) => `<li class="st-card${i ? '' : ' on'}" data-n="${i}"><figure class="st-mimg"><img src="${img(m.image, c.asset)}" alt="${esc(m.imageAlt)}" loading="lazy"></figure><p class="st-y"><span class="st-yb">${esc(m.label)}</span></p><h3>${esc(m.title)}</h3><p class="st-p">${inl(m.text)}</p></li>`).join('')}</ol>
+      <ol class="st-list">${st.map((m, i) => `<li class="st-card${i ? '' : ' on'}" data-n="${i}"><figure class="st-mimg"><img src="${img(m.image, c.asset)}" alt="${esc(m.imageAlt)}" loading="lazy"></figure><p class="st-y"><span class="st-yb">${esc(m.label)}</span></p><div class="st-x"><div><h3>${esc(m.title)}</h3><p class="st-p">${inl(m.text)}</p></div></div></li>`).join('')}</ol>
       <div class="st-media" aria-hidden="true"><div class="st-frame">
         <i class="st-ln h t"></i><i class="st-ln h b"></i><i class="st-ln v l"></i><i class="st-ln v r"></i>
         <canvas class="st-cv" data-srcs="${esc(JSON.stringify(st.map((m) => img(m.image, c.asset))))}"></canvas>

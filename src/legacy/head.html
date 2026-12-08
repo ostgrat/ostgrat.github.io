@@ -2104,11 +2104,19 @@ nav a.lang span.off{opacity:.28}
 .st-lead{max-width:400px;margin:0;color:var(--mut)}
 .st-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);margin:0 calc(-1 * var(--col));border-top:var(--sw) solid var(--line);border-bottom:var(--sw) solid var(--line)}
 .st-list{list-style:none;margin:0;padding:0 0 calc(50svh - 120px);border-right:var(--sw) solid var(--line)}   /* Luft unten: die letzte Karte erreicht die Bildschirmmitte, solange das Bild klebt */
-.st-card{display:flex;flex-direction:column;justify-content:center;min-height:30svh;padding:36px clamp(28px,4vw,72px) 36px var(--col);border-bottom:var(--sw) solid var(--line);opacity:.4;transition:opacity .5s,min-height .6s cubic-bezier(.2,.7,.2,1)}   /* Linien randabfallend bis zum Rahmen */
-.st-card.on{opacity:1;min-height:38svh}   /* auf mittlerer Höhe: etwas größer */
-.st-y{display:flex;margin:0 0 12px}
-.st-yb{display:block;padding:.06em .16em 0;border-radius:0;background:var(--ink);color:var(--bg);font:400 calc(22px * var(--fk))/calc(1.1 * var(--fl)) var(--fh),serif;--fk:1.08;--fl:.8;--ft:0em;--lhb:1.1;letter-spacing:calc(-.01em + var(--ft));--lsb:-.01em;}   /* rechteckige Box wie die hinterlegten Überschriften der Progress Section */
+.st-card{display:flex;flex-direction:column;justify-content:center;min-height:22svh;padding:32px clamp(28px,4vw,72px) 32px var(--col);border-bottom:var(--sw) solid var(--line);transition:min-height .7s cubic-bezier(.2,.7,.2,1)}   /* zu: nur die Jahreszahl groß; Linien randabfallend bis zum Rahmen */
+.st-card.on{min-height:52svh}   /* auf mittlerer Höhe: deutlich größer, Titel und Text kommen dazu */
+.st-y{display:flex;margin:0}
+.st-yb{display:block;padding:0;background:transparent;color:var(--mut);font:400 calc(clamp(48px,4.6vw,72px) * var(--fk))/calc(1 * var(--fl)) var(--fh),serif;--fk:1.08;--fl:.8;--ft:0em;--lhb:1;letter-spacing:calc(-.025em + var(--ft));--lsb:-.025em;transition:font-size .6s cubic-bezier(.2,.7,.2,1),padding .6s cubic-bezier(.2,.7,.2,1),background-color .4s,color .4s}
+.st-card.on .st-yb{padding:.06em .16em 0;background:var(--ink);color:var(--bg);font-size:calc(22px * var(--fk))}   /* aktiv: klein und hinterlegt wie die Überschriften der Progress Section */
 .st-yb *{background:none!important;padding:0!important;border-radius:0!important}
+.st-x{display:grid;grid-template-rows:0fr;transition:grid-template-rows .7s cubic-bezier(.2,.7,.2,1)}
+.st-x > div{overflow:hidden;min-height:0}
+.st-card.on .st-x{grid-template-rows:1fr}
+.st-x h3,.st-x .st-p{opacity:0;filter:blur(8px);translate:0 22px;transition:opacity .45s,filter .45s,translate .45s}
+.st-card.on .st-x h3,.st-card.on .st-x .st-p{opacity:1;filter:none;translate:0 0;transition:opacity .7s,filter .7s,translate .9s cubic-bezier(.2,.7,.2,1)}
+.st-card.on .st-x h3{transition-delay:.18s}.st-card.on .st-x .st-p{transition-delay:.3s}   /* gestaffelt nach oben, wie bei den anderen Karten */
+.st-x h3{padding-top:14px}
 .st-card h3{margin:0;max-width:18ch;font:400 calc(clamp(24px,2.2vw,32px) * var(--fk))/calc(1.08 * var(--fl)) var(--fh),serif;--fk:1.08;--fl:.8;--ft:0em;--lhb:1.08;letter-spacing:calc(-.025em + var(--ft));--lsb:-.025em;color:var(--ink)}
 .st-p{max-width:420px;margin:0;padding-top:12px;color:var(--mut)}
 .st-mimg{display:none}
@@ -2125,10 +2133,13 @@ nav a.lang span.off{opacity:.28}
   .st-list{padding:0;border-right:0}
   .st-media{display:none}
   .st-card,.st-card.on{min-height:0;opacity:1;padding:0 12px 40px;border:0!important}
+  .st-yb,.st-card.on .st-yb{padding:.06em .16em 0;background:var(--ink);color:var(--bg);font-size:calc(22px * var(--fk))}
+  .st-x,.st-card.on .st-x{grid-template-rows:1fr}
+  .st-x h3,.st-x .st-p{opacity:1;filter:none;translate:none}
   .st-mimg{display:block;margin:0 -12px 22px;aspect-ratio:16/10;overflow:hidden;border-top:var(--sw) solid var(--line);border-bottom:var(--sw) solid var(--line)}
   .st-mimg img{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(1)}
 }
-@media(prefers-reduced-motion:reduce){.st-card{transition:none}}
+@media(prefers-reduced-motion:reduce){.st-card,.st-yb,.st-x,.st-x h3,.st-x .st-p{transition:none!important}}
 
 /* Linien über Verläufen haben immer die Hintergrundfarbe der Section */
 :root,[data-theme=dunkel]{--vl:var(--p-dk,#0f0e12);}
