@@ -298,7 +298,7 @@ const R = {
       <div class="ct-r">
         <div class="ct-bgv" aria-hidden="true"><video disablepictureinpicture disableremoteplayback src="/img/verlauf-farbe.mp4" data-poster="/img/verlauf-farbe.jpg" muted loop playsinline preload="none"></video>
           ${S.kontakt[0]}</div>
-        <form class="ct-form" aria-live="polite" data-v="A"><span class="ct-box" aria-hidden="true"></span>
+        <form class="ct-form" method="dialog" aria-live="polite" data-v="A"><span class="ct-box" aria-hidden="true"></span>
           <div class="ct-row">
             <label class="ct-f"><span class="lab">Name</span><input name="name" autocomplete="name" placeholder="Maria Huber" required></label>
             <label class="ct-f"><span class="lab">Geschäftliche E-Mail</span><input type="email" name="email" autocomplete="email" placeholder="m.huber@firma.at" required></label>

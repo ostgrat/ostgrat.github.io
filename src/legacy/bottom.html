@@ -19,7 +19,7 @@
           <div><p class="lab fo-h">Unternehmen</p><ul><li><a href="/ueber-uns/">Über uns</a></li><li><a href="/branchen/">Branchen</a></li><li><a href="/karriere/">Karriere</a></li><li><a href="#kontakt">Kontakt</a></li></ul></div>
           <div><p class="lab fo-h">Wissen</p><ul><li><a href="/blog/">News &amp; Insights</a></li><li><a href="/nis2-check/">NIS2-Check</a></li></ul></div>
         </div>
-        <form class="fo-nl fq-box" novalidate><label class="lab fo-h" for="fonl">Newsletter</label><p>Das Lagebild für den Mittelstand – einmal im Monat.</p>
+        <form class="fo-nl fq-box" method="dialog" novalidate><label class="lab fo-h" for="fonl">Newsletter</label><p>Das Lagebild für den Mittelstand – einmal im Monat.</p>
           <div class="fo-nf"><input id="fonl" type="email" required placeholder="name@firma.at" autocomplete="email"><button type="submit" aria-label="Anmelden"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></button></div>
           <small class="fo-ok" hidden>Danke! Verschickt wurde nichts – Ostgrat ist ein fiktives Projekt, bei dem ich mich mit Logo & Webdesign ausgetobt habe. Unverkennbares Marken- & Webdesign gibt es bei mir: <a href="https://saschaulreich.at" target="_blank" rel="noopener">saschaulreich.at</a></small></form>
       </div>
@@ -993,24 +993,6 @@ document.querySelectorAll('.jb').forEach(sec => {
   lay();
 });
 
-/* ---------- Sprachwechsel: in der anderen Sprache an derselben Stelle weiterlesen (Block + Anteil darin, sonst Pixel) ---------- */
-{
-  const KEY = 'ostLangPos';
-  document.addEventListener('click', e => {
-    const a = e.target.closest && e.target.closest('a.lang'); if (!a) return;
-    const y = scrollY + 56; let pos = {};
-    document.querySelectorAll('[data-bi]').forEach(el => { const r = el.getBoundingClientRect(), top = r.top + scrollY; if (top <= y && r.height) pos = {bi: el.dataset.bi, f: (y - top) / r.height}; });
-    try { sessionStorage.setItem(KEY, JSON.stringify({to: new URL(a.href, location.href).pathname, y: scrollY, ...pos})); } catch (_) {}
-  }, true);
-  let st = null; try { st = JSON.parse(sessionStorage.getItem(KEY) || 'null'); } catch (_) {}
-  if (st && st.to === location.pathname) {
-    try { sessionStorage.removeItem(KEY); } catch (_) {}
-    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-    const go = () => { const el = st.bi != null && document.querySelector(`[data-bi="${st.bi}"]`);
-      scrollTo({top: el ? el.getBoundingClientRect().top + scrollY + st.f * el.offsetHeight - 56 : st.y, behavior: 'instant'}); };
-    go(); addEventListener('load', go); setTimeout(go, 500);
-  }
-}
 
 /* ---------- Story: aktiv wird eine Karte, sobald ihre Mitte die Bildschirmmitte erreicht (sie wächst); rechts wechselt das Bild per Pixel-Welle ---------- */
 {
