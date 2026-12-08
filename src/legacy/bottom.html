@@ -1026,12 +1026,12 @@ document.querySelectorAll('.jb').forEach(sec => {
     }
     let cur = -1;
     const go = i => { if (i === cur) return; cur = i; cards.forEach((c, k) => c.classList.toggle('on', k === i)); if (sw) sw.go(i); };
-    /* Wechsel genau, wenn die Mitte der nächsten (bzw. vorigen) Karte die Bildschirmmitte erreicht */
+    /* Wechsel, kurz bevor die Mitte der nächsten (bzw. vorigen) Karte die Bildschirmmitte erreicht (62 % bzw. 38 % der Höhe) */
     const mid = c => { const r = c.getBoundingClientRect(); return r.top + r.height / 2; };
     const pick = () => { const r = sec.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
-      const m = innerHeight / 2; let k = Math.max(0, cur);
-      while (k < cards.length - 1 && mid(cards[k + 1]) <= m) k++;
-      while (k > 0 && mid(cards[k - 1]) >= m) k--;
+      const dn = innerHeight * .62, up = innerHeight * .38; let k = Math.max(0, cur);   /* etwas vor der Mitte umspringen */
+      while (k < cards.length - 1 && mid(cards[k + 1]) <= dn) k++;
+      while (k > 0 && mid(cards[k - 1]) >= up) k--;
       go(k); };
     (window.onScrollFrame || (f => addEventListener('scroll', f, {passive: true})))(pick);
     addEventListener('resize', pick); go(0); pick();
