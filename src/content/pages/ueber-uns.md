@@ -84,7 +84,7 @@ blocks:
     image: /img/industrie.jpg
     imageAlt: Produktionsanlage in einer Fabrikhalle
   - label: '2023'
-    title: Zertifiziert nach ISO 27001.
+    title: Zertifiziert nach ISO 27001.
     text: Was wir von unseren Kunden verlangen, lassen wir auch bei uns prüfen.
     image: /uploads/start/aufbauen.jpg
     imageAlt: Serverschränke mit Verkabelung im Halbdunkel

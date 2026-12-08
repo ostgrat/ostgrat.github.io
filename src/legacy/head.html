@@ -1769,16 +1769,14 @@ nav a.lang span.off{opacity:.28}
 .pst-meta{margin:28px 0 0;color:var(--mut);font-size:calc(var(--fs-p) * var(--fk))}.pst-meta b{color:var(--ink);font-weight:500}
 .pst-bc{margin:0 0 28px}.pst-bc ol{display:flex;flex-wrap:wrap;gap:6px 10px;margin:0;padding:0;list-style:none;font-size:calc(14px * var(--fk));color:var(--mut)}
 .pst-bc li{display:flex;gap:10px}.pst-bc li+li::before{content:"/";opacity:.5}.pst-bc a{color:var(--mut);transition:color .2s}.pst-bc a:hover{color:var(--ink)}.pst-bc [aria-current]{color:var(--ink)}
-.pst-demo{margin:0 0 48px;max-width:640px;padding:12px 16px 13px;background:var(--p-acc,#f0704f);color:var(--p-dk,#0f0e12)}   /* Hinweis Beispielprojekt: klein, aber auffällig */
+.pst-demo{margin:0 0 40px;max-width:640px;padding:12px 16px 13px;border:var(--sw) solid var(--red);background:color-mix(in srgb,var(--red) 7%,transparent);color:var(--ink)}   /* Hinweis Beispielprojekt: klein, umrandet wie die Infobox im Text */
 .pst-demo p{margin:0;font-size:calc(14px * var(--fk));line-height:calc(1.45 * var(--fl));--lhb:1.45;}
-.pst-demo b{font-weight:600}.pst-demo a{color:inherit;text-decoration:underline;text-decoration-thickness:var(--sw);text-underline-offset:3px;white-space:nowrap}.pst-demo a::after{content:" →"}
+.pst-demo b{font-weight:500;color:var(--red)}.pst-demo a{color:var(--red);text-decoration:underline;text-decoration-thickness:var(--sw);text-underline-offset:3px;white-space:nowrap}.pst-demo a::after{content:" →"}
 .pst-flag{display:inline-flex;align-items:center;gap:8px;height:26px;padding:0 10px;background:var(--red);color:var(--bg)}
 .pst-flag > i{width:6px;height:6px;background:currentColor}   /* nur das Quadrat, nicht die Buchstaben-<i> */
 .pst-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:56px 0 0;border-top:var(--sw) solid var(--line);border-bottom:var(--sw) solid var(--line)}
 .pst-facts div{padding:20px 20px 20px 0}.pst-facts div+div{padding-left:20px;border-left:var(--sw) solid var(--line)}
 .pst-facts-w{grid-template-columns:repeat(2,minmax(0,1fr))}   /* Warnung: Kennung | Schweregrad, darunter Betroffen über die ganze Breite */
-.pst-facts .wide{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:0;border-left:0!important;border-top:var(--sw) solid var(--line)}
-.pst-facts .wide dt{margin:0;padding:20px 20px 20px 0}.pst-facts .wide dd{padding:20px 0 20px 20px;border-left:var(--sw) solid var(--line)}
 .pst dt{margin:0 0 8px;color:var(--mut);font-size:calc(13px * var(--fk));letter-spacing:calc(.1em + var(--ft));--lsb:.1em;text-transform:uppercase}
 .pst dd{margin:0;color:var(--ink)}.pst dd ul{margin:0;padding:0;list-style:none}.pst dd li+li{margin-top:4px}
 .pst .mono{font-family:var(--fb),system-ui,sans-serif;--fk:.88;--fl:1.17;--ft:.01em;}   /* früher Mono: alles außer Erode ist PP Model Sans */
@@ -1801,7 +1799,37 @@ nav a.lang span.off{opacity:.28}
 .pst-body strong{color:var(--ink);font-weight:500}.pst-body li::marker{color:var(--red)}
 .pst-body a{color:var(--red);text-decoration:underline;text-decoration-thickness:var(--sw);text-underline-offset:3px}
 .pst-back{margin:72px 0 0}   /* Standard-Button (.cta) */
-@media(max-width:900px){.pst{padding:120px 28px 110px}.pst-facts{grid-template-columns:1fr}.pst-facts div+div{padding-left:0;border-left:0;border-top:var(--sw) solid var(--line)}.pst-facts-w{grid-template-columns:1fr 1fr}.pst-facts-w > div:nth-child(2){padding-left:20px;border-left:var(--sw) solid var(--line);border-top:0}.pst-facts .wide{grid-template-columns:1fr}.pst-facts .wide dt{padding-bottom:0}.pst-facts .wide dd{padding:8px 0 20px;border-left:0}.pst-res div+div{padding-left:0;border-left:0}}
+@media(max-width:900px){.pst{padding:120px 28px 110px}.pst-facts{grid-template-columns:1fr}.pst-facts div+div{padding-left:0;border-left:0;border-top:var(--sw) solid var(--line)}.pst-res div+div{padding-left:0;border-left:0}}
+/* Blogbeitrag als Raster: Spalte mit Linien links/rechts über die ganze Höhe, jede Zeile mit Linie bis zum Rahmen; Inhalt beginnt weiter oben */
+.pst{overflow:hidden;padding:clamp(80px,11vh,120px) var(--col) clamp(96px,14vh,160px);--pp:clamp(24px,3vw,48px);}
+.pst-in{position:relative;max-width:920px}
+.pst-in::before,.pst-in::after{content:"";position:absolute;top:-100vh;bottom:-100vh;width:var(--sw);background:var(--line);pointer-events:none}
+.pst-in::before{left:0}.pst-in::after{right:0}
+.pst-r{position:relative;padding:var(--pp)}
+.pst-r::before,.pst-r:last-child::after{content:"";position:absolute;left:-100vw;right:-100vw;height:var(--sw);background:var(--line);pointer-events:none}
+.pst-r::before{top:0}.pst-r:last-child::after{bottom:0}
+.pst-r.pst-top{padding-top:var(--pp)}
+.pst-r0{padding:0}
+.pst-bc{margin:0 0 24px}
+.pst-fig{margin:0;border:0}
+.pst-facts,.pst-facts-w{margin:0;border:0}
+.pst-facts div,.pst-facts div+div{padding:22px var(--pp)}
+.pst-facts .wide{grid-column:1/-1;border-left:0!important;border-top:var(--sw) solid var(--line)}   /* Betroffen: ein Feld über die ganze Breite */
+.pst-res{margin:0;border:0}.pst-res div,.pst-res div+div{padding:28px var(--pp)}
+.pst-steps{margin:0}
+.pst-todo{margin:0 0 48px;max-width:64ch}   /* Infobox bündig mit dem Text, nicht mit dem Bild */
+.pst-body{margin:0}
+.pst-back{margin:0}
+@media(max-width:900px){
+  .pst{padding:72px 16px 96px;--pp:12px;}
+  .pst-in::before,.pst-in::after{display:none}   /* Seitenlinien übernehmen */
+  .pst-r{padding:28px 12px}.pst-r0{padding:0}
+  .pst-facts{grid-template-columns:1fr}.pst-facts-w{grid-template-columns:1fr 1fr}
+  .pst-facts div,.pst-facts div+div{padding:18px 12px}
+  .pst-facts:not(.pst-facts-w) div+div{border-left:0;border-top:var(--sw) solid var(--line)}
+  .pst-facts-w > div:nth-child(2){border-left:var(--sw) solid var(--line);border-top:0}
+  .pst-res div,.pst-res div+div{padding:22px 12px;border-left:0}
+}
 
 /* Fakten: Kurve rückt näher an den Inhalt (rechts ist über ihr frei) */
 @media(min-width:901px){.why .why-fig{margin-top:calc(-1 * clamp(130px,20vh,220px))!important;min-height:clamp(340px,44vh,440px);pointer-events:none}}

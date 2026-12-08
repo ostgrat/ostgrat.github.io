@@ -20,22 +20,26 @@ const factHtml = facts.filter(Boolean).join('');
 const role = authors[d.author];
 /* Hinweis: fiktives Projekt. Link auf Saschas Website (Artikel über den Aufbau dieser Seite, sobald es ihn gibt) */
 const DEMO_URL = 'https://saschaulreich.at/';
+const fig = svg || d.cover ? `<div class="pst-r pst-r0"><figure class="pst-fig">${svg || `<img src="${e(d.cover)}" alt="">`}</figure></div>` : '';
+const todo = post.type === 'warnungen' && d.actions?.length ? `<section class="pst-todo"><h2>Was Sie jetzt tun sollten</h2><ol>${d.actions.map((a: string) => `<li>${e(a)}</li>`).join('')}</ol></section>` : '';
+/* Reihenfolge: Kopf → Bild → Tabelle → Ergebnisse/Schritte → Text (Infobox bündig mit dem Text) → Button; jede Zeile mit Linie bis zum Rahmen */
 const html = `<section class="pst ${post.type}" data-bi="0" data-block="beitrag" data-theme="dunkel" aria-labelledby="h-post">
   <article class="pst-in">
-    <div class="pst-bc" role="navigation" aria-label="Brotkrumen"><ol><li><a href="/">Startseite</a></li><li><a href="/blog/">News & Insights</a></li><li><span aria-current="page">${types[post.type]}</span></li></ol></div>
-    <aside class="pst-demo"><p><b>Beispielartikel.</b> Ostgrat ist ein fiktives Projekt, bei dem ich mich mit Logo & Webdesign ausgetobt habe – Personen, Zahlen und Fälle sind erfunden. <a href="${DEMO_URL}" target="_blank" rel="noopener">Wie diese Website aufgebaut ist</a></p></aside>
-    <div class="pst-hd">
-      <p class="pst-lab">${post.alert ? '<span class="pst-flag"><i></i>Sicherheitswarnung</span>' : `${types[post.type]} · ${categories[post.cat]}`}</p>
-      <h1 id="h-post">${e(d.title)}</h1>
-      <p class="pst-meta"><b>${e(d.author)}</b>${role ? `, ${e(role)}` : ''} · ${formatDate(d.date, post.lang)}</p>
+    <div class="pst-r pst-top">
+      <div class="pst-bc" role="navigation" aria-label="Brotkrumen"><ol><li><a href="/">Startseite</a></li><li><a href="/blog/">News & Insights</a></li><li><span aria-current="page">${types[post.type]}</span></li></ol></div>
+      <aside class="pst-demo"><p><b>Beispielartikel.</b> Ostgrat ist ein fiktives Projekt, bei dem ich mich mit Logo & Webdesign ausgetobt habe – Personen, Zahlen und Fälle sind erfunden. <a href="${DEMO_URL}" target="_blank" rel="noopener">Wie diese Website aufgebaut ist</a></p></aside>
+      <div class="pst-hd">
+        <p class="pst-lab">${post.alert ? '<span class="pst-flag"><i></i>Sicherheitswarnung</span>' : `${types[post.type]} · ${categories[post.cat]}`}</p>
+        <h1 id="h-post">${e(d.title)}</h1>
+        <p class="pst-meta"><b>${e(d.author)}</b>${role ? `, ${e(role)}` : ''} · ${formatDate(d.date, post.lang)}</p>
+      </div>
     </div>
-    ${factHtml ? `<dl class="pst-facts${post.type === 'warnungen' ? ' pst-facts-w' : ''}">${factHtml}</dl>` : ''}
-    ${svg || d.cover ? `<figure class="pst-fig">${svg || `<img src="${e(d.cover)}" alt="">`}</figure>` : ''}
-    ${post.type === 'warnungen' && d.actions?.length ? `<section class="pst-todo"><h2>Was Sie jetzt tun sollten</h2><ol>${d.actions.map((a: string) => `<li>${e(a)}</li>`).join('')}</ol></section>` : ''}
-    ${post.type === 'fallstudien' && d.results?.length ? `<dl class="pst-res">${d.results.map((r: any) => `<div><dt>${e(r.value)}</dt><dd>${e(r.label)}</dd></div>`).join('')}</dl>` : ''}
-    ${post.type === 'fallstudien' ? `<div class="pst-steps">${[['Ausgangslage', d.challenge], ['Vorgehen', d.approach], ['Ergebnis', d.outcome]].filter((x) => x[1]).map(([k, v]) => `<section><p class="pst-lab">${k}</p><p>${e(v)}</p></section>`).join('')}</div>` : ''}
-    <div class="pst-body">${post.rendered?.html ?? ''}</div>
-    <div class="pst-back"><a class="cta" href="/blog/"><b><span>Alle Beiträge</span></b><i>${icons.arrow}</i></a></div>
+    ${fig}
+    ${factHtml ? `<div class="pst-r pst-r0"><dl class="pst-facts${post.type === 'warnungen' ? ' pst-facts-w' : ''}">${factHtml}</dl></div>` : ''}
+    ${post.type === 'fallstudien' && d.results?.length ? `<div class="pst-r pst-r0"><dl class="pst-res">${d.results.map((r: any) => `<div><dt>${e(r.value)}</dt><dd>${e(r.label)}</dd></div>`).join('')}</dl></div>` : ''}
+    ${post.type === 'fallstudien' ? `<div class="pst-r"><div class="pst-steps">${[['Ausgangslage', d.challenge], ['Vorgehen', d.approach], ['Ergebnis', d.outcome]].filter((x) => x[1]).map(([k, v]) => `<section><p class="pst-lab">${k}</p><p>${e(v)}</p></section>`).join('')}</div></div>` : ''}
+    <div class="pst-r">${todo}<div class="pst-body">${post.rendered?.html ?? ''}</div></div>
+    <div class="pst-r"><div class="pst-back"><a class="cta" href="/blog/"><b><span>Alle Beiträge</span></b><i>${icons.arrow}</i></a></div></div>
   </article>
 </section>`;
 ---

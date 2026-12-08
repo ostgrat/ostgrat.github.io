@@ -684,7 +684,7 @@ host.addEventListener('pointermove', e => {
     mvT = performance.now();
     mouse = mouse || {s:seed(), k:1}; mouse.x = x; mouse.y = y; mouse.cx = e.clientX; mouse.cy = e.clientY;
     /* über Text (auch über Text ohne Mausereignisse wie beim Globus): Licht dimmen, damit man gut lesen kann */
-    mouse.over = !!e.target.closest('h1, h2, h3, p') || overText(e.clientX, e.clientY); return;
+    mouse.over = !!e.target.closest('h1, h2, h3, p, .pst-in') || overText(e.clientX, e.clientY); return;   /* Blogbeitrag: über dem ganzen Inhalt gedimmt */
   }
   const l = touches.get(e.pointerId); if (l) { l.x = x; l.y = y; }
 });
@@ -1234,6 +1234,7 @@ function pixSwap(cv, srcs, opt = {}) {
     },
     go(i) {
       target = i;
+      if (opt.skip && t0 >= 0) { to = target; return; }   /* Story: laufende Welle zeigt sofort das neue Ziel, kein zweiter Durchlauf */
       if (t0 < 0 && to !== target) step();
     },
     /* Zeiger über dem Bild (Leinwand-Koordinaten in CSS-Pixeln) oder null → zurück zur Mitte */
