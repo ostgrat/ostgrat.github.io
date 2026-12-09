@@ -386,7 +386,7 @@ const PAR = {
 };
 /* nur Elemente des Startseiten-Heros – auf anderen Seiten (ohne Hero) darf kein Button oder Text mitlaufen */
 { const HB = document.querySelector('[data-block="hero"]'), q = s => HB && HB.querySelector(s);
-  if (HB) PAR.hero = [...HB.querySelectorAll('h1 .ln'), q('.hero-k'), q('.copy .lead'), q('.cta'), q('.h2m')]; }
+  /* Hero-Parallax entfernt: Hero-Inhalte scrollen normal mit (PAR.hero bleibt leer) */ void q; }
 const CSSPAR = !reduce && window.CSS && CSS.supports('animation-timeline: scroll()');
 if (CSSPAR) {
   PAR.hero.forEach((el, i) => { if (!el) return; el.classList.add('stg'); el.style.setProperty('--d', PAR.stag[i]); });
@@ -1590,7 +1590,7 @@ nav.addEventListener('click', e => { if (e.target.closest('a')) setTimeout(() =>
     const wide = W >= 900;
     R = (wide ? Math.min(W * .27, H * .45) : Math.min(W * .42, H * .3)) * .85; CX = wide ? W * .72 : W / 2; CY = wide ? H * .56 : H * .64;   /* Desktop: größer, darf unten leicht aus der Section ragen */
     if (!wide) {   /* schmal: Erde im freien Raum unter dem Text, darf nie in den Text ragen */
-      const cr = canvas.getBoundingClientRect(), extra = [...copyEl.querySelectorAll('details[open]')].reduce((s, d) => s + d.offsetHeight - d.querySelector('summary').offsetHeight, 0), tb = copyEl.getBoundingClientRect().bottom - extra - cr.top + 64, bot = H - 48; gTop = copyEl.getBoundingClientRect().top - cr.top;   /* Text oben, Erde darunter; gemessen wie mit zugeklappten Branchen */
+      const cr = canvas.getBoundingClientRect(), extra = [...copyEl.querySelectorAll('details[open]')].reduce((s, d) => s + d.offsetHeight - d.querySelector('summary').offsetHeight, 0), sh0 = copyEl._sh || 0, tb = copyEl.getBoundingClientRect().bottom + sh0 - extra - cr.top + 64, bot = H - 48; gTop = copyEl.getBoundingClientRect().top + sh0 - cr.top;   /* ohne die laufende Verschiebung messen (sonst rutscht die Erde nach einem Resize in den Text) */   /* Text oben, Erde darunter; gemessen wie mit zugeklappten Branchen */
       R = W * .42; CY = tb + R; gShift = Math.max(0, CY + R - bot);   /* Handy: Erde groß mit Abstand zum Text; reicht sie unter die Bühne, rückt am Ende alles nach oben (gShift) */
     }
     if (wide) gShift = 0; CY0 = CY;

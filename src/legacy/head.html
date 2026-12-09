@@ -68,7 +68,7 @@
 :root{color-scheme:dark;--red:var(--p-acc,#f0704f);--fh:"Erode";--fb:"PP Model Sans";
   --box:color-mix(in srgb,var(--p-dk,#0f0e12) 95%,transparent);--btn:color-mix(in srgb,var(--p-dk,#0f0e12) 87%,var(--p-inkd,#f1eee8));--acc:color-mix(in srgb,var(--p-acc,#f0704f) 70%,var(--p-lt,#ebe9e4));--acc-hi:var(--p-acc,#f0704f);--sw:1px;--frame:12px;--col:calc((100vw - 2 * var(--frame)) / 12);
   /* Schriftschnitte: Fließtext, Button (gleich groß wie Fließtext), Label */
-  --fs-p:17.5px;--fw-p:400;--fs-btn:15px;--fw-btn:400;--fs-lab:12px;--fw-lab:400;--ls-lab:.12em;--ls-eb:.11em;--fw-eb:500;}
+  --fs-p:17.5px;--fw-p:400;--fs-btn:15px;--fw-btn:400;--fs-lab:13.6px;--fw-lab:400;--ls-lab:.12em;--ls-eb:.11em;--fw-eb:500;}
 /* Hell/Dunkel: --t (0 = dunkel, 1 = hell) setzt das Skript je Element, passend zur Übergangsfront im Raster */
 :root,.th{--bg:color-mix(in srgb,var(--p-lt,#ebe9e4) calc(var(--tb,0) * 100%),var(--p-dk,#0f0e12));--ink:color-mix(in srgb,var(--p-inkl,#16151a) calc(var(--t,0) * 100%),var(--p-inkd,#f1eee8));
   --mut:color-mix(in srgb,var(--p-mutl,#4c4a52) calc(var(--t,0) * 100%),var(--p-mutd,#c2bfc6));--hi:color-mix(in srgb,#000 calc(var(--t,0) * 100%),#fff);
@@ -868,7 +868,7 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:calc(-1 * var(-
 .fo-bot{display:flex;align-items:baseline;justify-content:space-between;gap:24px;margin-top:clamp(28px,4vh,44px);padding:10px var(--col) 9px;border-top:var(--sw) solid var(--line);color:var(--mut);font-size:calc(13px * var(--fk))}   /* Zeile auf Höhe der Icons in den schwebenden Buttons */
 .fo-bot ul{display:flex;gap:28px;list-style:none;margin:0;padding:0}
 .fo-bot a{color:var(--mut)}
-@media(max-width:900px){.fo{min-height:calc(100svh - 56px)}.fo-cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 24px;padding:56px var(--px) 0}.fo-mark{margin:0 16px;padding-top:64px}.fo-bot{flex-direction:column;gap:14px;padding:20px var(--px) 84px}}
+@media(max-width:900px){.fo{min-height:calc(100svh - 56px)}.fo-cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 24px;padding:56px var(--px) 0}.fo-mark{margin:0 var(--sl);padding-top:64px}.fo-bot{flex-direction:column;gap:14px;padding:20px var(--px) 84px}}
 
 /* ===== Runde 15 ===== */
 /* Leistungen · Video-Variante: kein Hover-Effekt auf der Karte */
@@ -1579,9 +1579,9 @@ video{pointer-events:none}   /* dekorative Videos: keine Browser-Bedienelemente 
   /* Seitenraster überall bei 16 px */
   .side-grid{display:block!important;position:fixed;inset:0;z-index:1;pointer-events:none}
   .side-grid::before,.side-grid::after{content:"";position:absolute;top:0;bottom:0;width:var(--sw);background:var(--line)}
-  .side-grid::before{left:16px}.side-grid::after{right:16px}
+  .side-grid::before{left:var(--sl)}.side-grid::after{right:var(--sl)}
   .sv .sv-list::before,.sv .sv-list::after{display:none!important}
-  .sv .sv-list .sv-row{padding-left:16px!important;padding-right:16px!important}
+  .sv .sv-list .sv-row{padding-left:var(--sl)!important;padding-right:var(--sl)!important}
   .sv .sv-list .sv-c,.sv .sv-list .sv-side{padding-left:8px;padding-right:8px}
   /* Globus: Text wieder oben, Erde darunter */
   #gscroll .gcopy{top:40px!important;bottom:auto!important}
@@ -1591,7 +1591,7 @@ video{pointer-events:none}   /* dekorative Videos: keine Browser-Bedienelemente 
   .rev .why-grid{gap:0!important;margin:0!important}
   .rev .why-grid > b{display:none!important}
   .rev .why-card{margin:0!important;transform:none!important;box-shadow:none!important;border:0!important}
-  .rev .why-card + .why-card::before{background:var(--vl)!important;left:-16px!important;right:-16px!important;z-index:2}
+  .rev .why-card + .why-card::before{background:var(--vl)!important;left:calc(-1 * var(--sl))!important;right:calc(-1 * var(--sl))!important;z-index:2}
   /* Progress: kein Nachmessen und kein Zeilenhöhen-Wechsel, der den Würfel verschiebt */
   .s2 .s2-text > p,.s2.in .s2-text > p{line-height:calc(1.5 * var(--fl))!important;--lhb:1.5 !important;transition:opacity .6s,filter .6s!important}
   /* Mobiles Menü: Leistungen aufklappbar */
@@ -1654,7 +1654,7 @@ video{pointer-events:none}   /* dekorative Videos: keine Browser-Bedienelemente 
   .ti-c{padding:44px var(--px) 40px!important}
   .ti-steps{margin-left:calc(-1 * var(--px));margin-right:calc(-1 * var(--px))}
   .ti-steps li{padding:18px var(--px);grid-template-columns:30px minmax(0,1fr);gap:8px}
-  .ti-img{margin:0 16px!important;border-top:0!important}
+  .ti-img{margin:0 var(--sl)!important;border-top:0!important}
   /* Progress: mehr Innenabstand, weniger Lücke zur Animation, Inhalt steht ruhig */
   .s2-pin{--mx:var(--px);padding-top:48px!important}
   .s2-media{margin-top:0!important}
@@ -1721,8 +1721,8 @@ video{pointer-events:none}   /* dekorative Videos: keine Browser-Bedienelemente 
   .ti .ti-c{padding-bottom:74px!important}
   .ti{padding-bottom:56px!important}
   /* Für Angreifer: Linie auch über der ersten und unter der letzten Karte */
-  .rev .why-grid > .why-card:first-child::before{content:"";display:block!important;position:absolute;left:-16px;right:-16px;top:0;height:var(--sw);background:var(--vl);z-index:2;transform:none}
-  .rev .why-grid > .why-card:last-of-type::after{inset:auto -16px 0 -16px;height:var(--sw);border:0;background:var(--vl);opacity:1;z-index:2}
+  .rev .why-grid > .why-card:first-child::before{content:"";display:block!important;position:absolute;left:calc(-1 * var(--sl));right:calc(-1 * var(--sl));top:0;height:var(--sw);background:var(--vl);z-index:2;transform:none}
+  .rev .why-grid > .why-card:last-of-type::after{inset:auto calc(-1 * var(--sl)) 0 calc(-1 * var(--sl));height:var(--sw);border:0;background:var(--vl);opacity:1;z-index:2}
 }
 @media(max-width:900px){.sv .sv-row{cursor:default}}   /* Handy: nur der Pfeil ist der Link */
 
@@ -1829,7 +1829,7 @@ nav a.lang span.off{opacity:.28}
 .tx-b p{margin:0}.tx-b p+p{margin-top:1em}
 .tx a{color:var(--red);text-decoration:underline;text-decoration-thickness:var(--sw);text-underline-offset:3px}
 @media(max-width:900px){
-  .tx{padding:72px 16px 96px;--pp:var(--pi);}
+  .tx{padding:72px var(--sl) 96px;--pp:var(--pi);}
   .tx-in::before,.tx-in::after{display:none}
   .tx-r{padding:28px var(--pp)}
 }
@@ -1854,7 +1854,7 @@ nav a.lang span.off{opacity:.28}
 .pst-body{margin:0}
 .pst-back{margin:0}
 @media(max-width:900px){
-  .pst{padding:72px 16px 96px;--pp:var(--pi);}
+  .pst{padding:72px var(--sl) 96px;--pp:var(--pi);}
   .pst-in::before,.pst-in::after{display:none}   /* Seitenlinien übernehmen */
   .pst-r{padding:28px var(--pp)}.pst-r0{padding:0}
   .pst-facts{grid-template-columns:1fr}.pst-facts-w{grid-template-columns:1fr 1fr}
@@ -2027,14 +2027,14 @@ nav a.lang span.off{opacity:.28}
 
 /* Handy und Tablet: Mega-Menü-Kachel NIS2 auch im aufgeklappten Menü orange */
 @media(max-width:900px){
-  nav .nav-sub .ns-g.ns-hi{margin:8px 16px 16px;padding:18px 16px 16px;background:var(--acc-hi);color:var(--p-dk,#0f0e12)}
+  nav .nav-sub .ns-g.ns-hi{margin:8px var(--sl) 16px;padding:18px 16px 16px;background:var(--acc-hi);color:var(--p-dk,#0f0e12)}
   nav .nav-sub .ns-hi a,nav .nav-sub .ns-hi a.ns-h{color:inherit}
   nav .nav-sub .ns-hi a.ns-h{margin-top:0}
 }
 
 /* Handy und Tablet: Glas-Karten im Ablauf randabfallend zwischen den Seitenlinien, gleich groß, einheitlicher Ton */
 @media(max-width:900px){
-  .ab-media{padding:56px 16px}
+  .ab-media{padding:56px var(--sl)}
   .ab-text{padding:72px var(--px) 48px}
   .ab-list{gap:12px;grid-auto-rows:1fr;max-width:none}
   .ab-ci{padding:28px var(--pi) 30px}
@@ -2043,7 +2043,7 @@ nav a.lang span.off{opacity:.28}
   .rev-flat .why-card + .why-card::before,.rev-flat .why-grid > .why-card:first-child::before{background:var(--ln)!important;left:0!important;right:0!important}
   .rev-flat .why-grid > .why-card:last-of-type::after{inset:auto 0 0 0!important;background:var(--ln)!important}
   /* FAQ: Kontaktkasten randabfallend zwischen den Seitenlinien */
-  .fq-box{max-width:none;align-self:stretch;margin-inline:calc(16px - var(--fqp,var(--px)))}
+  .fq-box{max-width:none;align-self:stretch;margin-inline:calc(var(--sl) - var(--fqp,var(--px)))}
   /* Text & Bild: Headline auf kleinen Bildschirmen größer */
   .ti h2{max-width:18ch}
 }
@@ -2259,10 +2259,11 @@ nav a.lang span.off{opacity:.28}
   .jb-tabs button{flex:none}
 }
 /* Seitenabstand Handy/Tablet: --px = Textabstand zum Bildschirmrand, --pi = Abstand von der Seitenlinie (16 px) */
-@media(max-width:900px){:root{--px:28px;--pi:calc(var(--px) - 16px);}}
+@media(max-width:900px){:root{--px:28px;--sl:16px;--pi:calc(var(--px) - var(--sl));}}
 @media(min-width:601px) and (max-width:900px){:root{--px:44px;}}
+@media(max-width:600px){:root{--sl:12px;}}   /* Handy: Seitenlinien näher am Rand (wie das Menü-Symbol), Inhalt bleibt bei 28 px */
 /* Handy/Tablet: schwebende Buttons und Hinweisbox stehen innerhalb der Seitenlinien */
-@media(max-width:900px){.fab-cta{right:16px;bottom:16px}.fab-sos{right:16px;bottom:64px}.demo{--e:16px}}
+@media(max-width:900px){.fab-cta{right:var(--sl);bottom:16px}.fab-sos{right:var(--sl);bottom:64px}.demo{--e:var(--sl)}}
 /* Mobiles Menü: Trennlinien zwischen den aufgeklappten Leistungen, Punkte enger; ab Tablet Text im Seitenabstand */
 @media(max-width:900px){
   nav .nav-sub .ns-g{padding:16px 32px 12px}
@@ -2298,11 +2299,11 @@ nav a.lang span.off{opacity:.28}
 .bl-img{margin:0 0 clamp(22px,2.4vw,30px)}
 .bl-img::after{box-shadow:inset 0 calc(-1 * var(--sw)) 0 var(--line)}
 @media(max-width:900px){
-  .bl-grid{margin-inline:calc(16px - var(--px));border:0;position:relative}
-  .bl-grid::after{content:"";position:absolute;left:-16px;right:-16px;bottom:0;height:var(--sw);background:var(--line)}
+  .bl-grid{margin-inline:calc(var(--sl) - var(--px));border:0;position:relative}
+  .bl-grid::after{content:"";position:absolute;left:calc(-1 * var(--sl));right:calc(-1 * var(--sl));bottom:0;height:var(--sw);background:var(--line)}
   .bl-card{border-top:0!important}
   .bl-card::before{content:"";position:absolute;top:0;left:0;right:0;height:var(--sw);background:var(--line);z-index:1}
-  .bl-card.g-l::before{left:-16px}.bl-card.g-r::before{right:-16px}
+  .bl-card.g-l::before{left:calc(-1 * var(--sl))}.bl-card.g-r::before{right:calc(-1 * var(--sl))}
   .bl-img{margin:0 0 22px!important}
   .bl-card > h3,.bl-card > .bl-ex,.bl-card > .bl-meta{padding-inline:var(--pi)}
 }
@@ -2322,7 +2323,7 @@ nav a.lang span.off{opacity:.28}
 @media(max-width:900px){.tx-note,.pst-demo,.pst-todo{margin-inline:calc(-1 * var(--pp));max-width:none;padding-inline:calc(var(--pp) - var(--sw))}}
 /* Handy/Tablet, Runde 2 */
 @media(max-width:900px){
-  .team-fig{margin:0 calc(16px - var(--px))!important}   /* Teamfoto randabfallend zwischen den Seitenlinien */
+  .team-fig{margin:0 calc(var(--sl) - var(--px))!important}   /* Teamfoto randabfallend zwischen den Seitenlinien */
   .ti-grid{border-bottom:0!important}   /* Text & Bild: keine Abschlusslinie (gehört am Desktop zum Kasten) */
   .ti-grid.gb{background:var(--gl) 0 0/calc(var(--gk) * 100%) var(--sw) no-repeat!important}
   .sv .sv-list,.sv .sv-list .sv-row{border-top:0!important;border-bottom:0!important}   /* Leistungen: keine Trennlinien über den Bildern */
@@ -2345,29 +2346,32 @@ nav a.lang span.off{opacity:.28}
   --t-h3:clamp(22px,1.9vw,28px);
   --t-h4:clamp(19px,1.5vw,22px);
   --t-lead:clamp(19px,1.45vw,21px);
-  --t-sm:12.5px;
+  --t-sm:var(--fs-btn);   /* Klein = UI (kleinster Text 12 px) */
+  --t-h3l:clamp(26px,2.4vw,34px);
 }
-@media(max-width:900px){:root{--t-h1:50px;--t-h3:24px;--t-h4:20px;--t-lead:19px;}}
-@media(max-width:600px){:root{--t-h1:max(27px,calc((100vw - 48px) / 10));--t-h3:22px;--t-h4:19px;--t-lead:17.5px;}}
+@media(max-width:900px){:root{--t-h1:50px;--t-h3:24px;--t-h4:20px;--t-lead:19px;--t-h3l:28px;}}
+@media(max-width:600px){:root{--t-h1:max(27px,calc((100vw - 48px) / 10));--t-h3:22px;--t-h4:19px;--t-lead:17.5px;--t-h3l:25px;}}
 /* Erode */
 h1,h1.lh-h,.hero h1,.tx-r h1,.pst h1{font-size:calc(var(--t-h1) * var(--fk))!important;font-weight:400!important}
 h2,[data-bi] h2{font-size:calc(var(--h2) * var(--fk))!important;font-weight:400!important}
 .ti h2,#gscroll .gcopy h2,[data-bi] .ti h2{font-size:calc(var(--h2s) * var(--fk))!important}
 .why .why-stats dt,.why .why-side .why-stats dt,.vg-t thead th,.vg-hi td,.ts-bar li,.st-yb{font-size:calc(var(--h2s) * var(--fk))!important;font-weight:400!important}
-.jb-b h3,.sv-c h3,.sv-list h3,.ab-card h3,.ts-p h3,.st-x h3,.tw-name,.kc-c h3,.pst-body h2,[data-bi] h2.tx-h,.tx-h{font-size:calc(var(--t-h3) * var(--fk))!important;font-weight:400!important}
+.jb-b h3,.ab-card h3,.ts-p h3,.st-x h3,.tw-name,.kc-c h3,.pst-body h2,[data-bi] h2.tx-h,.tx-h{font-size:calc(var(--t-h3) * var(--fk))!important;font-weight:400!important}
 .bl-card h3,.fq summary h3,.fq details h3,.st-card.on .st-yb,.pst-body h3{font-size:calc(var(--t-h4) * var(--fk))!important;font-weight:500!important}
+/* Leistungstitel (H3 groß): Kartentitel der Leistungen, etwas größer als H3 */
+.sv-c h3,.sv-list h3{font-size:calc(var(--t-h3l) * var(--fk))!important;font-weight:400!important}
 /* PP Model Sans */
 .lh-lead{font-size:calc(var(--t-lead) * var(--fk))!important;font-weight:400!important}
 .s2-list h3,.ab-no{font-size:calc(var(--t-lead) * var(--fk))!important;font-weight:900!important}
 .ti-steps li b,.why-svc li b,.ti-steps .n,.why-svc .n,.s2-list .n{font-size:calc(var(--fs-p) * var(--fk))!important;font-weight:900!important}
 .lq b,.lq strong,p b,p strong,.tx-b b,.tx-b strong,.pst-body strong,.pst-meta b,.vg-note b{font-weight:500!important}
 .sub,.hero-k,.bl-k,.gx-sub,.why-sub,.tw-name span,.rev .why-card .lab,.tick-g span{font-size:calc(var(--fs-btn) * var(--fk))!important;font-weight:400!important;-webkit-text-stroke:.4px currentColor;text-transform:uppercase}
-.bl-meta,.ct-legal,.fo-bot,.fo-nl p,.fo-ok,.pst-bc ol,.bl-tabs sup,.jb-tabs sup,sup{font-size:calc(var(--t-sm) * var(--fk))!important;font-weight:400!important}
+.bl-meta,.ct-legal,.fo-bot,.fo-nl p,.fo-ok,.pst-bc ol,.bl-tabs sup,.jb-tabs sup,sup,.vg-small,#gscroll .gx summary span{font-size:calc(var(--t-sm) * var(--fk))!important;font-weight:400!important}
 .tw-name b{font-weight:400!important}
 #gscroll .gcopy .gx-sub{font-weight:400!important;-webkit-text-stroke:.4px currentColor}
 .pst-demo,.pst-demo p{font-size:calc(var(--fs-p) * var(--fk))!important}
 .wc-t b,.why-logos b,.ab-logos b{font-size:calc(var(--t-sm) * var(--fk))!important;font-weight:400!important}
-nav .nav-sub .ns-g a.ns-h{font-weight:900!important}   /* Menü-Titel wie im Mega-Menü */
+nav .nav-sub .ns-g a.ns-h{font-weight:900!important;font-size:calc(var(--fs-btn) * var(--fk))!important}   /* Menü-Titel wie im Mega-Menü */
 /* ===================== /SCHRIFTSYSTEM ===================== */
 /* Globus (Desktop): eingezogene Rasterlinien links und rechts, wandern mit dem Aufbau der Erde nach außen und verschwinden in den Seitenlinien */
 @media(min-width:901px){
@@ -2414,5 +2418,35 @@ nav .nav-sub .ns-g a.ns-h{font-weight:900!important}   /* Menü-Titel wie im Meg
 @media(max-width:900px){
   #gscroll .gcopy .gx{margin-inline:calc(-1 * var(--px))}
   #gscroll .gx summary,#gscroll .gx details p{padding-inline:var(--px)!important}
+}
+/* ===================== ABSTÄNDE IM TEXTBLOCK =====================
+   Überall gleich: Headline → Subline am kleinsten (--g1), Subline → Text bzw. Headline → Text (--g2), Text → Button (--g3). */
+:root{--g1:16px;--g2:24px;--g3:40px;}
+@media(max-width:600px){:root{--g1:12px;--g2:20px;--g3:32px;}}
+.hero h1 + .hero-k{margin-top:var(--g1)!important}
+.hero .hero-k + .lead{margin-top:var(--g2)!important}
+.hero .lead + .cta{margin-top:var(--g3)!important}
+.why-c .why-sub{margin:var(--g1) 0 0!important}
+.why-c .why-sub + .why-p{margin-top:var(--g2)!important}
+#gscroll .gcopy h2{margin-bottom:0!important}
+#gscroll .gcopy .gx-sub{margin:var(--g1) 0 var(--g2)!important}
+.bl-hd .bl-k{margin-top:var(--g1)!important}
+.ti h2 + .ti-p,.s2-text > h2 + p,.ab-text h2 + p,.ct .ct-hd h2 + .ct-sub{margin-top:var(--g2)!important}
+.ti h2:has(+ .ti-p),.s2-text > h2:has(+ p),.ab-text h2:has(+ p),.ct .ct-hd h2:has(+ .ct-sub){margin-bottom:0!important}
+.s2-text > p + .cta,.ab-text p + .cta{margin-top:var(--g3)!important}
+.s2-text > p:has(+ .cta),.ab-text p:has(+ .cta){margin-bottom:0!important}
+/* ===================== /ABSTÄNDE ===================== */
+/* Runde 4 */
+.ti .ti-steps:has(+ .ti-cta),.ti .ti-p:has(+ .ti-cta){margin-bottom:0!important}
+.ti .ti-steps + .ti-cta,.ti .ti-p + .ti-cta{margin-top:var(--g3)!important}
+.s2 .s2-text > p + .s2-cta,.ab .ab-text p + .cta{margin-top:var(--g3)!important}
+.why .why-sub.lq{color:var(--acc-hi)}   /* Subline bleibt orange, auch ohne Maus (.lq.ns) */
+@media(max-width:900px){
+  .why .why-side .why-stats{padding-top:48px!important}   /* KPIs: mehr Luft nach oben */
+  .why .why-fig{min-height:280px!important}   /* Kurve flacher */
+}
+@media(max-width:600px){
+  .s2-pin{padding-top:24px!important}   /* Würfel-Section: Headline klebt weiter oben */
+  .s2-media{translate:0 48px}   /* Würfel tiefer */
 }
 </style>
