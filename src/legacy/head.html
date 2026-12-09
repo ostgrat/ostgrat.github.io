@@ -2403,4 +2403,16 @@ nav .nav-sub .ns-g a.ns-h{font-weight:900!important}   /* Menü-Titel wie im Meg
   .sv .sv-list .sv-row{padding-top:20px!important;padding-bottom:44px!important}
   .sv-list[data-v="4"] .sv-m{display:flex;flex-wrap:wrap;gap:14px 24px;min-width:0}
 }
+/* Globus, Branchen: Trennlinien ziehen von links nach rechts ein, gestaffelt, kurz nach dem Text (--gxk kommt aus dem Globus-Skript); Einträge blenden mit ihrer Linie ein */
+#gscroll .gcopy > .gx{opacity:1!important;filter:none!important;translate:none!important;border-top:0;position:relative}
+#gscroll .gx details{border-bottom:0;position:relative}
+#gscroll .gx::before,#gscroll .gx details::after{content:"";position:absolute;left:0;right:0;height:var(--sw);background:var(--gline,var(--line));transform-origin:0 50%;transform:scaleX(clamp(0, calc(var(--gxk,1) * 2.2 - var(--i,0) * .3), 1));pointer-events:none}
+#gscroll .gx::before{top:0}
+#gscroll .gx details::after{bottom:0}
+#gscroll .gx summary{opacity:clamp(0, calc(var(--gxk,1) * 2.2 - var(--i,0) * .3 - .2), 1)}
+/* Handy/Tablet: Linien randabfallend bis zum Bildschirmrand */
+@media(max-width:900px){
+  #gscroll .gcopy .gx{margin-inline:calc(-1 * var(--px))}
+  #gscroll .gx summary,#gscroll .gx details p{padding-inline:var(--px)!important}
+}
 </style>

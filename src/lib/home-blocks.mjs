@@ -203,7 +203,7 @@ const R = {
     <h2><span>${esc(b.line1)}</span> <span>${esc(b.line2)}</span></h2>
     <p class="gx-sub">${esc(b.sub)}</p>
     <p>${inl(b.text)}</p>
-    <div class="gx" id="branchen">${list(b.branches).map((x) => `<details name="branche"><summary><b>${esc(x.title)}</b><span>${esc(x.subtitle)}</span><i>${S.globus[0]}</i></summary><p>${inl(x.text)}</p></details>`).join('')}</div>
+    <div class="gx" id="branchen">${list(b.branches).map((x, i) => `<details name="branche" style="--i:${i + 1}"><summary><b>${esc(x.title)}</b><span>${esc(x.subtitle)}</span><i>${S.globus[0]}</i></summary><p>${inl(x.text)}</p></details>`).join('')}</div>
   </div>
   <canvas id="gfx" aria-hidden="true"></canvas>
   <div class="labels" id="glabels" aria-hidden="true"></div>

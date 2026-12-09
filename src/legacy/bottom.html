@@ -1415,8 +1415,8 @@ nav.addEventListener('click', e => { if (e.target.closest('a')) setTimeout(() =>
   const copyEl = document.getElementById('gcopy');
   let gTop = 40, tN = 3, tFs = 40, CY0 = 0, gShift = 0;   /* Handy: Titel steht oben, wo später die Headline erscheint */
   const sm = v => v * v * (3 - 2 * v);
-  const NARROW = innerWidth <= 900, copyParts = NARROW ? [[copyEl.querySelector('h2'), .24, .42], [copyEl.querySelector('.gx-sub'), .28, .46], [copyEl.querySelector('p:not(.gx-sub)'), .32, .5], [copyEl.querySelector('.gx'), .36, .54]]   /* Handy/Tablet: Text steht früh, dann baut sich die Erde darunter auf */
-    : [[copyEl.querySelector('h2'), .5, .68], [copyEl.querySelector('.gx-sub'), .55, .73], [copyEl.querySelector('p:not(.gx-sub)'), .6, .78], [copyEl.querySelector('.gx'), .66, .84]];        // gedämpftes, aber kräftiges Orange (= --accent)
+  const NARROW = innerWidth <= 900, copyParts = NARROW ? [[copyEl.querySelector('h2'), .24, .42], [copyEl.querySelector('.gx-sub'), .28, .46], [copyEl.querySelector('p:not(.gx-sub)'), .32, .5], [copyEl.querySelector('.gx'), .42, .68]]   /* Handy/Tablet: Text steht früh, dann baut sich die Erde darunter auf */
+    : [[copyEl.querySelector('h2'), .5, .68], [copyEl.querySelector('.gx-sub'), .55, .73], [copyEl.querySelector('p:not(.gx-sub)'), .6, .78], [copyEl.querySelector('.gx'), .7, .92]];        // gedämpftes, aber kräftiges Orange (= --accent)
 
   // Kunden (Platzhalter-Daten)
   const CUSTOMERS = [
@@ -1829,7 +1829,7 @@ nav.addEventListener('click', e => { if (e.target.closest('a')) setTimeout(() =>
     else render2D(pb, co, so);
     drawTitle(pb);
     /* Text links blendet parallel zur entstehenden Erde ein, gestaffelt; beim Zurückscrollen genauso wieder aus */
-    copyParts.forEach(([el, a, b]) => { const k = sm(Math.max(0, Math.min(1, (pb - a) / (b - a)))), key = k.toFixed(3); if (el._k !== key) { el._k = key; el.style.opacity = key; el.style.filter = k > .99 ? 'none' : `blur(${((1 - k) * 6).toFixed(1)}px)`; el.style.translate = `0 ${((1 - k) * 14).toFixed(1)}px`; } });
+    copyParts.forEach(([el, a, b]) => { const k = sm(Math.max(0, Math.min(1, (pb - a) / (b - a)))), key = k.toFixed(3); if (el.id === 'branchen') { if (el._k !== key) { el._k = key; el.style.setProperty('--gxk', key); } return; }   /* Branchen: Linien ziehen von links ein, gestaffelt (CSS) */ if (el._k !== key) { el._k = key; el.style.opacity = key; el.style.filter = k > .99 ? 'none' : `blur(${((1 - k) * 6).toFixed(1)}px)`; el.style.translate = `0 ${((1 - k) * 14).toFixed(1)}px`; } });
     if (isBuilt || builtK > .02) drawCustomers(dt, co, so);   /* blendet mit builtK weich aus */
     else resetCustomers();
     if (running) rafId = requestAnimationFrame(frame);
