@@ -236,7 +236,7 @@ if (GL.ok) {
 }
 function layout() {
   GLV++;
-  dpr = SOFTGL ? 1 : innerWidth <= 900 ? Math.min(1.5, window.devicePixelRatio || 1) : Math.min(2, window.devicePixelRatio || 1, Math.max(1.25, 3000 / innerWidth));   /* Handy: Raster mit 1,5× – spart Rechenzeit */   /* scharf, aber bei sehr breiten Retina-Bildschirmen nicht über ~3000 px Breite */
+  dpr = SOFTGL ? 1 : innerWidth <= 900 ? Math.min(2, window.devicePixelRatio || 1) : Math.min(2, window.devicePixelRatio || 1, Math.max(1.25, 3000 / innerWidth));   /* Handy: Raster mit 1,5× – spart Rechenzeit */   /* scharf, aber bei sehr breiten Retina-Bildschirmen nicht über ~3000 px Breite */
   W = host.clientWidth; H = host.clientHeight; VH = innerHeight;
   /* 12 Spalten: Zellbreite so gewählt, dass jede Spaltenlinie (und der Rahmen) genau auf einer Zellmitte liegt */
   const m = Math.max(2, Math.round(W / (12 * S.cell))); nc = 12 * m; cw = W / nc; window.ostCW = cw;
@@ -1415,7 +1415,7 @@ nav.addEventListener('click', e => { if (e.target.closest('a')) setTimeout(() =>
   const copyEl = document.getElementById('gcopy');
   let gTop = 40, tN = 3, tFs = 40, CY0 = 0, gShift = 0;   /* Handy: Titel steht oben, wo später die Headline erscheint */
   const sm = v => v * v * (3 - 2 * v);
-  const NARROW = innerWidth <= 900, copyParts = NARROW ? [[copyEl.querySelector('h2'), .1, .28], [copyEl.querySelector('.gx-sub'), .14, .32], [copyEl.querySelector('p:not(.gx-sub)'), .18, .36], [copyEl.querySelector('.gx'), .22, .4]]   /* Handy/Tablet: Text steht früh, dann baut sich die Erde darunter auf */
+  const NARROW = innerWidth <= 900, copyParts = NARROW ? [[copyEl.querySelector('h2'), .24, .42], [copyEl.querySelector('.gx-sub'), .28, .46], [copyEl.querySelector('p:not(.gx-sub)'), .32, .5], [copyEl.querySelector('.gx'), .36, .54]]   /* Handy/Tablet: Text steht früh, dann baut sich die Erde darunter auf */
     : [[copyEl.querySelector('h2'), .5, .68], [copyEl.querySelector('.gx-sub'), .55, .73], [copyEl.querySelector('p:not(.gx-sub)'), .6, .78], [copyEl.querySelector('.gx'), .66, .84]];        // gedämpftes, aber kräftiges Orange (= --accent)
 
   // Kunden (Platzhalter-Daten)
