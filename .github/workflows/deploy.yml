@@ -1,11 +1,26 @@
-# Baut die Seite bei jeder Änderung auf main und veröffentlicht sie auf GitHub Pages.
-# Später für Hetzner: Die letzten zwei Schritte werden durch einen SFTP/rsync-Upload ersetzt.
+# Baut die Seite bei jeder Änderung auf main und veröffentlicht sie.
+#
+# Ziel wird über Repo-Variablen gesteuert (GitHub → Settings → Secrets and variables → Actions → Variables):
+#   LIVE          leer = GitHub Pages (wie bisher) · „hetzner“ = nur noch Hetzner
+#   HETZNER_URL   Adresse der Seite auf Hetzner, z. B. https://ostgrat.at (ohne / am Ende)
+#   HETZNER_WEBROOT  Ordner auf dem FTP-Server, in den die Seite kommt (Standard: public_html/)
+# Secrets (gleiche Stelle, Reiter „Secrets“):
+#   FTP_SERVER, FTP_USERNAME, FTP_PASSWORD     Zugangsdaten aus konsoleH
+#   OAUTH_CLIENT_ID, OAUTH_CLIENT_SECRET       GitHub OAuth App für den CMS-Login (public/auth/)
+#
+# Vor dem Umzug testen: Actions → „Website bauen und veröffentlichen“ → Run workflow → „Testweise auf Hetzner“ anhaken.
+# GitHub Pages bleibt dabei live.
 name: Website bauen und veröffentlichen
 
 on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      hetzner_test:
+        description: Testweise auf Hetzner hochladen (GitHub Pages bleibt live)
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -13,11 +28,13 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages
+  group: deploy
   cancel-in-progress: false
 
 jobs:
+  # ---------- GitHub Pages (Standard, solange LIVE nicht „hetzner“ ist) ----------
   build:
+    if: vars.LIVE != 'hetzner'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -40,3 +57,63 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  # ---------- Hetzner (LIVE = hetzner, oder manueller Testlauf) ----------
+  hetzner:
+    if: vars.LIVE == 'hetzner' || inputs.hetzner_test
+    runs-on: ubuntu-latest
+    env:
+      SITE_URL: ${{ vars.HETZNER_URL }}
+      WEBROOT: ${{ vars.HETZNER_WEBROOT || 'public_html/' }}
+    steps:
+      - name: Einstellungen prüfen
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          OAUTH_CLIENT_ID: ${{ secrets.OAUTH_CLIENT_ID }}
+          OAUTH_CLIENT_SECRET: ${{ secrets.OAUTH_CLIENT_SECRET }}
+        run: |
+          missing=""
+          for v in SITE_URL FTP_SERVER FTP_USERNAME FTP_PASSWORD OAUTH_CLIENT_ID OAUTH_CLIENT_SECRET; do
+            [ -n "${!v}" ] || missing="$missing $v"
+          done
+          if [ -n "$missing" ]; then echo "::error::Fehlt:$missing (SITE_URL = Variable HETZNER_URL)"; exit 1; fi
+          case "$SITE_URL" in https://*) ;; *) echo "::error::HETZNER_URL muss mit https:// beginnen"; exit 1;; esac
+
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build   # mit SITE_URL: Canonical, Sitemap und CMS-Login zeigen auf die Domain
+
+      # Zugangsdaten für den CMS-Login: landen außerhalb des Webroots (private/), nie im Repo
+      - name: Login-Zugangsdaten schreiben
+        env:
+          OAUTH_CLIENT_ID: ${{ secrets.OAUTH_CLIENT_ID }}
+          OAUTH_CLIENT_SECRET: ${{ secrets.OAUTH_CLIENT_SECRET }}
+        run: |
+          mkdir -p private-upload
+          php -r 'echo "<?php return ", var_export(["site" => rtrim(getenv("SITE_URL"), "/"), "client_id" => getenv("OAUTH_CLIENT_ID"), "client_secret" => getenv("OAUTH_CLIENT_SECRET")], true), ";\n";' > private-upload/cms-auth.php
+
+      - name: Seite hochladen
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: ./dist/
+          server-dir: ${{ env.WEBROOT }}
+
+      - name: Login-Zugangsdaten hochladen
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: ./private-upload/
+          server-dir: private/

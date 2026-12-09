@@ -6,7 +6,8 @@ import { readFileSync, writeFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 
 const ROOT = 'dist';
-const SITE = (readFileSync('astro.config.mjs', 'utf-8').match(/site:\s*'([^']+)'/) || [])[1]?.replace(/\/$/, '');
+// Gleiche Adresse wie astro.config.mjs: SITE_URL, sonst der Standardwert dort
+const SITE = (process.env.SITE_URL || (readFileSync('astro.config.mjs', 'utf-8').match(/site:[^']*'([^']+)'/) || [])[1])?.replace(/\/$/, '');
 if (!SITE) { console.error('sitemap: site in astro.config.mjs fehlt'); process.exit(1); }
 
 const walk = (d) => readdirSync(d).flatMap((n) => { const p = join(d, n); return statSync(p).isDirectory() ? walk(p) : [p]; });

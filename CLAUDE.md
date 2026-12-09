@@ -1,6 +1,6 @@
 # CLAUDE.md – Ostgrat Website
 
-Astro-Seite mit Sveltia CMS, Deploy über GitHub Actions auf GitHub Pages. Mehrere Claude-Sitzungen arbeiten parallel auf `main`: vor jeder Arbeit `git pull`, vor jedem Push nochmal.
+Astro-Seite mit Sveltia CMS, Deploy über GitHub Actions auf GitHub Pages oder Hetzner (siehe „Hosting“). Mehrere Claude-Sitzungen arbeiten parallel auf `main`: vor jeder Arbeit `git pull`, vor jedem Push nochmal.
 
 ## Startseite: wo was liegt
 
@@ -70,7 +70,7 @@ Deutsch ist Standard (ohne Präfix), Englisch liegt unter `/en/`.
 - **Impressum und Datenschutz** (`/impressum/`, `/datenschutz/`; EN `/en/legal-notice/`, `/en/privacy/`): Block `text` („Textseite“: Überschrift, Hinweis als umrandete Box, Abschnitte mit Zwischentitel; `**fett**`, `[Link](url)`, Zeilenumbruch = neue Zeile), Raster wie der Blogbeitrag. Texte nach Briefing 1:1, Medieninhaber Sascha Ulreich, UID ATU78565517, Log-Speicherdauer 7 Tage. Footer und Formular-Hinweis verlinken beide Seiten, keine AGB.
 - **Echte Links (Ausnahme von „blind“):** `design@saschaulreich.at` und alles auf saschaulreich.at, dazu RIS und Datenschutzbehörde im Impressum/Datenschutz. Ostgrat-Kontakte sind erkennbar fiktiv: Telefon +43 732 000 000, Notfall-Hotline im Kontakt-Block +43 732 000 001, FN 000000 x, UID ATU00000000.
 - **Formulare senden nie:** alle Formulare mit `method="dialog"` (ohne Skript passiert beim Absenden nichts, keine Daten in der Adresse oder in Server-Logs), Absenden zusätzlich per Skript mit `preventDefault` abgefangen. Kein `action`, kein `fetch`.
-- **Keine Speicherung im Browser:** kein `localStorage`, `sessionStorage` oder Cookie (Datenschutzerklärung). Der Sprachwechsel springt deshalb nach oben.
+- **Keine Speicherung im Browser:** kein `localStorage`, `sessionStorage` oder Cookie (Datenschutzerklärung). Der Sprachwechsel springt deshalb nach oben. Einzige Ausnahme: der CMS-Login `/auth/` setzt kurz den Cookie `cms_auth_state` (nur für Redakteure, nicht auf öffentlichen Seiten).
 - **Keine Drittanbieter:** Öffentliche Seiten laden nichts von fremden Servern (Datenschutzerklärung sagt das zu). Nur das CMS unter `/admin/` spricht mit GitHub. Neue Schriften, Skripte, Embeds nur selbst gehostet.
 - **Kontakt-Section ist überall gleich** wie auf der Startseite: keine Varianten, keine seitenweisen Änderungen.
 - **Warum:** Feld `anchor`, Icon je Karte (`icon`, gleiche Phosphor-Auswahl wie Ablauf), Zeile `note` unter den Karten, Schalter `ohneLinks` (Karten als `div.why-nl`, ohne Klick); mehr als drei Karten laufen in Reihen à drei. Alle Karten: Rahmen immer sichtbar, schweben gestaffelt ein, Inhalt hebt sich beim Hover. Nur Karten mit Link bekommen beim Hover einen dickeren Rahmen (2 × `--sw`; Video-Variante weiß, einfarbig `--ln`).
@@ -130,6 +130,14 @@ Deutsch ist Standard (ohne Präfix), Englisch liegt unter `/en/`.
 - Startseite und jede Seite haben `seo` (Titel, Beschreibung, `image` = Bild beim Teilen) und `schema.jsonld` (JSON-LD als Text). Ausgabe in `src/components/FramePage.astro`.
 - Ohne eigenes Bild gilt `seo.image` der Startseite. Ungültiges JSON-LD wird beim Build mit Warnung übersprungen, nie ausgegeben.
 - Seiten lesen noch ein altes `description` oben im Frontmatter, neue Daten gehören unter `seo.description`.
+
+## Hosting: GitHub Pages oder Hetzner
+
+- **Adresse nie fest eintragen.** Sie kommt aus `site` in `astro.config.mjs` (`SITE_URL`, Standard `https://ostgrat.github.io`). `FramePage.astro` nutzt `Astro.site`, `scripts/sitemap.mjs` dieselbe Variable.
+- **Ziel umschalten** ohne Code: Repo-Variable `LIVE` (leer = GitHub Pages, `hetzner` = Hetzner) und `HETZNER_URL`. Alles Weitere steht oben in `.github/workflows/deploy.yml`. Testlauf auf Hetzner: Workflow manuell starten, „Testweise auf Hetzner“ anhaken.
+- **Hetzner-Build** (`SITE_URL` gesetzt): `scripts/cms-config.mjs` schreibt in `dist/admin/config.yml` die Domain und `base_url` + `auth_endpoint: auth/`. Die Quelle `public/admin/config.yml` bleibt bei GitHub Pages; dort meldet man sich im CMS mit GitHub-Token an.
+- **CMS-Login** `public/auth/index.php` (PHP, nur auf Hetzner): GitHub OAuth nach dem Decap/Sveltia-Protokoll, ersetzt den Cloudflare-Worker. Client-ID, Secret und Domain liegen in `private/cms-auth.php` neben dem Webroot; der Deploy schreibt die Datei aus den Secrets. Nie Zugangsdaten ins Repo. Callback-URL der GitHub OAuth App: `<HETZNER_URL>/auth/`.
+- **`public/.htaccess`** (nur Apache/Hetzner): HTTPS, www → ohne www, Sperre für `private/` und den FTP-Sync-Stand, Komprimierung, Caching (HTML nie, Bilder/Videos 30 Tage, Schriften 1 Jahr, CSS/JS 1 Tag).
 
 ## Prüfen vor dem Push
 

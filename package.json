@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "npm run fonts && astro dev",
-    "build": "npm run fonts && astro build && node scripts/sitemap.mjs && node scripts/optimize-images.mjs && node scripts/minify-html.mjs",
+    "build": "npm run fonts && astro build && node scripts/cms-config.mjs && node scripts/sitemap.mjs && node scripts/optimize-images.mjs && node scripts/minify-html.mjs",
     "preview": "astro preview",
     "fonts": "node scripts/prepare.mjs"
   },

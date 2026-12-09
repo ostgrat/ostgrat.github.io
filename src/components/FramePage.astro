@@ -13,7 +13,7 @@ interface Props { lang: Lang; title: string; description?: string; alt: string; 
 const { lang, title, description, alt, blocks, html, home = false, image, schema } = Astro.props;
 const posts = blocks?.some((b) => b?.type === 'insights') ? (await getPosts(lang)).map(toCard) : [];
 const body = html ?? renderHome(blocks || [], { posts });
-const site = 'https://ostgrat.github.io';
+const site = String(Astro.site).replace(/\/$/, '');   /* aus astro.config.mjs (SITE_URL) */
 const path = Astro.url.pathname;
 // Bild beim Teilen: eigenes Bild der Seite, sonst das der Startseite (CMS: SEO → Bild beim Teilen)
 const ogSrc = image || (homeDe as any).seo?.image;
