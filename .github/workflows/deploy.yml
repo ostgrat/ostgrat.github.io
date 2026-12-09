@@ -99,7 +99,7 @@ jobs:
           php -r 'echo "<?php return ", var_export(["site" => rtrim(getenv("SITE_URL"), "/"), "client_id" => getenv("OAUTH_CLIENT_ID"), "client_secret" => getenv("OAUTH_CLIENT_SECRET")], true), ";\n";' > private-upload/cms-auth.php
 
       - name: Seite hochladen
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        uses: SamKirkland/FTP-Deploy-Action@110f9186c050f71550953127052e77650219c287 # v4.4.0, fest auf Commit (sieht die FTP-Secrets)
         with:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
@@ -109,7 +109,7 @@ jobs:
           server-dir: ${{ env.WEBROOT }}
 
       - name: Login-Zugangsdaten hochladen
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        uses: SamKirkland/FTP-Deploy-Action@110f9186c050f71550953127052e77650219c287 # v4.4.0, fest auf Commit (sieht die FTP-Secrets)
         with:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
