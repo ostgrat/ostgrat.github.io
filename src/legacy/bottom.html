@@ -1770,7 +1770,7 @@ nav.addEventListener('click', e => { if (e.target.closest('a')) setTimeout(() =>
   /* Fortschritt beginnt schon, während die Box noch hereinscrollt: die Schrift zerfällt im Hochfahren */
   /* Ablauf in Scrollstrecke (Anteile der Bildschirmhöhe, ab Andocken der Box):
      erst lesen (Schrift ganz), dann kurzer Zerfall + Aufbau, dann kurzer Halt */
-  const HOLD = 0, BUILD = innerWidth <= 900 ? 1.75 : 1.3, DRIFT = 0;   /* Handy: längere Section */   /* Aufbau verteilt sich über eine ganze Bildschirmhöhe */   /* Überschrift ohne Einfahr-Animation: steht sofort an ihrer Endposition */   /* Zerfall beginnt schon kurz vor dem Andocken, längere, ruhigere Strecke */
+  const HOLD = 0, BUILD = innerWidth <= 600 ? 1.75 : innerWidth <= 900 ? 1.1 : 1.3, DRIFT = 0;   /* Handy: längere Section */   /* Aufbau verteilt sich über eine ganze Bildschirmhöhe */   /* Überschrift ohne Einfahr-Animation: steht sofort an ihrer Endposition */   /* Zerfall beginnt schon kurz vor dem Andocken, längere, ruhigere Strecke */
   const dockTop = () => { const sc = document.getElementById('gscroll'); return sc.getBoundingClientRect().top + scrollY - 55; };
   /* Schrift kommt dem Scrollen leicht entgegen: gleitet beim Hereinkommen bis zum Zerfall um DRIFT px nach oben */
   const titleDrift = () => { const d0 = dockTop() - innerHeight * .45, d1 = dockTop() + innerHeight * HOLD; return DRIFT * (1 - Math.max(0, Math.min(1, (scrollY - d0) / (d1 - d0)))); };
@@ -2447,6 +2447,7 @@ if (document.getElementById('tick')) {   /* Block „Hero“ kann im CMS fehlen 
   let last = null, tm = 0;
   function open(e, from) {
     if (!pp.hidden && pp.classList.contains('open')) return;
+    if (!document.querySelector('.ct .ct-hd') || !document.querySelector('.ct .ct-form')) { if (e && e.preventDefault) e.preventDefault(); location.href = (location.pathname.startsWith('/en/') ? '/en/' : '/') + '#kontakt'; return; }   /* Seite ohne Kontakt-Section (Blog): zum Kontakt der Startseite */
     clearTimeout(tm); last = from || e && e.currentTarget || document.activeElement;
     /* Inhalt: Kopf + Formular aus der Section, rechts das Video mit ASCII-Taschenlampe */
     const g = document.createElement('div'), l = document.createElement('div'); g.className = 'ct-grid'; l.className = 'ct-l';
@@ -2693,12 +2694,21 @@ if (document.getElementById('tick')) {   /* Block „Hero“ kann im CMS fehlen 
   const later = f => { clearTimeout(tm.get(f)); tm.set(f, setTimeout(() => shut(f), 5000)); };
   fabs.forEach(f => {
     later(f);
-    f.addEventListener('pointerenter', () => { clearTimeout(tm.get(f)); f.classList.add('open'); });
+    f.addEventListener('pointerenter', e => { if (e.pointerType !== 'mouse') return; clearTimeout(tm.get(f)); f.classList.add('open'); });
     f.addEventListener('pointerleave', () => later(f));
     f.addEventListener('focus', () => { clearTimeout(tm.get(f)); f.classList.add('open'); });
     f.addEventListener('blur', () => later(f));
   });
   addEventListener('scroll', () => fabs.forEach(shut), {passive: true});
+  /* Handy/Tablet: erster Tipp klappt den Button auf (Notfall-Hotline, Beratung vereinbaren), erst der zweite löst aus */
+  const was = new Map();
+  fabs.forEach(f => f.addEventListener('pointerdown', () => was.set(f, f.classList.contains('open')), true));
+  document.addEventListener('click', e => {
+    const f = e.target.closest && e.target.closest('.fab'); if (!f || innerWidth > 900) return;
+    const open = was.has(f) ? was.get(f) : f.classList.contains('open'); was.delete(f);
+    if (open) { later(f); return; }
+    e.preventDefault(); e.stopImmediatePropagation(); fabs.forEach(o => o !== f && shut(o)); clearTimeout(tm.get(f)); f.classList.add('open'); later(f);
+  }, true);
 }
 </script>
 
@@ -2735,12 +2745,12 @@ document.addEventListener('keydown',e=>{const t=e.target.closest&&e.target.close
    Bleibt man in den ersten 15 % nach K1 stehen, geht es weich hoch zu K1; in den letzten 15 % vor K2 weich runter zu K2. */
 window.ostGlobeKF=(()=>{const sc=document.getElementById('gscroll');if(!sc)return null;
   const root=document.documentElement;let t=0,raf=0,busy=false;
-  const kf=()=>{const k1=sc.getBoundingClientRect().top+scrollY-55;return [k1,k1+innerHeight*(innerWidth <= 900 ? 1.75 : 1.3)];};   /* entspricht HOLD = 0, BUILD = 1 */
+  const kf=()=>{const k1=sc.getBoundingClientRect().top+scrollY-55;return [k1,k1+innerHeight*(innerWidth <= 600 ? 1.75 : innerWidth <= 900 ? 1.1 : 1.3)];};   /* entspricht HOLD = 0, BUILD = 1 */
   const ease=u=>u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;
   const stop=()=>{if(!busy)return;cancelAnimationFrame(raf);busy=false;root.style.scrollBehavior='';};
   const go=to=>{stop();const from=scrollY,d=to-from;if(Math.abs(d)<3)return;const dur=Math.min(1100,450+Math.abs(d)*.9),t0=performance.now();busy=true;root.style.scrollBehavior='auto';
     const step=n=>{const u=Math.min(1,(n-t0)/dur);scrollTo(0,from+d*ease(u));if(u<1)raf=requestAnimationFrame(step);else{busy=false;root.style.scrollBehavior='';}};raf=requestAnimationFrame(step);};
-  const snap=()=>{if(busy||window.ostResizing||document.querySelector('.pp.open,dialog[open]'))return;const [k1,k2]=kf(),D=k2-k1,y=scrollY;
+  const snap=()=>{if(innerWidth<=900||busy||window.ostResizing||document.querySelector('.pp.open,dialog[open]'))return;const [k1,k2]=kf(),D=k2-k1,y=scrollY;
     if(y>k1+1&&y<=k1+D*.15)go(k1);else if(y>=k2-D*.15&&y<k2-1)go(k2);};
   addEventListener('scroll',()=>{if(busy)return;clearTimeout(t);t=setTimeout(snap,180);},{passive:true});
   ['wheel','touchstart','keydown','pointerdown'].forEach(ev=>addEventListener(ev,stop,{passive:true}));
@@ -2775,7 +2785,11 @@ document.querySelectorAll('.sv-row').forEach(r=>r.addEventListener('click',e=>{i
 (()=>{const s=document.getElementById('insights');if(!s)return;
   const cards=[...s.querySelectorAll('.bl-card')],grid=s.querySelector('.bl-grid'),inp=s.querySelector('.bl-search input'),empty=s.querySelector('.bl-empty'),sb=s.querySelector('[data-act=search]');
   let f='alle',q='';
-  const apply=()=>{let n=0;cards.forEach(c=>{const ok=(f==='alle'||c.dataset.cat===f)&&(!q||c.textContent.toLowerCase().includes(q));c.hidden=!ok;if(ok)n++;});empty.hidden=n>0;};
+  /* Raster: Klassen für erste/letzte Spalte und erste Zeile der sichtbaren Karten (Linien zwischen den Karten) */
+  const lay=()=>{const n=getComputedStyle(grid).gridTemplateColumns.split(' ').filter(Boolean).length||1,vis=cards.filter(c=>!c.hidden);
+    vis.forEach((c,k)=>{c.classList.toggle('g-l',k%n===0);c.classList.toggle('g-r',k%n===n-1||k===vis.length-1);c.classList.toggle('g-t',k<n);});};
+  const apply=()=>{let n=0;cards.forEach(c=>{const ok=(f==='alle'||c.dataset.cat===f)&&(!q||c.textContent.toLowerCase().includes(q));c.hidden=!ok;if(ok)n++;});empty.hidden=n>0;lay();};
+  addEventListener('resize',lay);lay();
   s.querySelectorAll('.bl-tabs button').forEach(b=>b.addEventListener('click',()=>{f=b.dataset.f;s.querySelectorAll('.bl-tabs button').forEach(x=>x.setAttribute('aria-selected',String(x===b)));apply();replay();}));
   sb.addEventListener('click',()=>{const o=!s.classList.contains('s-open');s.classList.toggle('s-open',o);sb.setAttribute('aria-expanded',String(o));inp.tabIndex=o?0:-1;if(o)inp.focus();else{inp.value='';q='';apply();}});
   inp.addEventListener('input',()=>{q=inp.value.trim().toLowerCase();apply();});

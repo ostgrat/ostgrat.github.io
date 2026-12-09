@@ -111,7 +111,12 @@ Deutsch ist Standard (ohne Präfix), Englisch liegt unter `/en/`.
 - **Fließtext nur mit Maus in Buchstaben zerlegt** (`FINE` in `bottom.html`); ohne Maus trägt der Absatz `.lq.ns`. Headlines (`.sp`) werden immer zerlegt (Schreib- und Einblend-Animationen).
 - **Verlaufsvideo** (`/img/verlauf-farbe.mp4` + Poster `.jpg`, 1920 × 1080) in Kontakt, Warum und Ablauf: Farben sind fest ins Video eingebacken. Kein SVG-Farbfilter auf Videos – Safari auf iPhone/iPad wendet `filter:url(#…)` auf Video nicht an. Neu einfärben aus dem Graustufen-Original (Git: `bcc6035^:public/img/verlauf.mp4`): weichzeichnen (Gauß σ 3,2 bei 720p, entfernt Kompressionsblöcke), auf 1080p hochrechnen, Kontrast ×2,08 −0,56, Verlauf Dunkel → Army → Akzent → aufgehellter Akzent (gleichmäßig, sRGB), feiner Dither, x264 CRF 18.
 - **Bilder unten laden spät:** Teamfoto `loading="lazy"`, Video-Vorschaubilder als `data-poster` (gesetzt eine Bildschirmhöhe vorher). JetBrains-Mono-CSS steht direkt in der Seite (`FramePage.astro`).
-- **Tablet (601–900 px)** verhält sich wie Mobil: kein eingezogener Rahmen, nur die Seitenlinien (`.side-grid`, 16 px vom Rand). Text beginnt bei 28 px; Kästen und Karten, die randabfallend sein sollen, gehen genau von Seitenlinie zu Seitenlinie. Das Beratungs-Popup ist dort bildschirmfüllend und scrollbar.
+- **Tablet (601–900 px)** verhält sich wie Mobil: kein eingezogener Rahmen, nur die Seitenlinien (`.side-grid`, 16 px vom Rand). Seitenabstand über Variablen: `--px` (Text zum Bildschirmrand: Handy 28 px, Tablet 44 px) und `--pi` (= `--px` − 16, Abstand von der Seitenlinie). Neue Abstände in Handy-/Tablet-Regeln immer mit diesen Variablen schreiben, nie fest 28 px. Kästen, Rahmen und Karten gehen genau von Seitenlinie zu Seitenlinie (randabfallend), Trennlinien bis zum Bildschirmrand. Gilt auch für Handys im Querformat. Das Beratungs-Popup ist dort bildschirmfüllend und scrollbar.
+- **Tablet-Headlines:** alle Section-H2 in `--h2` = 38 px (H2 und H2 klein gleich), H1 50 px.
+- **Globus auf Handy/Tablet:** kein Einrasten (`snap` in `ostGlobeKF` nur Desktop); Tablet: Text 104 px unter der Navigation, Section kürzer (BUILD 1,1).
+- **Schwebende Buttons** (Notfall, Beratung) stehen auf Handy/Tablet 16 px vom Rand (innerhalb der Seitenlinien). Bis 900 px: erster Tipp klappt auf, erst der zweite löst aus.
+- **Insights/Blog-Karten:** ohne Abstand im Raster, Linien zwischen den Karten (Klassen `g-l`, `g-r`, `g-t` per Skript, beim Filtern neu gesetzt); Desktop Rahmen eingezogen, Handy/Tablet randabfallend mit Zeilenlinien bis zum Bildschirmrand.
+- **FAQ** ab Tablet abwärts randabfallend, Antworttext mit Maximalbreite (64ch).
 
 ## SEO und Schema.org
 
