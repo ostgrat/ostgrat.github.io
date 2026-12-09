@@ -1240,8 +1240,9 @@ video{pointer-events:none}   /* dekorative Videos: keine Browser-Bedienelemente 
 .ct-form > :not(.ct-box){position:relative;z-index:1}
 .ct-form.lines .ct-box{clip-path:inset(0);animation:ctBox .7s cubic-bezier(.6,0,.2,1) both}
 @keyframes ctBox{0%{clip-path:inset(calc(50% - 1px) 50% calc(50% - 1px) 50%)}45%{clip-path:inset(calc(50% - 1px) 0 calc(50% - 1px) 0)}100%{clip-path:inset(0)}}
-.ct .ct-r .ct-form > .rv-i{opacity:0;translate:0 18px;filter:blur(6px)}
-.ct .ct-r .ct-form.lines > .rv-i{opacity:1;translate:0 0;filter:none}   /* Felder gestaffelt, sobald die Box offen ist */
+.ct .ct-r .ct-form .rv-i{opacity:0;translate:0 36px;filter:blur(6px)}
+.ct .ct-r .ct-form.lines .rv-i{opacity:1;translate:0 0;filter:none}
+.ct .ct-r .ct-form:not(.lines) .rv-i{transition:none}   /* ausblenden sofort, einblenden gestaffelt */   /* Felder gestaffelt, sobald die Box offen ist */
 .pp-in .ct-box{display:none}
 @media(prefers-reduced-motion:reduce){.ct-box{clip-path:none;animation:none}}
 .ct-opts{list-style:none;width:100%;max-width:440px;margin:clamp(56px,9vh,96px) 0 0;padding:0;border-top:var(--sw) solid var(--line)}
@@ -1257,8 +1258,8 @@ video{pointer-events:none}   /* dekorative Videos: keine Browser-Bedienelemente 
 /* Formular-Kachel: Rasterlinien laufen von den Kanten nach oben und waagrecht bis an den Rand der Fläche */
 .ct .ct-r{overflow:hidden}
 .ct .ct-r .ct-form::before,.ct .ct-r .ct-form::after{content:"";position:absolute;pointer-events:none;border:0 solid #000}
-.ct .ct-r .ct-form::before{left:-100vw;right:-100vw;top:calc(-1 * var(--sw));bottom:calc(-1 * var(--sw));border-width:var(--sw) 0;transform:scaleX(0);transition:transform 1s cubic-bezier(.6,0,.2,1) .7s}   /* Rahmenlinien nach Box und Feldern */
-.ct .ct-r .ct-form::after{left:calc(-1 * var(--sw));right:calc(-1 * var(--sw));top:-100vh;bottom:-100vh;border-width:0 var(--sw);transform:scaleY(0);transform-origin:50% 50%;transition:transform 1s cubic-bezier(.6,0,.2,1) .85s}
+.ct .ct-r .ct-form::before{left:-100vw;right:-100vw;top:0;bottom:0;border-width:var(--sw) 0;transform:scaleX(0);transition:transform 1s cubic-bezier(.6,0,.2,1) 1.3s}   /* Rahmenlinien nach Box und Feldern */
+.ct .ct-r .ct-form::after{left:0;right:0;top:-100vh;bottom:-100vh;border-width:0 var(--sw);transform:scaleY(0);transform-origin:50% 50%;transition:transform 1s cubic-bezier(.6,0,.2,1) 1.45s}
 .ct .ct-r .ct-form.lines::before,.ct .ct-r .ct-form.lines::after{transform:none}   /* erst, wenn das Formular selbst im Bild ist */
 @media(prefers-reduced-motion:reduce){.ct .ct-r .ct-form::before,.ct .ct-r .ct-form::after{transform:none}}
 .ct-sub{margin:24px 0 0;max-width:44ch;color:var(--mut)}
@@ -2286,7 +2287,7 @@ nav a.lang span.off{opacity:.28}
 @media(max-width:900px){#gscroll .gcopy{left:var(--px)!important;right:var(--px)!important}}
 @media(min-width:601px) and (max-width:900px){
   #gscroll .gcopy{top:104px!important}
-  #gscroll{height:calc(100svh - 67px - var(--bb) + 160vh)!important}
+  #gscroll{height:calc(100svh - 67px - var(--bb) + 185vh)!important}
 }
 /* Insights/Blog: Karten ohne Abstand im Raster, Linien zwischen den Karten; Desktop eingezogen, Handy/Tablet randabfallend mit Linien bis zum Rand */
 .bl-grid{gap:0;border-top:var(--sw) solid var(--line);border-bottom:var(--sw) solid var(--line);border-left:var(--sw) solid var(--line);border-right:var(--sw) solid var(--line)}
@@ -2394,4 +2395,7 @@ nav .nav-sub .ns-g a.ns-h{font-weight:900!important}   /* Menü-Titel wie im Meg
 .bl-card .bl-img > svg,.bl-card .bl-img > img{scale:1.15}
 .bl-card.rv-on .bl-img > svg,.bl-card.rv-on .bl-img > img{scale:1}
 @media(hover:hover){.bl-card.rv-on:hover .bl-img > svg,.bl-card.rv-on:hover .bl-img > img{scale:1.03}}
+/* Kontakt: Rahmenlinien liegen genau auf dem Rand der Box; sobald sie durchgelaufen sind, tritt der eigene Rand der Box zurück (keine doppelten Linien, saubere Ecken) */
+.ct .ct-r .ct-form.lines .ct-box{border-color:transparent;transition:border-color .2s 2.45s}
+@media(max-width:900px){.ct .ct-r .ct-form .rv-i{transition-duration:.55s,.7s,.55s}}
 </style>

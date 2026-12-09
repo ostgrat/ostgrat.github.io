@@ -1795,7 +1795,7 @@ nav.addEventListener('click', e => { if (e.target.closest('a')) setTimeout(() =>
     /* Folgt der Scrollstrecke direkt und weich (nur leichtes Glätten gegen Ruckeln); unterhalb der Section bleibt sie stehen */
     const tg = warpG(scrollProgress() / BUILD_END), below = scrollY > dockTop() + document.getElementById('gscroll').offsetHeight - innerHeight * .5;
     if (gShift || copyEl._sh) {   /* Handy: nach dem Aufbau rücken Text und Erde gemeinsam nach oben, bis die Erde ganz sichtbar ist */
-      const pe = dockTop() + document.getElementById('gscroll').offsetHeight - innerHeight, ps = pe - innerHeight * .6, q = Math.max(0, Math.min(1, (scrollY - ps) / (innerHeight * .45))), s = gShift * q * q * (3 - 2 * q);
+      const pe = dockTop() + document.getElementById('gscroll').offsetHeight - innerHeight, ps = Math.max(pe - innerHeight * .5, dockTop() + innerHeight * BUILD * .95),   /* erst rücken, wenn die Erde fertig ist – bis dahin bleibt der Text lesbar */ q = Math.max(0, Math.min(1, (scrollY - ps) / (innerHeight * .45))), s = gShift * q * q * (3 - 2 * q);
       CY = CY0 - s; if (window.ostGlobe) window.ostGlobe.y = CY;
       if (copyEl._sh !== s) { copyEl._sh = s; copyEl.style.transform = s ? `translateY(${(-s).toFixed(1)}px)` : ''; }
     }
@@ -2741,7 +2741,7 @@ document.addEventListener('keydown',e=>{const t=e.target.closest&&e.target.close
 <script>
 /* Kontakt: Optionen und Formularfelder gestaffelt; setzt sich beim Zurückscrollen unter den Bildschirm zurück */
 (()=>{const groups=[document.querySelector('.ct .ct-opts'),document.querySelector('.ct .ct-form')].filter(Boolean);
-  groups.forEach(g=>{const form=g.classList.contains('ct-form');[...g.children].filter(c=>!c.classList.contains('ct-box')).forEach((c,k)=>{c.classList.add('rv-i');c.style.setProperty('--d',((form?.42:0)+k*(form?.06:.08)).toFixed(2)+'s')})});   /* Formular: Felder kommen, sobald die Box offen ist (Klasse lines) */
+  groups.forEach(g=>{const form=g.classList.contains('ct-form');[...g.children].filter(c=>!c.classList.contains('ct-box')).flatMap(c=>form&&c.classList.contains('ct-row')?[...c.children]:[c]).forEach((c,k)=>{c.classList.add('rv-i');c.style.setProperty('--d',((form?.75:0)+k*(form?.08:.08)).toFixed(2)+'s')})});   /* Formular: Felder kommen, sobald die Box offen ist (Klasse lines) */
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('rv-on');else if(e.boundingClientRect.top>0)e.target.classList.remove('rv-on')}),{rootMargin:innerWidth<=900?'0px 0px -2% 0px':'0px 0px -10% 0px'});
   groups.forEach(g=>io.observe(g));})();
 /* Globus: Keyframe 1 = angedockt, Überschrift komplett · Keyframe 2 = Erde fertig.
