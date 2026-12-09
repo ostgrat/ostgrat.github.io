@@ -5,7 +5,7 @@
 //   2. GitHub schickt zurück auf /auth/?code=…&state=…        → Code gegen Token tauschen
 //   3. Token per postMessage an das CMS-Fenster (nur an die eigene Domain), Fenster schließt sich.
 // Zugangsdaten (Client-ID, Client-Secret, Domain) liegen NICHT im Repo, sondern in private/cms-auth.php
-// außerhalb des Webroots. Die Datei schreibt der Deploy (.github/workflows/deploy.yml) aus den GitHub-Secrets.
+// im Webroot (per .htaccess gesperrt; als PHP ohne Ausgabe). Die Datei schreibt der Deploy (.github/workflows/deploy.yml) aus den GitHub-Secrets.
 // Einziger Cookie der Website: „cms_auth_state“, nur unter /auth/, 10 Minuten, schützt den Login vor Fälschung.
 declare(strict_types=1);
 
@@ -15,7 +15,7 @@ header('Referrer-Policy: no-referrer');
 header('X-Content-Type-Options: nosniff');
 
 $cfg = null;
-foreach ([dirname(__DIR__, 2) . '/private/cms-auth.php', dirname(__DIR__) . '/private/cms-auth.php'] as $f) {
+foreach ([dirname(__DIR__) . '/private/cms-auth.php', dirname(__DIR__, 2) . '/private/cms-auth.php'] as $f) {
   if (is_file($f)) { $cfg = require $f; break; }
 }
 if (!is_array($cfg) || empty($cfg['client_id']) || empty($cfg['client_secret']) || empty($cfg['site'])) {
