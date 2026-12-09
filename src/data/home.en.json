@@ -44,17 +44,17 @@
       "services": [
         {
           "title": "Managed SOC",
-          "text": "We monitor your IT and OT around the clock from Linz and step in within 15 minutes when it counts.",
+          "text": "Monitored around the clock, responding within 15 minutes.",
           "link": "/managed-soc/"
         },
         {
           "title": "NIS2 consulting",
-          "text": "From the applicability check to the audit, we implement the obligations with you – pragmatic and audit-proof.",
+          "text": "From applicability to audit – pragmatic and audit-proof.",
           "link": "/nis2-check/"
         },
         {
           "title": "Red Team",
-          "text": "Our own team attacks you like real adversaries and finds the gaps before anyone else does.",
+          "text": "We attack you before anyone else does.",
           "link": "/pentest-red-teaming/"
         }
       ],

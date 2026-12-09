@@ -44,17 +44,17 @@
       "services": [
         {
           "title": "Managed SOC",
-          "text": "Wir überwachen Ihre IT und OT rund um die Uhr aus Linz und greifen im Ernstfall in unter 15 Minuten ein.",
+          "text": "Rund um die Uhr überwacht, im Ernstfall in 15 Minuten im Einsatz.",
           "link": "/managed-soc/"
         },
         {
           "title": "NIS2-Beratung",
-          "text": "Von der Betroffenheitsprüfung bis zum Audit setzen wir die Pflichten mit Ihnen um – pragmatisch und prüffest.",
+          "text": "Von der Betroffenheit bis zum Audit – pragmatisch und prüffest.",
           "link": "/nis2-check/"
         },
         {
           "title": "Red Team",
-          "text": "Unser eigenes Team greift Sie an wie echte Angreifer und zeigt Lücken, bevor andere sie finden.",
+          "text": "Wir greifen Sie an, bevor es andere tun.",
           "link": "/pentest-red-teaming/"
         }
       ],

@@ -2398,4 +2398,9 @@ nav .nav-sub .ns-g a.ns-h{font-weight:900!important}   /* Menü-Titel wie im Meg
 /* Kontakt: Rahmenlinien liegen genau auf dem Rand der Box; sobald sie durchgelaufen sind, tritt der eigene Rand der Box zurück (keine doppelten Linien, saubere Ecken) */
 .ct .ct-r .ct-form.lines .ct-box{border-color:transparent;transition:border-color .2s 2.45s}
 @media(max-width:900px){.ct .ct-r .ct-form .rv-i{transition-duration:.55s,.7s,.55s}}
+/* Leistungen Handy/Tablet: weniger Abstand zwischen den Karten, Eckdaten brechen um statt unter den Pfeil zu laufen */
+@media(max-width:900px){
+  .sv .sv-list .sv-row{padding-top:20px!important;padding-bottom:44px!important}
+  .sv-list[data-v="4"] .sv-m{display:flex;flex-wrap:wrap;gap:14px 24px;min-width:0}
+}
 </style>

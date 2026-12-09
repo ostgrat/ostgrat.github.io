@@ -1643,16 +1643,16 @@ nav.addEventListener('click', e => { if (e.target.closest('a')) setTimeout(() =>
     const narrow = W < 640;
     const off = document.createElement('canvas'); off.width = W; off.height = H;
     const o = off.getContext('2d');
-    let fs = Math.min(H * (narrow ? 0.06 : 0.068), 60);   /* Titel kleiner und leichter */
+    let fs = Math.min(H * (narrow ? 0.075 : 0.068), 60);   /* Titel kleiner und leichter */
     const fam = (getComputedStyle(document.documentElement).getPropertyValue('--fh') || '"Noto Serif JP"').trim();
     const font = () => `400 ${fs}px ${fam}, Georgia, serif`;   /* Headline-Schrift aus dem Font-Tester */
     o.font = font(); if ('letterSpacing' in o) o.letterSpacing = (fs * -0.035) + 'px';
-    const lines = wrapBal(o, narrow ? 3 : 2);
+    const lines = wrapBal(o, narrow ? 4 : 2);   /* Handy: vier kurze Zeilen, dafür größer */
     if (!fontOK && document.fonts) document.fonts.load(`400 60px ${fam}`).then(() => { if (!fontOK) { fontOK = true; build(); } }, () => { fontOK = true; build(); });
     const widest = Math.max(...lines.map(l => o.measureText(l).width));
     if (narrow) fs = Math.min(fs, R * 2 / (lines.length * 1.15));   /* Handy: Titel passt in die Fläche der Erde */
     const wNow = Math.max(...lines.map(l => o.measureText(l).width));
-    if (wNow * (fs / (parseFloat(o.font) || fs)) > W * 0.8 || widest > W * 0.86) { fs *= W * 0.8 / Math.max(widest, 1); o.font = font(); if ('letterSpacing' in o) o.letterSpacing = (fs * -0.035) + 'px'; }
+    const WF = narrow ? .86 : .8; if (wNow * (fs / (parseFloat(o.font) || fs)) > W * WF || widest > W * 0.86) { fs *= W * WF / Math.max(widest, 1); o.font = font(); if ('letterSpacing' in o) o.letterSpacing = (fs * -0.035) + 'px'; }
     if (widest > W * 0.86) { fs *= W * 0.86 / widest; o.font = font(); if ('letterSpacing' in o) o.letterSpacing = (fs * -0.035) + 'px'; }
     o.fillStyle = '#fff'; o.textAlign = 'center'; o.textBaseline = 'middle'; tN = lines.length; tFs = fs;
     lines.forEach((l, k) => o.fillText(l, W / 2, tY() + (k - (lines.length - 1) / 2) * fs * 1.02));
