@@ -122,7 +122,7 @@ const FS_CELL = `#version 300 es
 precision highp float; precision highp int;
 uniform vec2 uCell; uniform float uR0, uOrgY, uTime, uAmb, uGrain, uHard, uScatter, uSparks, uSparkReach;
 uniform vec2 uHdr; uniform vec4 uGlobe; uniform vec2 uGsec; uniform vec4 uDodge; uniform vec2 uHole; uniform float uIntro;
-uniform sampler2D uMark; uniform vec4 uMarkR; uniform vec4 uFoot; uniform float uFootK;
+uniform sampler2D uMark; uniform vec4 uMarkR;
 uniform int uNL, uNH, uNP, uNT;
 uniform vec4 uL[${MAXL}]; uniform vec4 uH[${MAXH}]; uniform vec4 uP[${MAXP}]; uniform vec4 uQ[${MAXP}]; uniform vec4 uT[${MAXT}]; uniform vec4 uScan; uniform vec4 uSp[3]; uniform float uScanD; uniform vec4 uImp;
 out vec4 o;
@@ -170,8 +170,6 @@ void main(){
     wv += k * exp(-q * q) * (1. - sc * .55 * (.5 + jitB));
   }
   float lit = b + wv;
-  /* Footer: Licht steigt vom unteren Seitenrand auf – dichtere, hellere Zeichen nach unten */
-  if (uFootK > 0.) { float fd = length(vec2((c.x - uFoot.x) / uFoot.z, (vy - uFoot.y) / uFoot.w)); if (fd < 1.) lit += uFootK * pow(1. - fd, 1.7) * (.9 + .2 * jit); }
   /* hinter der Erdkugel wird das Licht weich ausgeblendet */
   if (uGlobe.z > 0. && vy > uGsec.x && vy < uGsec.y) {
     float dg = length(c - uGlobe.xy) / uGlobe.z;
@@ -202,11 +200,8 @@ const FS_DRAW = `#version 300 es
 precision highp float; precision highp int;
 uniform sampler2D uCells, uAtlas;
 uniform vec2 uCell, uOrg; uniform vec4 uFrame; uniform float uR0, uDpr, uVH, uRows, uCols;
-uniform vec3 uBg, uFg, uTint, uAcc; uniform float uSub, uLt, uTm, uDots; uniform vec4 uFoot; uniform float uFootK;
+uniform vec3 uBg, uFg, uTint, uAcc; uniform float uSub, uLt, uTm, uDots;
 out vec4 o;
-/* Farben des Verlaufsvideos: Dunkel → Army → Akzent → aufgehellter Akzent */
-vec3 pal(float t){ vec3 a = vec3(.059,.055,.071), b = vec3(.294,.325,.125), c = vec3(.941,.439,.31), d = vec3(.953,.71,.62);
-  t = clamp(t, 0., 1.); return t < .34 ? mix(a, b, t / .34) : t < .7 ? mix(b, c, (t - .34) / .36) : mix(c, d, (t - .7) / .3); }
 float h21(vec2 q){ return fract(sin(dot(q, vec2(127.1, 311.7))) * 43758.5453); }
 float vn(vec2 q){ vec2 i = floor(q), f = fract(q); f = f * f * (3. - 2. * f);
   return mix(mix(h21(i), h21(i + vec2(1, 0)), f.x), mix(h21(i + vec2(0, 1)), h21(i + vec2(1, 1)), f.x), f.y); }
@@ -227,11 +222,8 @@ void main(){
   /* auf Off-Weiß nur fleckenweise Zeichen: weiche Inseln, die langsam wandern */
   float pt = smoothstep(.58, .78, vn(vec2(col, row) * .045 + vec2(uTm * .02, uTm * .013)) * .7 + vn(vec2(col, row) * .12 - uTm * .03) * .3);
   al *= mix(1., pt, uLt);
-  vec3 g = mix(uFg, uTint, pow(vk, 1.3)), bg = uBg;
-  /* Footer: Leuchten von unten in den Farben des Verlaufsvideos (gespiegelt: hell am unteren Rand) */
-  if (uFootK > 0.) { float fd = length(vec2((p.x - uFoot.x) / uFoot.z, (p.y - uFoot.y) / uFoot.w)), gl = uFootK * (1. - uLt) * clamp(1. - fd, 0., 1.);
-    if (gl > 0.) { float e = gl * gl * (3. - 2. * gl); bg = mix(bg, pal(e * .95), smoothstep(0., .4, e) * (.45 + .3 * e)); g = mix(g, pal(.25 + e * .85 + vk * .15), smoothstep(0., .45, e)); al = min(1., al * (1. + e * .8)); } }
-  o = vec4(mix(bg, g, al), 1.);
+  vec3 g = mix(uFg, uTint, pow(vk, 1.3));
+  o = vec4(mix(uBg, g, al), 1.);
 }`;
 let P1, P2, quad, cellTex, cellFbo, atlasTex, cellW = 0, cellH = 0;
 if (GL.ok) {
@@ -623,10 +615,6 @@ function frame(now) {
   g2.uniform4f(u1.uDodge, dg.x, dg.y, DG.radius, DG.amount * dg.s);
   g2.uniform2f(u1.uHole, 0, 0);   /* Raster läuft überall (Zone ohne Raster abgeschaltet) */
   g2.uniform1f(u1.uIntro, reduce ? 9 : (now - BOOT) / 1000);
-  /* Footer-Leuchten: Ellipse am unteren Rand des Footers (Mitte unten), nur wenn er im Bild ist */
-  { const fo = document.getElementById('footer'), fr = fo ? fo.getBoundingClientRect() : null, on = fr && fr.top < innerHeight && fr.bottom > 0;
-    frame.foot = on ? [fr.left + fr.width / 2, fr.bottom, Math.max(fr.width * .6, 300), Math.min(fr.height * .9, innerHeight * .8)] : null;
-    g2.uniform4f(u1.uFoot, on ? frame.foot[0] - ox : 0, on ? frame.foot[1] : 0, on ? frame.foot[2] : 1, on ? frame.foot[3] : 1); g2.uniform1f(u1.uFootK, on ? .55 : 0); }
   { const MK = window.ostMark; g2.activeTexture(g2.TEXTURE2); g2.bindTexture(g2.TEXTURE_2D, window.ostMarkTex);
     if (MK && MK.up !== MK.ver) { MK.up = MK.ver; g2.pixelStorei(g2.UNPACK_ALIGNMENT, 1); g2.texImage2D(g2.TEXTURE_2D, 0, g2.R8, MK.nc, MK.nr, 0, g2.RED, g2.UNSIGNED_BYTE, MK.data); }
     g2.uniform1i(u1.uMark, 2); g2.uniform4f(u1.uMarkR, MK ? MK.c0 : 0, MK ? MK.r0 : 0, MK && MK.cw === cw ? MK.nc : 0, MK ? MK.nr : 0); g2.activeTexture(g2.TEXTURE0); }
@@ -643,7 +631,6 @@ function frame(now) {
     g2.uniform4f(u2.uFrame, ox, Math.max(oy, 0, hb), ox + host.clientWidth, oy + host.clientHeight); }
   g2.uniform1f(u2.uR0, r0); g2.uniform1f(u2.uDpr, cv.width / innerWidth); g2.uniform1f(u2.uVH, innerHeight); g2.uniform1f(u2.uRows, cellH); g2.uniform1f(u2.uCols, cellW);
   g2.uniform3f(u2.uBg, T.bg[0] / 255, T.bg[1] / 255, T.bg[2] / 255); g2.uniform3f(u2.uFg, T.fg[0] / 255, T.fg[1] / 255, T.fg[2] / 255); g2.uniform3f(u2.uTint, T.tint[0] / 255, T.tint[1] / 255, T.tint[2] / 255); g2.uniform3f(u2.uAcc, ...(THEME.acc || [240, 112, 79]).map(v => v / 255));
-  g2.uniform4f(u2.uFoot, frame.foot ? frame.foot[0] : 0, frame.foot ? frame.foot[1] : 0, frame.foot ? frame.foot[2] : 1, frame.foot ? frame.foot[3] : 1); g2.uniform1f(u2.uFootK, frame.foot ? 1 : 0);
   g2.uniform1f(u2.uSub, 1 - .4 * THEME.t); if (u2.uDots) g2.uniform1f(u2.uDots, SOFTGL ? 1 : 0);   /* auf Hell dezentere Zeichen */
   draw(P2);
   drawHeader(t, ox, oy, hr, T);
