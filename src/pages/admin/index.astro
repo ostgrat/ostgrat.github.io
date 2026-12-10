@@ -386,7 +386,7 @@
     }
 
     CMS.registerPreviewStyle('/styles/fonts.css');
-    CMS.registerPreviewStyle(`html,body{margin:0;padding:0;overflow:hidden;background:#0f0e12}
+    CMS.registerPreviewStyle(`html:has(.ost-home-preview),html:has(.ost-home-preview) body{margin:0;padding:0;overflow:hidden;background:#0f0e12}   /* nur Startseite/Seiten, Blog behält Sveltias Standardvorschau */
       main.preview{min-height:100vh}.preview .blk:last-child{padding-bottom:96px}
       .ost-home-preview{position:relative;height:100vh;overflow:hidden;background:#0f0e12}
       .ost-home-preview iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transition:opacity .25s}
