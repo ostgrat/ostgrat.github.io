@@ -2449,4 +2449,10 @@ nav .nav-sub .ns-g a.ns-h{font-weight:900!important;font-size:calc(var(--fs-btn)
   .s2-pin{padding-top:24px!important}   /* Würfel-Section: Headline klebt weiter oben */
   .s2-media{translate:0 48px}   /* Würfel tiefer */
 }
+
+/* Formularfelder: Wechsel Default ⇄ Hover/Fokus schnell, aber geeast (100 ms) */
+:root{--fx:.1s cubic-bezier(.2,.7,.2,1);}
+.ct-f input,.ct-f select,.ct-f textarea{transition:translate var(--fx),box-shadow var(--fx),text-indent var(--fx),border-color var(--fx),background var(--fx),-webkit-backdrop-filter var(--fx),backdrop-filter var(--fx)!important}
+.fo-nf{transition:border-color var(--fx),background var(--fx)!important}
+.fo-nf input,.fo-nf button,.fo-nf button svg{transition:translate var(--fx)!important}
 </style>
