@@ -2451,8 +2451,26 @@ nav .nav-sub .ns-g a.ns-h{font-weight:900!important;font-size:calc(var(--fs-btn)
 }
 
 /* Formularfelder: Wechsel Default ⇄ Hover/Fokus schnell, aber geeast (100 ms) */
-:root{--fx:.1s cubic-bezier(.2,.7,.2,1);}
+:root{--fx:.1s cubic-bezier(.4,0,.2,1);}
 .ct-f input,.ct-f select,.ct-f textarea{transition:translate var(--fx),box-shadow var(--fx),text-indent var(--fx),border-color var(--fx),background var(--fx),-webkit-backdrop-filter var(--fx),backdrop-filter var(--fx)!important}
 .fo-nf{transition:border-color var(--fx),background var(--fx)!important}
 .fo-nf input,.fo-nf button,.fo-nf button svg{transition:translate var(--fx)!important}
+
+/* ===================== TEXTLINKS =====================
+   Linie zieht beim Hover von links nach rechts ein (wie im Mega-Menü) und geht 200 ms nach dem Verlassen nach rechts wieder weg.
+   Freistehende Links (Menü, Footer, Kontakt) ohne Linie in Ruhe; Links im Fließtext mit feiner Linie in Ruhe (--ulr).
+   Links mit Pfeil: Linie nur unter dem Text (span). Neue Textlinks in diese Liste aufnehmen, kein text-decoration. */
+:root{--ul:.35s cubic-bezier(.2,.7,.2,1);}
+:is(.mm-c:not(.mm-glass) ul a,.mm-glass ul a > span:first-child,.mm a.mm-k,.fo a:not(.fo-logo):not(.cta),.ct-opts a,.ct-legal a,.tlink,.pst-body a,.tx a,.rev-note a,.demo-a,.ct-form .demo-note a,.fo-ok a,.pst-demo a,.kc-go > span){
+  text-decoration:none!important;
+  background:linear-gradient(var(--ulc,currentColor),var(--ulc,currentColor)) 100% 100%/0 var(--sw) no-repeat,linear-gradient(var(--ulr,transparent),var(--ulr,transparent)) 0 100%/100% var(--sw) no-repeat!important;
+  transition:background-size var(--ul) .2s!important;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone}
+:is(.mm-c:not(.mm-glass) ul a,.mm a.mm-k,.fo a:not(.fo-logo):not(.cta),.ct-opts a,.ct-legal a,.tlink,.pst-body a,.tx a,.rev-note a,.demo-a,.ct-form .demo-note a,.fo-ok a,.pst-demo a):is(:hover,:focus-visible),
+:is(.mm-glass ul a,.kc-go):is(:hover,:focus-visible) > span:first-child{
+  background-size:100% var(--sw),100% var(--sw)!important;background-position:0 100%,0 100%!important;transition-delay:0s!important;outline:0}
+:is(.ct-legal a,.tlink,.pst-body a,.tx a,.rev-note a,.demo-a,.ct-form .demo-note a,.fo-ok a,.pst-demo a,.kc-go > span){--ulr:color-mix(in srgb,currentColor 35%,transparent);}
+.tlink,.ct-legal a{--ulc:var(--acc-hi);--ulr:color-mix(in srgb,var(--acc-hi) 45%,transparent);}
+.mm-glass ul a{background:none!important;text-decoration:none!important}
+.mm a.mm-k{width:fit-content}   /* Linie nur unter dem Text, nicht über die ganze Spalte */
 </style>
