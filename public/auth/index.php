@@ -76,7 +76,6 @@ if (isset($_GET['code']) || isset($_GET['error'])) {
     CURLOPT_TIMEOUT => 15,
   ]);
   $res = json_decode((string)curl_exec($ch), true);
-  curl_close($ch);
   $token = is_array($res) ? ($res['access_token'] ?? '') : '';
   if ($token === '') reply($site, 'error', ['message' => is_array($res) ? ($res['error_description'] ?? $res['error'] ?? 'Kein Token erhalten.') : 'GitHub nicht erreichbar.']);
   reply($site, 'success', ['token' => $token, 'provider' => 'github']);
